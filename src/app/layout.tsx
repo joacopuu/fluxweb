@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     template: "%s · FluxWeb",
   },
   description:
-    "Estudio de diseño y desarrollo web de Córdoba. Diseñamos y programamos desde cero landings, catálogos con base de datos, tiendas y portfolios.",
+    "Estudio de diseño web en Córdoba. Armá el boceto de tu web acá mismo, con el nombre de tu negocio, y mirá cómo quedaría antes de encargarla.",
   applicationName: site.name,
   authors: [{ name: site.name, url: site.url }],
   alternates: { canonical: "/" },
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     locale: "es_AR",
     siteName: site.name,
     url: "/",
-    title: "FluxWeb · Tenés la idea. Nosotros la convertimos en una web que se siente tuya.",
+    title: "Mirá tu web antes de encargarla · FluxWeb",
     description: site.description,
   },
   twitter: { card: "summary_large_image" },
@@ -38,8 +38,6 @@ export const viewport: Viewport = {
   themeColor: "#14150e",
   colorScheme: "dark light",
   viewportFit: "cover",
-  // Con el teclado abierto, la encuesta se acomoda a lo que queda visible.
-  interactiveWidget: "resizes-content",
 };
 
 const jsonLd = {
@@ -52,7 +50,7 @@ const jsonLd = {
   url: site.url,
   email: site.email,
   telephone: `+${site.whatsapp.main.number}`,
-  image: `${site.url}/opengraph-image`,
+  image: `${site.url}/opengraph-image.png`,
   address: {
     "@type": "PostalAddress",
     addressLocality: "Córdoba",

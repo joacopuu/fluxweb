@@ -3,7 +3,7 @@
 import { useMemo, useRef, type CSSProperties } from "react";
 import { Boceto } from "@/components/boceto/boceto";
 import { BotonArmar } from "@/components/encuesta/entrada";
-import { armarBoceto, completa, type Respuestas } from "@/lib/boceto/estado";
+import { armarBoceto, completa, punto, type Respuestas } from "@/lib/boceto/estado";
 import { abrirEncuesta, useEncuesta } from "@/lib/boceto/encuesta";
 
 const ejemplo: Respuestas = { rubro: "marca", caracter: "atrevida" };
@@ -34,6 +34,7 @@ export function ElTuyo() {
     <section
       data-zone-skin="tinta"
       data-zone-wa="fluxweb"
+      data-fab-hide
       className="bg-bg text-ink transition-colors duration-700"
       style={piel}
       aria-labelledby="el-tuyo"
@@ -42,7 +43,7 @@ export function ElTuyo() {
         <h2 id="el-tuyo" className="t-display max-w-[14ch] [overflow-wrap:anywhere]">
           {empezada ? (
             b.tieneNombre ? (
-              <>Y este es {b.nombre}.</>
+              punto(`Y este es ${b.nombre}`)
             ) : (
               <>Y este es el tuyo.</>
             )

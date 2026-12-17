@@ -115,7 +115,15 @@ export default async function CasePage({ params }: PageProps<"/trabajos/[slug]">
   const index = cases.findIndex((c) => c.slug === item.slug);
   const next = cases[(index + 1) % cases.length];
 
-  const jsonLd = {
+  const jsonLd = [{
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Inicio", item: site.url },
+      { "@type": "ListItem", position: 2, name: "Trabajos", item: `${site.url}/#trabajos` },
+      { "@type": "ListItem", position: 3, name: item.name },
+    ],
+  }, {
     "@context": "https://schema.org",
     "@type": "CreativeWork",
     name: item.seo.title,
@@ -125,7 +133,7 @@ export default async function CasePage({ params }: PageProps<"/trabajos/[slug]">
     creator: { "@id": `${site.url}/#estudio` },
     about: item.name,
     ...(item.live ? { isBasedOn: item.live.url } : {}),
-  };
+  }];
 
   return (
     <main

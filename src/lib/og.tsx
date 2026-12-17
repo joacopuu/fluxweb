@@ -47,57 +47,6 @@ function Frame({ palette, children }: { palette: Palette; children: React.ReactN
   );
 }
 
-/** og:image de la home: el posicionamiento, con la palabra clave en cursiva oliva. */
-export function homeOg() {
-  const palette = { bg: "#14150e", ink: "#f0e9d6", muted: "#a3a58c", accent: "#b9bd7a" };
-  const words = "Nosotros la convertimos en una web que se siente".split(" ");
-  return new ImageResponse(
-    (
-      <Frame palette={palette}>
-        <Brand palette={palette} />
-        <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ fontFamily: "Playfair", fontSize: 128, lineHeight: 1, letterSpacing: -4 }}>
-            Tenés la idea.
-          </div>
-          <div
-            style={{
-              display: "flex",
-              flexWrap: "wrap",
-              marginTop: 26,
-              maxWidth: 880,
-              fontFamily: "Playfair",
-              fontSize: 46,
-              lineHeight: 1.16,
-              letterSpacing: -1,
-            }}
-          >
-            {words.map((word, i) => (
-              <span key={i} style={{ marginRight: 12 }}>
-                {word}
-              </span>
-            ))}
-            <span style={{ fontStyle: "italic", color: palette.accent }}>tuya</span>
-            <span>.</span>
-          </div>
-        </div>
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            fontFamily: "Geist",
-            fontSize: 24,
-            color: palette.muted,
-          }}
-        >
-          <span>Estudio de diseño y desarrollo web</span>
-          <span>Córdoba, Argentina</span>
-        </div>
-      </Frame>
-    ),
-    { ...ogSize, fonts },
-  );
-}
-
 /** og:image de un caso: con la piel del cliente y su nombre en sans, como en su página. */
 export function caseOg({
   palette,

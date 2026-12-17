@@ -11,6 +11,7 @@ import {
   pasoPendiente,
   pasos,
   propuesta,
+  punto,
   type Paso,
   type Respuestas,
 } from "@/lib/boceto/estado";
@@ -93,7 +94,7 @@ export default function Taller() {
       return;
     }
     el.animate([{ clipPath: recorteDe(origen) }, { clipPath: "inset(0px 0px 0px 0px round 0px)" }], {
-      duration: 520,
+      duration: 480,
       easing: "cubic-bezier(0.32, 0.72, 0, 1)",
     });
     // Solo al abrir.
@@ -158,12 +159,19 @@ export default function Taller() {
     const m = muelle.current;
     const el = raiz.current;
     if (!m || !el) return;
+    let cuadro = 0;
     const ro = new ResizeObserver(() => {
-      const abajo = window.innerWidth < 1024;
-      el.style.setProperty("--dock", abajo ? `${m.offsetHeight}px` : "0px");
+      cancelAnimationFrame(cuadro);
+      cuadro = requestAnimationFrame(() => {
+        const abajo = window.innerWidth < 1024;
+        el.style.setProperty("--dock", abajo ? `${m.offsetHeight}px` : "0px");
+      });
     });
     ro.observe(m);
-    return () => ro.disconnect();
+    return () => {
+      cancelAnimationFrame(cuadro);
+      ro.disconnect();
+    };
   }, []);
 
   /* ── las respuestas ────────────────────────────────────────── */
@@ -474,7 +482,7 @@ export default function Taller() {
         <div className="taller-cuerpo" key={paso}>
           {paso !== "final" && paso !== "rubro" && paso !== "nombre" ? <FraseResumen respuestas={r} className="taller-frase" /> : null}
           <h2 ref={titulo} tabIndex={-1} className="taller-pregunta">
-            {paso === "final" ? (b.tieneNombre ? `Esta es ${b.nombre}.` : "Esta es tu web.") : preguntas[paso]}
+            {paso === "final" ? (b.tieneNombre ? punto(`Esta es ${b.nombre}`) : "Esta es tu web.") : preguntas[paso]}
           </h2>
           {paso === "nombre" ? <p className="taller-pista-texto">Escribilo sobre tu web, donde dice «{b.rubro.sinNombre}».</p> : null}
           <div className="mt-3 lg:mt-7">{contenido}</div>

@@ -230,7 +230,8 @@ export function pasoPendiente(r: Respuestas): Paso {
 
 /* ── la frase ────────────────────────────────────────────────── */
 
-const punto = (t: string) => (/[.!?…]$/.test(t) ? t : `${t}.`);
+/** Cierra una oración sin duplicar el punto de «Cía.». */
+export const punto = (t: string) => (/[.!?…]$/.test(t) ? t : `${t}.`);
 
 /** «Tengo una inmobiliaria», o algo que suene bien con lo que haya escrito. */
 export function fraseTengo(r: Respuestas) {

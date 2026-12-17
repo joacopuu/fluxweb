@@ -333,93 +333,83 @@ export const cases: CaseStudy[] = [
     place: "Córdoba, Argentina",
     year: "2026",
     live: null,
-    summary:
-      "El portfolio anterior decía que cada sitio se parece a su cliente. Este lo tenía que demostrar.",
+    summary: "Un sitio que, en vez de contarte cómo sería tu web, te la muestra con tu nombre puesto.",
     highlights: [
-      "La página cambia de piel cuando entrás a cada caso.",
-      "Se entra a los trabajos por una letra del lema.",
-      "WhatsApp está siempre a mano, con el mensaje ya escrito.",
+      "Tocás lo que tenés entre manos y aparece tu página.",
+      "El nombre se escribe directo sobre el titular.",
+      "El sitio cambia de piel según de quién habla.",
     ],
-    cta: "¿Querés un sitio con este nivel de detalle?",
-    lead: "El portfolio del estudio, hecho como les hacemos los sitios a los clientes.",
+    cta: "¿Vemos cómo quedaría la tuya?",
+    lead: "Nuestro propio sitio, hecho para sacarle el miedo a quien nunca encargó una web.",
     problem:
-      "El portfolio anterior decía que cada sitio se parece a su cliente. Este lo tenía que demostrar. Y faltaban cosas básicas: WhatsApp a mano, casos contados en serio y una imagen al compartir el link.",
+      "Encargar una web es pagar por algo que todavía no viste. Un portfolio lindo no resuelve eso. Queríamos que cualquiera pudiera ver la suya antes de escribirnos.",
     hero: desk(
       "/work/fluxweb/portada.webp",
-      "Portada de este sitio: el titular Tenés la idea sobre fondo tinta y, debajo, una fila curva con pantallas de BeClean y de Mirande Aybar.",
+      "Portada de este sitio: el titular Mirá tu web antes de encargarla, una oración con palabras subrayadas para tocar y, a la derecha, la web de muestra de una inmobiliaria.",
     ),
     decisions: [
       {
-        title: "Que la página cambie de piel",
-        body: "Cuando entrás a Mirande, el sitio entero pasa a pizarra y crema. En BeClean, a verde petróleo y menta. Fondo, texto, acento y navegación cambian juntos. Es el argumento del estudio, mostrado en vez de dicho.",
+        title: "Una oración en lugar de un formulario",
+        body: "«Tengo una inmobiliaria, un producto nuevo, una marca…». Tocás tu palabra y ya empezaste. Cada respuesta completa la oración, y al final es el mensaje que nos llega por WhatsApp.",
       },
       {
-        title: "Los trabajos primero",
-        body: "El hero no nos muestra a nosotros. Muestra pantallas de sitios que están en línea, corriendo por dentro de un cilindro que se puede arrastrar.",
+        title: "Que la web se arme a la vista",
+        body: "Cada respuesta cambia una sola cosa de la página, y es la que se mueve. El nombre se escribe sobre el titular, el objetivo cambia el botón y las secciones, y el carácter se elige deslizando.",
       },
       {
-        title: "WhatsApp a mano, sin molestar",
-        body: "Un botón en la navegación y uno flotante en el celular. El mensaje ya viene escrito según la sección desde la que lo tocás. Sin ventanas emergentes.",
+        title: "Cuatro caracteres, no cuatro colores",
+        body: "Sobria, cálida, atrevida o exclusiva. Cambian la composición, la letra, la luz y el movimiento. El mismo negocio parece de otra persona.",
       },
       {
-        title: "Rápido antes que vistoso",
-        body: "Lo que no hace falta al cargar, no se carga. El portal, el formulario y las animaciones de scroll llegan cuando se necesitan.",
+        title: "Nada de fotos de stock",
+        body: "Las casas, los frascos y los sillones son escenas que programamos: geometría y luz, con los colores de cada boceto. Pesan menos que una foto y no están en ningún otro lado.",
       },
     ],
     details: [
       {
-        title: "Se entra por una letra",
-        body: "El lema dice «Diseñamos proyectos que fluyen». Al bajar, la cámara entra por la tinta de una letra de FLUYEN, y del otro lado están los proyectos.",
+        title: "Tu nombre, letra por letra",
+        body: "No hay un campo al costado. Se escribe sobre la web, con la tipografía de la web, y el titular se acomoda mientras tipeás.",
         shot: desk(
-          "/work/fluxweb/portal.webp",
-          "El portal de este sitio a mitad de camino: las letras de FLUYEN, enormes y en crema, ocupan toda la pantalla sobre fondo tinta.",
+          "/work/fluxweb/nombre.webp",
+          "La encuesta en escritorio: a la izquierda la pregunta Cómo se llama y a la derecha la web cálida de un consultorio con el nombre Lic. Ana Muñoz escrito en el titular.",
         ),
         layout: "ancho",
       },
       {
-        title: "La piel de cada cliente",
-        body: "Acá la página ya es de Mirande: pizarra, crema y titulares en sans, como en su sitio. Un poco más abajo va a ser de BeClean.",
+        title: "La misma, con otro carácter",
+        body: "Cuatro versiones una al lado de la otra. En el celular la página va pegada al dedo, y al soltar sigue con el envión que traía.",
         shot: desk(
-          "/work/fluxweb/piel.webp",
-          "La home de este sitio con la piel de Mirande Aybar: fondo pizarra, el nombre del cliente en letras grandes y su portada dentro de un marco de navegador.",
+          "/work/fluxweb/caracter.webp",
+          "La encuesta en la pregunta Cómo la sentís, con la versión atrevida de una peluquería: fondo amarillo y el nombre Corte Norte en letras enormes.",
         ),
         layout: "derecha",
       },
       {
-        title: "Las automatizaciones, en su lugar",
-        body: "En el portfolio anterior, «¿Qué te está comiendo el día?» era protagonista. Ahora vive dentro de su servicio: elegís un dolor y ves qué entra, qué sucede y qué sale.",
+        title: "Se entra por una letra",
+        body: "El lema dice «Diseñamos proyectos que fluyen». Al bajar, la cámara entra por la tinta de FLUYEN y del otro lado están los trabajos.",
         shot: desk(
-          "/work/fluxweb/servicios.webp",
-          "La lista de servicios de este sitio con Turnos, reservas y automatizaciones abierto, y adentro el selector Qué te está comiendo el día.",
+          "/work/fluxweb/portal.webp",
+          "El portal de este sitio: la frase Diseñamos proyectos que FLUYEN, con la última palabra enorme y en crema sobre fondo tinta.",
         ),
         layout: "izquierda",
       },
       {
-        title: "Te contestamos lo que ya estás pensando",
-        body: "Elegís quién sos y cambian la objeción, la respuesta y hasta el mensaje de WhatsApp del botón.",
+        title: "La piel de cada cliente",
+        body: "Acá la página ya es de Mirande: pizarra, crema y titulares en sans, como en su sitio. Un poco más abajo va a ser de BeClean, y después, tuya.",
         shot: desk(
-          "/work/fluxweb/publico.webp",
-          "La sección Para quién de este sitio con la opción una inmobiliaria elegida: la objeción Ya estoy en los portales y la respuesta en letras grandes.",
+          "/work/fluxweb/piel.webp",
+          "La home de este sitio con la piel de Mirande Aybar: fondo pizarra, su portada dentro de un marco de navegador y el nombre del cliente en letras grandes.",
         ),
         layout: "derecha",
       },
     ],
     mobile: {
       title: "Pensado desde el celular",
-      body: "La mayoría llega desde Instagram, con el pulgar. El hero, el proceso y el formulario se diseñaron primero para esa pantalla.",
+      body: "La mayoría llega desde Instagram, con el pulgar. Del primer toque al WhatsApp escrito hay menos de un minuto.",
       shots: [
-        phone(
-          "/work/fluxweb/m-portada.webp",
-          "Portada de este sitio en un celular: el titular, los dos botones y el cilindro de trabajos debajo.",
-        ),
-        phone(
-          "/work/fluxweb/m-proceso.webp",
-          "La sección Cómo trabajamos en un celular: las etapas a la derecha de una línea que se dibuja al bajar.",
-        ),
-        phone(
-          "/work/fluxweb/m-formulario.webp",
-          "El formulario de contacto de este sitio en un celular, en la primera de cinco preguntas.",
-        ),
+        phone("/work/fluxweb/m-portada.webp", "Portada de este sitio en un celular, con la oración para tocar y una web asomando abajo."),
+        phone("/work/fluxweb/m-caracter.webp", "La encuesta en un celular: la versión cálida de un almacén y las cuatro opciones de carácter."),
+        phone("/work/fluxweb/m-final.webp", "El final de la encuesta en un celular: la web terminada y los botones Quiero esta web y Compartir."),
       ],
     },
     deliverables: [
@@ -431,7 +421,7 @@ export const cases: CaseStudy[] = [
     seo: {
       title: "Caso FluxWeb: cómo hicimos nuestro propio sitio",
       description:
-        "El detrás de escena del portfolio de FluxWeb: un sitio que cambia de piel según el cliente que muestra, con un portal tipográfico y un cilindro de trabajos.",
+        "El detrás de escena del sitio de FluxWeb: una encuesta donde tu web se arma sola mientras contestás, con tu nombre puesto.",
     },
   },
 ];

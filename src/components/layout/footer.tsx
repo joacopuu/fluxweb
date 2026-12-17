@@ -12,7 +12,7 @@ import { BotonArmar } from "@/components/encuesta/entrada";
 function Column({ title, children, className }: { title: string; children: React.ReactNode; className?: string }) {
   return (
     <div className={className}>
-      <h3 className="t-small mb-4 font-medium text-muted">{title}</h3>
+      <h2 className="t-small mb-4 font-medium text-muted">{title}</h2>
       <ul className="flex flex-col gap-2.5 text-[0.9375rem]">{children}</ul>
     </div>
   );
@@ -77,7 +77,7 @@ export function Footer() {
               </li>
             ))}
           </Column>
-          <Column title="Contacto" className="max-sm:order-4 max-sm:[&_a]:text-[0.875rem]">
+          <Column title="Contacto" className="max-sm:order-4 max-sm:col-span-2">
             <li>
               <a href={`mailto:${site.email}`} className="link [overflow-wrap:anywhere]">
                 {site.email}

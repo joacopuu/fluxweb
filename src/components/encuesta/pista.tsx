@@ -170,6 +170,8 @@ export function Pista({
     const bajar = (e: PointerEvent) => {
       frenarRecorrido();
       if (e.pointerType === "mouse" && e.button !== 0) return;
+      // Un segundo dedo no se lleva la página.
+      if (id !== null) return;
       if ((e.target as Element).closest("input, textarea")) return;
       id = e.pointerId;
       tomado = false;

@@ -3,7 +3,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { cases, type CaseStudy } from "@/content/cases";
-import { Invitacion } from "@/components/encuesta/entrada";
 import { BrowserFrame, PhoneFrame } from "@/components/ui/frames";
 import { LazyClip } from "@/components/ui/lazy-clip";
 import { Drift, Unveil } from "@/components/ui/scroll-fx";
@@ -132,14 +131,6 @@ function Chapter({ item, flip }: { item: CaseStudy; flip: boolean }) {
           </div>
         </div>
       </div>
-
-      {item.datos ? (
-        <div className="wrap mt-[clamp(2.5rem,5.5vw,5rem)]">
-          <Invitacion desde={`trabajo_${item.slug}`} datos={item.datos} claseFrase="t-client-sub">
-            {item.cta}
-          </Invitacion>
-        </div>
-      ) : null}
     </section>
   );
 }

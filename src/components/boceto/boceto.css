@@ -239,6 +239,9 @@
   font: inherit;
   cursor: pointer;
 }
+.bo-agenda button:active {
+  opacity: 0.7;
+}
 .bo-servicios {
   display: flex;
   flex-wrap: wrap;
@@ -1223,6 +1226,11 @@
     grid-column: 1 / -1;
     font-size: min(25cqw, calc(176cqw / var(--largo)), calc(var(--alto) * 0.78 / var(--palabras)));
   }
+  /* El objeto va a la derecha: el nombre corta antes de quedar atrás. */
+  .bo-atrevida .bo-con-objeto .bo-nombre {
+    max-width: 68cqw;
+    font-size: min(25cqw, calc(116cqw / var(--largo)), calc(var(--alto) * 0.78 / var(--palabras)));
+  }
   .bo-atrevida[data-escena="inmobiliaria"] .bo-portada .bo-img {
     object-position: 50% 12%;
   }
@@ -1355,7 +1363,7 @@
   position: relative;
   display: grid;
   align-items: end;
-  min-height: max(var(--alto), 34rem);
+  min-height: max(var(--alto), 24rem);
   overflow: clip;
 }
 /* La imagen se disuelve en el color de la página con una máscara: con un

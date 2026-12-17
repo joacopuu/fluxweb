@@ -13,12 +13,12 @@ export function Studio() {
       aria-labelledby="estudio-titulo"
     >
       <div className="wrap">
-        <h2 id="estudio-titulo" className="t-lead max-w-[40ch]">
+        <h2 id="estudio-titulo" className="t-lead max-w-[40ch] [text-wrap:balance]">
           Somos tres, en Córdoba. El que te contesta es el que la hace.
         </h2>
         <ul className="mt-[clamp(1.5rem,3vw,2.5rem)]">
           {team.map((person) => (
-            <li key={person.name} className="border-t border-line py-[clamp(1.1rem,2vw,1.75rem)] lg:grid lg:grid-cols-[1.5fr_1fr_auto] lg:items-baseline lg:gap-8">
+            <li key={person.name} className="border-t border-line py-[clamp(1.1rem,2vw,1.75rem)] lg:grid lg:grid-cols-[1.5fr_1fr_12rem] lg:items-baseline lg:gap-8">
               <h3 className="font-display text-[clamp(2rem,5.2vw,4.75rem)] font-medium leading-[1.02] tracking-[-0.03em]">
                 {person.name}
               </h3>
