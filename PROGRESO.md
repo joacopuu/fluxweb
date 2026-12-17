@@ -1,5 +1,64 @@
 # PROGRESO
 
+## Segunda etapa: la encuesta donde tu web se arma sola (17/12/2026, de 02:17 a 04:10)
+
+**Estado: terminado y subido a `main`. Sin publicar:** la sesión de Wrangler venció y el encargo pedía no iniciar otra. Ver `PENDIENTES.md` §1.
+
+### Qué causaba cada bug
+
+| Bug | Causa | Arreglo | Prueba |
+|---|---|---|---|
+| No se podía escribir | El `ref` que enfocaba la pregunta se creaba en cada render, así que React lo ejecutaba con cada tecla y se llevaba el foco | La encuesta se rehízo; el foco se mueve solo al cambiar de pregunta | `pruebas/escribir.spec.ts` |
+| Baldosas encimadas | Cada baldosa tenía su animación; al cambiar la velocidad, cada una resolvía su tiempo en otro cuadro | Las baldosas van pegadas a un aro y gira solo el aro: un reloj | `pruebas/cilindro.spec.ts` |
+| Franja crema en 01, 05 y 07 | La captura incluía el canal de la barra de scroll (8 a 11 px) | `scripts/arreglar-baldosas.mjs` | |
+| Esquinas cortadas | El alto no contemplaba que los costados se agrandan 1,8 veces | El alto sale de la perspectiva | |
+| Consultas perdidas | La ruta respondía que salió bien sin enviar si pasaban menos de 4 s o si el campo trampa venía completo | Ningún control descarta: lo dudoso se marca y se envía, y lo que no sale avisa y ofrece otras salidas | `pruebas/sitio.spec.ts` |
+| Cursor pegado | Solo se actualizaba al mover el mouse | Se vuelve a mirar qué hay debajo al scrollear | |
+
+Encontrados en el camino: el texto gris de ejemplo tapaba el campo del nombre y se comía el toque; una pantalla crema vacía al salir del portal; y siete más en la revisión de código (entre ellos, que el zoom con dos dedos encogía la encuesta y que abrir un enlace ajeno podía borrar el boceto propio).
+
+### Lo medido
+
+| Criterio | Resultado |
+|---|---|
+| Lighthouse mobile, build local (perf / a11y / BP / SEO) | Home, BeClean, FluxWeb y Privacidad: 100 / 100 / 100 / 100. Mirande: 96 / 100 / 100 / 100. `/boceto`: 93 / 100 / 100 / 66 |
+| Por qué `/boceto` da 66 en SEO | Lleva `noindex` a propósito: cada boceto vive en el enlace, no hay nada que indexar |
+| LCP | Home 1,1 s. Mirande 2,7 s simulado, 0,4 s observado |
+| Desfase entre baldosas | 0 ms en diez recargas, y después de arrastrar, cambiar el tamaño y cambiar de pestaña |
+| Pruebas automáticas | 56 de 56 en el build. 36 de 36 en el runtime de Workers local |
+| Scroll horizontal | Ninguno, 7 páginas en 9 anchos de 320 a 2560 |
+| Bocetos | Los 32 (8 rubros por 4 caracteres) mirados en celular y escritorio. Además, cada objetivo a 320, 768 y 1280 con nombres difíciles: nada se sale y ninguna palabra se parte |
+| Contraste | Las 28 paletas cumplen AA en texto y botones |
+| Encuesta | Siete toques del hero al WhatsApp. También en WebKit (iPhone 13 simulado) |
+
+### Qué cambió gracias a cada skill
+
+| Skill | Qué cambió |
+|---|---|
+| `review-page` | El diagnóstico: el hero pedía un WhatsApp en frío, la encuesta estaba al 83 % y el portal tenía una pantalla vacía |
+| `find-animation-opportunities`, `animation-vocabulary` | Dónde no animar: equipo, preguntas, precios y contacto no tienen entrada |
+| `frontend-design`, `design-taste-frontend`, `ui-ux-pro-max`, `design-system` | Comparar tres conceptos con contenido real. Su consejo de no usar serif ni cambiar de tema entre secciones se descartó: gana la marca |
+| `landing-page`, `content-creation` | Servicios dichos por lo que tiene que pasar («Quiero que me compren») y una función por sección |
+| `choreograph` | Un protagonista por respuesta, y la pregunta siguiente no espera a que termine el recorrido |
+| `animate` | El recorte que crece desde lo que se tocó, con la misma curva al volver, y más corta |
+| `apple-design`, `gestures` | La página pegada al dedo, resistencia en las puntas, velocidad heredada al soltar, se puede volver a agarrar |
+| `animation-performance` | La posición se escribe directo en el elemento, sin pasar por React ni por variables heredadas |
+| `mobile-native` | Campos de 16 px o más, alto según el teclado, zonas seguras, sin destello al tocar, la barra del teléfono toma el color del boceto |
+| `emil-design-eng`, `improve-animations` | Un segundo dedo no se lleva la página, respuesta al apoyar en los enlaces chicos, apertura más corta |
+| `product-tracking-implement-tracking` | Nombres de eventos en un solo lugar y exclusión del equipo (`/?equipo=1`) |
+| `break-ui`, `brand-review` | Se aplicaron sus criterios (estaban cargadas de la etapa anterior): nombres extremos en las pruebas y la mención a Wix afuera |
+| `seo-audit` | Datos estructurados de preguntas y casos, y las dos imágenes para compartir |
+| `code-review` | Siete errores corregidos |
+
+### Dos rondas de crítica
+
+1. **1536×730 y 768:** «inmobiliari/a» cortada, un instante vacío al atravesar la letra, aire de más después de la fila curva. Corregido, con una prueba para lo primero.
+2. **375 y 1280:** el objeto tapaba la última letra de «Tu marca», tres botones iguales seguidos después de BeClean, el email cortado en el pie, columnas del equipo desalineadas, capturas viejas en el caso propio. Corregido.
+
+---
+
+# Primera etapa (13/11/2026)
+
 Hora de inicio: **viernes 13/11/2026, 02:16:58** (reloj de la máquina).
 
 ## El reloj, con honestidad

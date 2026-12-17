@@ -1,6 +1,6 @@
-# FluxWeb · portfolio
+# FluxWeb · sitio
 
-El sitio del estudio. Next.js 16 (App Router), TypeScript estricto, Tailwind 4, GSAP, Lenis y Motion, publicado en Cloudflare Workers con `@opennextjs/cloudflare`.
+El sitio del estudio, armado alrededor de una encuesta donde la web de cada persona se construye sola mientras contesta. Next.js 16 (App Router), TypeScript estricto, Tailwind 4, GSAP, Lenis y Motion, publicado en Cloudflare Workers con `@opennextjs/cloudflare`.
 
 Documentos que acompañan al código:
 
@@ -29,8 +29,9 @@ Abre en http://localhost:3000.
 | `npm run build` | Build de producción de Next. |
 | `npm run lint` | ESLint. |
 | `npm run typecheck` | TypeScript sin emitir. |
+| `npm test` | Pruebas automáticas sobre el build (primero `npm run build`). Con `BASE_URL=https://…` corren contra un sitio publicado. |
 | `npm run preview` | Build con OpenNext y vista previa local **con el runtime de Workers** (http://localhost:8787). Es la prueba que vale antes de publicar. |
-| `npm run deploy` | Build con OpenNext y publicación en Cloudflare. |
+| `npm run deploy` | Build y publicación en Cloudflare. Se niega si el Worker no se llama `fluxweb-v2`. |
 | `npm run cf-typegen` | Genera los tipos de los bindings de Cloudflare. |
 
 ## Variables de entorno
@@ -67,41 +68,73 @@ npm run deploy
 
 Publicado desde el 13/11/2026 en **https://fluxweb-v2.joaquinpugatrossero.workers.dev**. Esa URL es el valor por defecto de `src/config/site.ts`; si el sitio pasa a otra dirección, definir `NEXT_PUBLIC_SITE_URL` y volver a publicar, para que la canónica y las `og:image` apunten al lugar correcto.
 
+## Medición
+
+Sin cookies, sin IP y sin identificadores: se cuenta qué pasó, nunca quién. Los nombres de los eventos están en [`src/lib/medir.ts`](src/lib/medir.ts), los guarda [`src/app/api/evento/route.ts`](src/app/api/evento/route.ts) en **Analytics Engine** (conjunto `fluxweb_eventos`, se borra solo a los tres meses).
+
+**La primera vez** hay que habilitar Analytics Engine en el panel de Cloudflare (Workers y Pages). Si no está habilitado, `npm run deploy` publica igual, sin medición, y lo avisa.
+
+**Para no contarse a ustedes mismos:** entrar una vez a `/?equipo=1` en cada navegador del equipo (`/?equipo=0` lo deshace).
+
+| Columna | Qué guarda |
+|---|---|
+| `blob1` | evento: `encuesta_vista`, `encuesta_empezada`, `encuesta_paso`, `encuesta_terminada`, `encuesta_compartida`, `boceto_abierto`, `whatsapp`, `email` |
+| `blob2` | desde dónde: `portada`, `flotante`, `servicio_…`, `duda_…`, `caso_…`, `contacto`, `enlace`… |
+| `blob3` y `blob4` | paso y opción elegida |
+| `blob5` | rubro |
+| `blob6` | `celular` o `escritorio` |
+
+Se lee con SQL. Hace falta un token de API con permiso «Account Analytics: Read»:
+
+```bash
+curl "https://api.cloudflare.com/client/v4/accounts/$CUENTA/analytics_engine/sql" -H "Authorization: Bearer $TOKEN" -d "SELECT blob1 AS evento, SUM(_sample_interval) AS veces FROM fluxweb_eventos WHERE timestamp > NOW() - INTERVAL '7' DAY GROUP BY evento ORDER BY veces DESC"
+```
+
+Las tres consultas que importan (cambiar lo que va después de `-d`):
+
+- **El embudo:** la de arriba. Empezadas sobre vistas, terminadas sobre empezadas, WhatsApp sobre terminadas.
+- **En qué pregunta se van:** `SELECT blob3 AS paso, SUM(_sample_interval) AS veces FROM fluxweb_eventos WHERE blob1 = 'encuesta_paso' GROUP BY paso ORDER BY veces DESC`
+- **Qué entrada trae consultas:** `SELECT blob2 AS desde, SUM(_sample_interval) AS veces FROM fluxweb_eventos WHERE blob1 = 'whatsapp' GROUP BY desde ORDER BY veces DESC`
+
 ## Estructura
 
 ```
 src/
   app/
-    layout.tsx              layout raíz: fuentes, metadatos, JSON-LD, nav y footer
     page.tsx                la home
-    globals.css             tokens, pieles, tipografía y motion
-    fonts.ts                tipografías (next/font)
-    trabajos/[slug]/        página de cada caso y su og:image
+    boceto/                 la página que abre el enlace compartido
+    trabajos/[slug]/        página de cada caso
     privacidad/             política de privacidad
-    not-found.tsx           404
-    api/contacto/route.ts   envío del formulario (zod, Resend por fetch, límite por IP)
-    opengraph-image.tsx     og:image de la home
-    sitemap.ts, robots.ts
-  config/
-    site.ts                 datos del estudio: enlaces, WhatsApp, equipo, stack
-    whatsapp.ts             mensajes de WhatsApp de cada sección
+    api/contacto/           envío por email (zod, Resend por fetch)
+    api/evento/             medición
   content/
-    cases.ts                los casos de estudio
-    services.ts             los servicios y el bloque de automatizaciones
-    audiences.ts            «Para quién»: público, objeción y respuesta
-    home.ts                 etapas, hechos, preguntas y opciones del formulario
+    rubros.ts               todo lo que dice cada boceto, y las respuestas de la encuesta
+    cases.ts, services.ts, audiences.ts, home.ts
   components/
-    sections/               una sección de la home por archivo
-    layout/                 nav, footer, cursor, scroll suave, zonas
-    ui/                     piezas reutilizables (marcos, cilindro, portal, etc.)
-    brand/                  isotipo
-  lib/
-    zones.ts                piel del sitio y contexto de WhatsApp según la sección
-    scroll-kit.ts           carga de ScrollTrigger y SplitText con el primer scroll
-    contact.ts              validación del formulario (la usan cliente y servidor)
-    og.tsx, og-fonts.ts     og:image con next/og
-public/work/                capturas y clips de los trabajos
+    boceto/                 la web de muestra: composición (tsx), estilos (css) y tipografías
+    encuesta/               la encuesta: taller, pista deslizable, frase, final, entradas
+    sections/ layout/ ui/ brand/
+  lib/boceto/
+    estado.ts               de las respuestas al boceto, el mensaje y el enlace
+    encuesta.ts             la encuesta como una sola, compartida por todas las entradas
+    paletas.ts              28 paletas: rubro por carácter
+  lib/medir.ts              eventos
+scripts/
+  arte/                     las escenas de los bocetos (WebGL) y su render
+  publicar.mjs              `npm run deploy`
+  og.mjs, capturas-caso.mjs imágenes para compartir y del caso propio
+  copy.mjs                  arma COPY.md
+pruebas/                    Playwright
+public/boceto/              las escenas renderizadas
 ```
+
+## Cómo agregar un rubro a la encuesta
+
+1. **Contenido:** un objeto en [`src/content/rubros.ts`](src/content/rubros.ts) y su lugar en `ordenRubros`.
+2. **Colores:** cuatro paletas en [`src/lib/boceto/paletas.ts`](src/lib/boceto/paletas.ts). Las pruebas avisan si algo no se lee.
+3. **Escena:** una función en [`scripts/arte/escenas.glsl`](scripts/arte/escenas.glsl), con una variante principal y tres piezas. `PRUEBA=1 node scripts/arte/render.mjs <rubro>` la dibuja en chico; sin `PRUEBA`, en calidad final.
+
+Cambiar una paleta obliga a volver a renderizar ese rubro.
 
 ## Cómo agregar un caso
 
@@ -116,19 +149,19 @@ Para el clip de la home: un MP4 H.264 sin audio, de hasta 1 MB, más un póster 
 
 ## Cómo agregar un servicio
 
-Sumar un objeto al array `services` de [`src/content/services.ts`](src/content/services.ts). El orden del array es el orden en pantalla (de lo más pedido a lo más específico). Si el ejemplo es un trabajo real, completar `real` con el enlace al caso y una captura que no se use en otro lado. Agregar la misma opción a `form.needs` en [`src/content/home.ts`](src/content/home.ts) para que aparezca en el formulario.
+Sumar un objeto al array `services` de [`src/content/services.ts`](src/content/services.ts). `name` completa la frase «Quiero…» y `datos` es lo que la encuesta ya sabe si la abren desde ahí.
 
 ## Cómo cambiar un texto
 
-Todo el texto vive en `src/content/` y `src/config/`. [`COPY.md`](COPY.md) es la versión para leer de corrido: conviene mantenerlo al día cuando se cambia algo.
+Todo el texto vive en `src/content/` y `src/config/`. [`COPY.md`](COPY.md) es la versión para leer de corrido; se rehace con `node scripts/copy.mjs`.
 
 ## Dos decisiones técnicas que conviene conocer
 
 - **Las pieles.** Cada sección declara `data-zone-skin`. Un observador (`ZoneWatcher`) aplica en `<html>` la de la sección que cruza el centro de la pantalla, y los colores, registrados con `@property`, se interpolan.
-- **Qué se carga y cuándo.** El hero no depende de JavaScript para mostrarse. ScrollTrigger, SplitText, el portal y el formulario se cargan cuando hacen falta (primer scroll o cercanía a la pantalla), y las secciones debajo del pliegue usan `content-visibility: auto`. El porqué está en `DESIGN.md` §7.
+- **Qué se carga y cuándo.** El hero no depende de JavaScript para mostrarse. ScrollTrigger, SplitText, el portal y la encuesta se cargan cuando hacen falta (primer scroll o cercanía a la pantalla), y las secciones debajo del pliegue usan `content-visibility: auto`. El porqué está en `DESIGN.md` §7.
 
 ## Licencias de terceros
 
 - **Glyph Portal** © 2026 Christian Katzmann, MIT. El aviso está en [`src/components/ui/glyph-portal.tsx`](src/components/ui/glyph-portal.tsx).
 - **Tilted Grid Hero**, de ruixen.ui (21st.dev), adaptado en [`src/components/ui/tilted-grid-hero.tsx`](src/components/ui/tilted-grid-hero.tsx).
-- Tipografías Playfair Display, Geist y Geist Mono: SIL Open Font License 1.1.
+- Tipografías Playfair Display, Geist y Geist Mono, y las de los bocetos (Host Grotesk, Young Serif, Figtree, Archivo, Cormorant y Jost): SIL Open Font License 1.1.

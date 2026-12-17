@@ -1,45 +1,51 @@
 # PENDIENTES
 
-Lo que necesita una acción o una decisión del equipo. Ordenado por urgencia.
+Lo que necesita una acción o una decisión del equipo, ordenado por cuánto ayuda a vender.
 
-## Publicación
+## 1. Publicar (frena todo lo demás)
 
-1. **Publicado el 13/11/2026** en https://fluxweb-v2.joaquinpugatrossero.workers.dev, como Worker `fluxweb-v2`, después de que Joaquín autorizara a Wrangler desde su navegador. En esa cuenta de Cloudflare no existe ningún Worker `fluxweb`: el sitio anterior vive en otra cuenta y no se tocó.
-2. **URL pública.** Ya es el valor por defecto de `src/config/site.ts` (canónica, sitemap y `og:image` verificados en vivo). Wrangler quedó con sesión iniciada en esta máquina; para cerrarla, `npx wrangler logout`.
-3. **`RESEND_API_KEY`.** Sin la clave, el formulario ofrece solo "Seguir por WhatsApp" (probado). Para sumar el envío por email: `npx wrangler secret put RESEND_API_KEY` y `npx wrangler secret put CONTACT_FROM_EMAIL` con un remitente de un dominio verificado en Resend.
+**La sesión de Wrangler venció el 17/12/2026 y el encargo pedía no iniciar otra.** El sitio en línea sigue siendo el anterior, con los bugs. Para publicar lo nuevo:
 
-## Para confirmar (lo escribí yo y habla por ustedes)
+```bash
+npx wrangler login
+```
 
-4. **El "detalle favorito" de cada integrante es un borrador mío.** Está en `src/config/site.ts` (campo `favorite`). Que cada uno lo confirme o lo cambie por el suyo.
-5. **Promesas de respuesta.** El sitio dice "Te contesta alguno de los tres" y "Te respondemos dentro de las próximas 24 horas hábiles" (esta última venía del portfolio anterior). Confirmar que se sostienen.
-6. **Duración de las etapas.** El perfil da el plazo total, no el de cada etapa. Escribí "Media hora de charla", "Antes de programar una línea", "El grueso del plazo" y "El día del lanzamiento y los meses que siguen". Si quieren días concretos por etapa, van en `src/content/home.ts`.
-7. **Se nombra a Wix** en "Para quién" y en las preguntas, porque el encargo pedía usar la tabla del perfil tal cual. El perfil de redes pide no nombrar marcas. Decidan cuál manda en el sitio.
-8. **Mirande tiene 33 propiedades publicadas, no 31.** El sitio dice "más de 30" para no quedar viejo. Conviene actualizar el número en `FluxWeb_Perfil.md`.
-9. **Dos capturas de Mirande muestran su teléfono y su email de contacto** (`formulario.webp` y `m-formulario.webp`). Son datos públicos de su sitio y se ven chicos, pero el perfil pide no ponerlos en primer plano. Si prefieren, se reemplazan.
-10. **Privacidad.** El texto es claro y corto, pero no lo revisó nadie con formación legal.
+```bash
+npm run deploy
+```
 
-## Contenido que falta
+Después, revisar en vivo:
 
-11. **Fotos del equipo.** No usé ninguna: el perfil de marca pide el OK de Joaquín antes de mostrar al equipo, y el encargo prohíbe caras de stock o generadas. La sección está resuelta con tipografía. Si aprueban fotos, van arriba del nombre de cada persona en `src/components/sections/studio.tsx`, con duotono oliva y grano.
-12. **Testimonios.** No hay, así que no hay sección. Cuando existan, el lugar natural es al final de cada página de caso.
-13. **Instagram.** El conector no conectó. No recorrí la cuenta buscando fotos ni métricas nuevas: usé lo que ya estaba documentado en `Sitios_y_Cuenta_v2.md`.
+```bash
+BASE_URL=https://fluxweb-v2.joaquinpugatrossero.workers.dev npx playwright test
+```
 
-## Pruebas que no pude hacer
+## 2. Para vender más
 
-14. **Safari real.** Probé con el WebKit de Playwright para Windows: portal, pieles, formulario y navegación andan bien y sin errores. Pero esa versión no tiene 3D acelerado, así que **el cilindro del hero se ve como una fila plana** en lugar de curva. En Safari de iPhone o de Mac debería verse curvo, pero no lo pude confirmar. Abrir el sitio en un iPhone y mirar el hero.
-15. **Android de gama media.** La fluidez la medí con el procesador frenado 4 veces en Chrome de escritorio, no en un teléfono real.
-16. **LCP de las páginas de caso.** Medido ya sobre la URL publicada: 2,7 s simulado (1,2 a 1,4 s observado), contra los 2,5 s del criterio. Quedó a 0,2 s. El resto de los números en vivo está en `PROGRESO.md`.
+1. **Habilitar Analytics Engine** en el panel de Cloudflare (Workers y Pages), antes de publicar. Sin eso el sitio anda igual, pero no van a saber en qué pregunta se va la gente. Cómo leerlo: `README.md`, «Medición».
+2. **Marcar los navegadores del equipo** entrando una vez a `/?equipo=1`, para no contarse.
+3. **Dominio propio.** El enlace que comparten los clientes dice `workers.dev`, y resta confianza.
+4. **`RESEND_API_KEY` y `CONTACT_FROM_EMAIL`** con `npx wrangler secret put`. Sin la clave, el formulario abre el correo de la persona con el mensaje escrito: no se pierde nada, pero es un paso más.
+5. **Un testimonio real** de Mirande o de BeClean. Es lo que más falta para quien duda. No inventamos ninguno.
 
-## Quedó afuera
+## 3. Para confirmar
 
-17. **Easter egg** y **versión en inglés.** Prioridad 3 del encargo. El tercer caso (`/trabajos/fluxweb`) sí entró.
-18. **Reel del estudio.** El portfolio anterior tenía "Treinta segundos del estudio en movimiento". Decidí no sumarlo: los dos clips de los casos (el logo de Mirande partiéndose y la tableta de BeClean) ya muestran los sitios en movimiento, y pesan 0,9 y 0,5 MB.
-19. **Cloudflare Web Analytics.** El sitio está preparado: definir `NEXT_PUBLIC_CF_BEACON_TOKEN` con el token del panel de Cloudflare.
-20. **Dominio propio.** No se tocó ningún dominio ni DNS.
-21. **Tipografía.** Me quedé con Playfair Display. Propongo probar Playfair (la versión con eje óptico) en una segunda vuelta: el comparativo está en `DESIGN.md` §3.
+6. **«Somos tres. El que te contesta es el que la hace.»** y **«Hablás con quien la hace»**: confirmar que se sostiene con más volumen.
+7. **Los textos de los bocetos** (`COPY.md`) son de ejemplo y los escribimos nosotros. Conviene que alguien los lea entero una vez.
+8. **Privacidad.** Se actualizó con la encuesta y la medición, pero no la revisó nadie con formación legal.
 
-## Cosas que dejé en la máquina
+## 4. Pruebas que no pudimos hacer
 
-- `C:\FluxWeb - Principal\_referencia\`: el portfolio anterior clonado (sin modificar) y los dos componentes originales de 21st.dev. Se puede borrar.
-- `C:\FluxWeb - Principal\.claude\launch.json`: configuración del servidor de desarrollo para la vista previa. Se puede borrar.
-- Los commits salieron con la identidad de git de la máquina (Joaquin Puga).
+9. **Un iPhone y un Android de verdad**, entrando desde Instagram: tocar, escribir el nombre con el teclado abierto, deslizar. Se probó en Chrome y en el WebKit de Playwright, que no tienen teclado en pantalla.
+10. **Un lector de pantalla real** (VoiceOver o TalkBack). La estructura, los nombres y el foco están probados de forma automática.
+11. **Envío de email** de punta a punta: falta la clave.
+
+## 5. Qué quedó viejo en `FluxWeb_Perfil.md`
+
+No se editó, como pedía el encargo.
+
+- §4, **Plazos** («una landing, 2–3 semanas; un catálogo, 4–8»), «4 etapas con fecha» y «media hora de charla»: ya no van.
+- §2 y §3: Mirande tiene 33 propiedades publicadas, no 31.
+- §3: la respuesta «Lo hago con Wix → se nota» nombra una marca ajena; en el sitio es «Me la hago yo en un rato».
+- §9: el portfolio ya tiene `og:image` y WhatsApp.
+- Falta el dato nuevo más importante: la encuesta, y el teléfono principal (351 651 8107).

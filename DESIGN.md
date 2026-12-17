@@ -1,4 +1,49 @@
-# DESIGN · el nuevo portfolio de FluxWeb
+# DESIGN · el sitio de FluxWeb
+
+## 0. La idea que ordena todo (17/12/2026)
+
+**La próxima piel es la tuya.** El sitio ya cambiaba de piel según el cliente que mostraba. Ahora la persona que entra también tiene la suya: contesta cinco toques y ve la web de su negocio, con su nombre.
+
+### Las tres formas que comparamos
+
+Se armaron las tres con el boceto real adentro y se miraron a 375 y a 1280 px.
+
+| Concepto | Qué era | Veredicto |
+|---|---|---|
+| **A. La frase** (elegido) | La portada es una oración («Tengo una inmobiliaria, un producto nuevo…») y tocás tu palabra. Tu web toma toda la pantalla y la pregunta queda al pie. | En un celular se ven las ocho opciones y además la web asomando. La oración se completa con cada respuesta y termina siendo el mensaje de WhatsApp: una sola idea de punta a punta. |
+| B. La mesa | Preguntas a un lado, el boceto como una hoja al otro. | Se entiende, pero es un asistente de pasos como cualquiera, y en el celular la web queda tapada. |
+| C. Las vidrieras | Se contesta eligiendo entre webs en miniatura. | La más vistosa al entrar. En un teléfono muestra una opción y media de ocho, y comparar miniaturas cansa. Se rescató una parte: la web de la portada recorre sola los rubros y los caracteres. |
+
+### Los cuatro caracteres
+
+Cada uno cambia composición, letra, luz y movimiento. Ninguno usa las tipografías de FluxWeb.
+
+| Carácter | Composición | Letra | Luz | Qué se mueve |
+|---|---|---|---|---|
+| Sobria | Grilla suiza, la foto cortada contra el borde | Host Grotesk | Día claro | La foto se descubre como una cortina |
+| Cálida | Centrada, alrededor de un arco | Young Serif y Figtree | Tarde, por una ventana | El arco sube |
+| Atrevida | Una palabra que no entra y un objeto apoyado encima | Archivo condensada negra | Plana, sombra dura | Una cinta cruza la página |
+| Exclusiva | La imagen ocupa todo, el nombre como título de película | Cormorant fina y Jost | De noche, con un resplandor | La imagen se asoma despacio |
+
+Las imágenes son escenas propias: geometría y luz programadas en un shader y renderizadas con la paleta de cada boceto. Pesan entre 5 y 30 KB.
+
+### Coreografía de la encuesta: un protagonista por respuesta
+
+| Respuesta | Lo que se mueve | Lo que queda quieto |
+|---|---|---|
+| Rubro | El recorte crece desde la palabra o la web que se tocó | La portada, congelada abajo |
+| Nombre | El titular, letra por letra | Todo lo demás |
+| Objetivo | La página baja hasta la sección nueva y vuelve | La pregunta ya es la siguiente: no se espera |
+| Carácter | La página, pegada al dedo; al soltar, un resorte con su velocidad | La pregunta |
+| Dónde te encuentran | La página baja hasta la pieza que se sumó y vuelve | La propuesta |
+
+Cualquier gesto interrumpe lo que esté en movimiento. Con movimiento reducido, los cambios son directos.
+
+### Orden de la página
+
+Portada → Portal → Trabajos → El próximo es el tuyo → Quiero… (servicios) → Lo que ya estás pensando → Sabés cuánto sale antes de empezar → Quiénes somos → Preguntas → Contacto → Pie. Pasó de 22 a 14 pantallas en escritorio y de 23 a 15 en celular.
+
+Lo que sigue describe el sistema base, que se mantiene. Donde hable de la portada, del formulario o del orden anterior, manda esta sección.
 
 ## 1. Concepto
 
@@ -153,7 +198,7 @@ Todo con `next/font` (se descarga en el build y se sirve desde nuestro dominio),
 | Componente | Origen y licencia | Qué le cambiamos |
 |---|---|---|
 | **Glyph Portal** | Christian Katzmann, MIT. Bajado del registro de 21st.dev (`@Legacy/glyph-portal`). El original está en `_referencia/21st/` y el aviso de licencia se conserva en `src/components/ui/glyph-portal.tsx`. | El selector de letra queda apagado (`interactive={false}`): acá la entrada es una sola. Paleta por tokens: el papel sigue a `--bg`, el campo es crema y, una vez adentro, sigue a la piel. Playfair en lugar de Arial Black, cargada antes de montar (el portal mide la tinta con la tipografía real). Prop `hint` y rótulos en español. Se monta con el primer scroll y reserva su alto desde el arranque. Mientras se atraviesa, decide la piel del sitio: tinta afuera de la letra, crema adentro. |
-| **Tilted Grid Hero** | ruixen.ui, vía 21st.dev (`@ruixen.ui/tilted-grid-hero`). Original en `_referencia/21st/`. | Capturas reales con marco de navegador horneado en la imagen. **Arrastrable** (el original solo corre): el arrastre mueve el tiempo de las animaciones con la Web Animations API, con inercia. Arranque acelerado que frena. Se pausa fuera de pantalla. Ancho de baldosa por tamaño de pantalla (84 % en teléfono, 34 % en escritorio) y 10 tiras en lugar de 16 en teléfono. `srcset` con una versión de 640 px. **Dos correcciones al original:** animaba `visibility` junto con `transform`, lo que sacaba la animación del compositor y hacía trabajar al hilo principal en cada cuadro (ahora las baldosas fuera de cuadro se ocultan revisando el reloj de la animación cinco veces por segundo); y su pausa para movimiento reducido no funcionaba, porque el `animation` en línea pisaba la regla. `next/image` no aplica acá (cada baldosa se pinta en tiras desplazadas), así que las imágenes van pre-optimizadas en WebP. |
+| **Tilted Grid Hero** | ruixen.ui, vía 21st.dev (`@ruixen.ui/tilted-grid-hero`). Original en `_referencia/21st/`. | Capturas reales con marco de navegador horneado en la imagen. **Un solo reloj** (17/12/2026): las baldosas van pegadas a un aro y gira solo el aro, así que no se pueden desfasar. **Arrastrable**, con inercia. Arranque acelerado que frena. Se pausa fuera de pantalla. Ancho de baldosa por tamaño de pantalla (84 % en teléfono, 34 % en escritorio) y 10 tiras en lugar de 16 en teléfono. `srcset` con una versión de 640 px. **Dos correcciones al original:** animaba `visibility` junto con `transform`, lo que sacaba la animación del compositor y hacía trabajar al hilo principal en cada cuadro (ahora las baldosas fuera de cuadro se ocultan revisando el reloj de la animación cinco veces por segundo); y su pausa para movimiento reducido no funcionaba, porque el `animation` en línea pisaba la regla. `next/image` no aplica acá (cada baldosa se pinta en tiras desplazadas), así que las imágenes van pre-optimizadas en WebP. |
 | Spline Scene, Scroll Morph Hero, Arc Carousel, Background Paths | Venían pegados en el encargo. | **No se usaron.** Spline suma un runtime 3D pesado para un robot de stock. Scroll Morph secuestra la rueda del mouse. Background Paths es el fondo animado que tiene medio internet. Arc Carousel compite con el cilindro. |
 
 ## 6. Referencias: qué tomamos de cada una
