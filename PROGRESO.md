@@ -2,7 +2,21 @@
 
 ## Segunda etapa: la encuesta donde tu web se arma sola (17/12/2026, de 02:17 a 04:10)
 
-**Estado: terminado y subido a `main`. Sin publicar:** la sesión de Wrangler venció y el encargo pedía no iniciar otra. Ver `PENDIENTES.md` §1.
+**Estado: publicado el 17/12/2026** en https://fluxweb-v2.joaquinpugatrossero.workers.dev, con la medición conectada.
+
+### Lo que apareció al probar en vivo
+
+- **El botón atrás podía sacar a la persona del sitio** si lo tocaba apenas se abría la encuesta (2 de 24 intentos). El «volver» se anotaba después de mostrarla; ahora se anota antes. 60 de 60 en vivo.
+- **`/boceto` dio 404 unos segundos** después de publicar, mientras la versión nueva llegaba a todos los servidores. Después, 80 de 80. Conviene esperar un minuto antes de compartir enlaces recién publicados.
+- Las pruebas contra el sitio publicado se marcan solas como del equipo: no entran en la medición.
+
+| En el sitio publicado | Resultado |
+|---|---|
+| Pruebas automáticas | 64 de 64 |
+| Portada, Lighthouse mobile | Rendimiento entre 90 y 99 en cinco mediciones seguidas, mediana 98. Una anterior, con la máquina recién salida de las pruebas, dio 82. Accesibilidad, buenas prácticas y SEO: 100 |
+| Mirande / BeClean / FluxWeb / Privacidad / `/boceto` | Rendimiento 92 / 95 / 96 / 96 / 93, una medición cada una |
+| Consola | Limpia en las seis páginas |
+| Medición | La ruta acepta eventos (204). No se leyó un dato guardado: falta el token de lectura |
 
 ### Qué causaba cada bug
 

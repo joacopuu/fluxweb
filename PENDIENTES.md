@@ -2,27 +2,13 @@
 
 Lo que necesita una acción o una decisión del equipo, ordenado por cuánto ayuda a vender.
 
-## 1. Publicar (frena todo lo demás)
+## 1. Publicado (17/12/2026)
 
-**La sesión de Wrangler venció el 17/12/2026 y el encargo pedía no iniciar otra.** El sitio en línea sigue siendo el anterior, con los bugs. Para publicar lo nuevo:
-
-```bash
-npx wrangler login
-```
-
-```bash
-npm run deploy
-```
-
-Después, revisar en vivo:
-
-```bash
-BASE_URL=https://fluxweb-v2.joaquinpugatrossero.workers.dev npx playwright test
-```
+El sitio nuevo está en línea: https://fluxweb-v2.joaquinpugatrossero.workers.dev. La medición está conectada. Para publicar cambios: `npm run deploy` (si la sesión venció, antes `npx wrangler login`).
 
 ## 2. Para vender más
 
-1. **Habilitar Analytics Engine** en el panel de Cloudflare (Workers y Pages), antes de publicar. Sin eso el sitio anda igual, pero no van a saber en qué pregunta se va la gente. Cómo leerlo: `README.md`, «Medición».
+1. **Crear el token para leer la medición** (permiso «Account Analytics: Read»), en el panel de Cloudflare. La medición quedó conectada y acepta eventos, pero todavía nadie leyó un dato guardado: conviene comprobarlo cuanto antes. Hay un evento rotulado `prueba` del 17/12/2026 para reconocerlo. Cómo leerlos: `README.md`, «Medición».
 2. **Marcar los navegadores del equipo** entrando una vez a `/?equipo=1`, para no contarse.
 3. **Dominio propio.** El enlace que comparten los clientes dice `workers.dev`, y resta confianza.
 4. **`RESEND_API_KEY` y `CONTACT_FROM_EMAIL`** con `npx wrangler secret put`. Sin la clave, el formulario abre el correo de la persona con el mensaje escrito: no se pierde nada, pero es un paso más.
