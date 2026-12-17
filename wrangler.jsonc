@@ -27,6 +27,14 @@
   "images": {
     "binding": "IMAGES"
   },
+  /* Medición propia de la encuesta, sin cookies ni datos personales.
+     Cómo leerla: README.md, «Medición». */
+  "analytics_engine_datasets": [
+    {
+      "binding": "EVENTOS",
+      "dataset": "fluxweb_eventos"
+    }
+  ],
   "observability": {
     "enabled": true
   },

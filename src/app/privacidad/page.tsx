@@ -5,41 +5,42 @@ import { site } from "@/config/site";
 export const metadata: Metadata = {
   title: "Privacidad",
   description:
-    "Qué datos pedimos en fluxweb, para qué los usamos y cómo pedir que los borremos. Corto y sin letra chica.",
+    "Qué pasa con lo que escribís en FluxWeb: tu boceto se queda en tu navegador y solo nos llega lo que vos mandás.",
   alternates: { canonical: "/privacidad" },
 };
 
 const sections = [
   {
-    title: "Qué datos pedimos",
+    title: "Cuando armás tu web",
     body: [
-      "Solo los que escribís vos en el formulario de contacto: tu nombre, un email o un número de WhatsApp, y lo que nos cuentes sobre tu proyecto.",
-      "Si nos escribís por WhatsApp, por email o por Instagram, recibimos lo que nos mandes por ahí, con las reglas de cada servicio.",
+      "Lo que contestás se queda en tu navegador: el rubro, el nombre de tu negocio y todo lo demás. Lo guardamos ahí mismo para que puedas seguir después, y se borra si borrás los datos del sitio.",
+      "El enlace a tu boceto lleva tus respuestas después del símbolo #. Esa parte de un enlace no se envía a ningún servidor, tampoco al nuestro. La ve solamente quien reciba el enlace.",
     ],
   },
   {
-    title: "Para qué los usamos",
+    title: "Qué datos nos llegan",
     body: [
-      "Para responderte esa consulta y, si avanzamos, para armarte un presupuesto. No los usamos para mandarte publicidad ni los vendemos a nadie.",
+      "Solo los que nos mandás vos. Si tocás «Quiero esta web», se abre tu WhatsApp con un mensaje escrito y lo enviás vos. Si usás el formulario de email, recibimos tu nombre, tu email o teléfono y tu mensaje.",
+      "Los usamos para responderte y, si avanzamos, para armarte un presupuesto. No te mandamos publicidad ni se los pasamos a nadie.",
+    ],
+  },
+  {
+    title: "Qué contamos",
+    body: [
+      "Para mejorar el sitio contamos cuántas veces se abre la encuesta, desde qué sección, qué opciones se eligen, cuántas se terminan, se comparten o siguen por WhatsApp, y si fue desde un celular o una computadora.",
+      "Son números sueltos: no usamos cookies, no guardamos tu dirección IP ni un identificador tuyo, y nunca contamos lo que escribís. Si tu navegador pide que no lo rastreen, no contamos nada.",
     ],
   },
   {
     title: "Con quién se comparten",
     body: [
-      "Si elegís «Enviar por email», el mensaje viaja por Resend, el servicio que usamos para mandar correos, y llega a nuestra casilla. Si elegís «Seguir por WhatsApp», el resumen se abre en tu WhatsApp y lo mandás vos.",
-      "El sitio está alojado en Cloudflare, que procesa datos técnicos de cada visita (como la dirección IP) para servir las páginas y protegerlas.",
-    ],
-  },
-  {
-    title: "Cookies y mediciones",
-    body: [
-      "No usamos cookies de seguimiento ni de publicidad, por eso no ves un cartel de cookies. Si medimos visitas, lo hacemos con Cloudflare Web Analytics, que no usa cookies ni identifica a las personas.",
+      "El sitio y esos números están en Cloudflare, que procesa datos técnicos de cada visita (como la dirección IP) para servir las páginas y protegerlas. Si mandás un email desde el formulario, viaja por Resend. WhatsApp e Instagram tienen sus propias reglas.",
     ],
   },
   {
     title: "Cuánto tiempo los guardamos",
     body: [
-      "Mientras dure la conversación y, si trabajamos juntos, mientras dure el proyecto. Si la consulta no avanza, los borramos cuando nos lo pidas.",
+      "Los mensajes, mientras dure la conversación y, si trabajamos juntos, mientras dure el proyecto. Si la consulta no avanza, los borramos cuando nos lo pidas. Los números se borran solos a los tres meses.",
     ],
   },
   {
@@ -65,9 +66,9 @@ export default function PrivacyPage() {
             Privacidad, sin letra <em>chica</em>.
           </h1>
           <p className="t-lead mt-6 max-w-[36ch] text-muted">
-            Esta página es corta a propósito: pedimos pocos datos y los usamos para una sola cosa.
+            Armar tu web no nos manda nada. Lo que nos llega es lo que decidís mandarnos.
           </p>
-          <p className="t-small mt-6 text-muted">Última actualización: 13 de noviembre de 2026.</p>
+          <p className="t-small mt-6 text-muted">Última actualización: 17 de diciembre de 2026.</p>
         </div>
         <div className="col-span-12 lg:col-span-6 lg:col-start-7">
           {sections.map((section) => (

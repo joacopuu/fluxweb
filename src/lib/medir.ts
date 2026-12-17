@@ -25,8 +25,25 @@ export type DatosEvento = {
   rubro?: string;
 };
 
+const CLAVE_EQUIPO = "fluxweb:equipo";
+
+/**
+ * Las visitas del equipo no cuentan. Se marca el navegador una vez entrando a
+ * `/?equipo=1` (y `/?equipo=0` lo desmarca).
+ */
+function esDelEquipo() {
+  try {
+    const marca = new URLSearchParams(window.location.search).get("equipo");
+    if (marca === "1") window.localStorage.setItem(CLAVE_EQUIPO, "1");
+    if (marca === "0") window.localStorage.removeItem(CLAVE_EQUIPO);
+    return window.localStorage.getItem(CLAVE_EQUIPO) === "1";
+  } catch {
+    return false;
+  }
+}
+
 export function medir(evento: Evento, datos: DatosEvento = {}) {
-  if (typeof window === "undefined") return;
+  if (typeof window === "undefined" || esDelEquipo()) return;
   // Quien pidió que no lo midan, no se mide.
   const nav = navigator as Navigator & { globalPrivacyControl?: boolean };
   if (nav.globalPrivacyControl || nav.doNotTrack === "1") return;

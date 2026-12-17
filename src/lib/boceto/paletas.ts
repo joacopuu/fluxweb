@@ -44,7 +44,7 @@ export const paletas: Record<RubroConEscena, Record<Caracter, Paleta>> = {
   inmobiliaria: {
     sobria: p("#eef1f0", "#16211f", "#1f4b43", "#f2f6f4", "#d9e0dd", "#16211f"),
     calida: p("#f4e0c6", "#3a2418", "#a8421b", "#fff3e4", "#e9c9a0", "#5a2e1a"),
-    atrevida: p("#2f55f5", "#ffffff", "#ffe14a", "#10194a", "#4a6cff", "#10194a"),
+    atrevida: p("#2f55f5", "#ffffff", "#ffe14a", "#10194a", "#3f61f9", "#10194a"),
     exclusiva: p("#0f1413", "#e9e4d8", "#c9a66b", "#14110a", "#1a2220", "#080b0a"),
   },
   producto: {

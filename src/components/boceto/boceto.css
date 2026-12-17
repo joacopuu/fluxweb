@@ -133,12 +133,16 @@
 }
 .bo-editable > span {
   visibility: hidden;
+  /* El ejemplo en gris queda encima por su opacidad: que no se coma el toque. */
+  pointer-events: none;
 }
 .bo-editable[data-vacio] > span {
   visibility: visible;
   opacity: 0.34;
 }
 .bo-editable > textarea {
+  position: relative;
+  z-index: 1;
   display: block;
   width: 100%;
   height: auto;
@@ -466,6 +470,7 @@
   line-height: 1.04;
 }
 .bo-atrevida .bo-portada .bo-nombre[data-tildes] {
+  padding-top: 0.2em;
   line-height: 0.98;
 }
 .bo-exclusiva .bo-portada .bo-nombre[data-tildes] {
@@ -702,7 +707,7 @@
 }
 .bo-calida .bo-piezas li {
   display: grid;
-  grid-template-columns: 42cqw 1fr;
+  grid-template-columns: 42cqw minmax(0, 1fr);
   grid-template-rows: 1fr auto auto 1fr;
   column-gap: 1.25rem;
 }
@@ -720,7 +725,7 @@
   grid-row: 3;
 }
 .bo-calida .bo-piezas li:nth-child(2) {
-  grid-template-columns: 1fr 42cqw;
+  grid-template-columns: minmax(0, 1fr) 42cqw;
   text-align: right;
 }
 .bo-calida .bo-piezas li:nth-child(2) .bo-marco-pieza {
@@ -960,7 +965,7 @@
   position: relative;
   z-index: 2;
   min-height: 62cqw;
-  margin-top: -9cqw;
+  margin-top: -5cqw;
   pointer-events: none;
 }
 .bo-atrevida .bo-objeto .bo-img {
@@ -969,14 +974,18 @@
   bottom: -14cqw;
   width: 118cqw;
   max-width: none;
-  height: auto;
+  /* Si queda poco alto, el objeto se achica: pisa el nombre apenas, nunca lo
+     tapa. */
+  height: calc(100% + 38cqw);
+  object-fit: contain;
+  object-position: 50% 100%;
   translate: -50% 0;
 }
 .bo-atrevida[data-escena="turnos"] .bo-objeto {
   margin-top: 1cqw;
 }
 .bo-atrevida[data-escena="turnos"] .bo-objeto .bo-img {
-  bottom: -24cqw;
+  bottom: -22cqw;
   width: 112cqw;
 }
 .bo-atrevida .bo-con-fondo .bo-foto {
@@ -1214,6 +1223,17 @@
     grid-column: 1 / -1;
     font-size: min(25cqw, calc(176cqw / var(--largo)), calc(var(--alto) * 0.78 / var(--palabras)));
   }
+  .bo-atrevida[data-escena="inmobiliaria"] .bo-portada .bo-img {
+    object-position: 50% 12%;
+  }
+  /* El local se corre a la derecha y se funde con la pared: el nombre respira. */
+  .bo-atrevida[data-escena="comercio"] .bo-portada .bo-foto {
+    left: 30%;
+    mask-image: linear-gradient(to right, transparent, #000 34%);
+  }
+  .bo-atrevida[data-escena="comercio"] .bo-portada .bo-nombre {
+    font-size: min(19cqw, calc(120cqw / var(--largo)), calc(var(--alto) * 0.62 / var(--palabras)));
+  }
   .bo-atrevida .bo-objeto {
     position: absolute;
     right: 1cqw;
@@ -1226,6 +1246,7 @@
   .bo-atrevida .bo-objeto .bo-img {
     bottom: -6cqw;
     width: 54cqw;
+    height: auto;
   }
   .bo-atrevida[data-escena="turnos"] .bo-objeto {
     margin: 0;
@@ -1337,15 +1358,12 @@
   min-height: max(var(--alto), 34rem);
   overflow: clip;
 }
+/* La imagen se disuelve en el color de la página con una máscara: con un
+   degradado encima quedaba una línea en la unión. */
 .bo-exclusiva .bo-portada .bo-foto {
   position: absolute;
   inset: 0 0 18%;
-}
-.bo-exclusiva .bo-portada .bo-foto::after {
-  content: "";
-  position: absolute;
-  inset: 34% 0 0;
-  background: linear-gradient(to top, var(--f) 2%, color-mix(in srgb, var(--f) 62%, transparent) 42%, transparent);
+  mask-image: linear-gradient(to top, transparent 1%, rgb(0 0 0 / 0.36) 30%, #000 66%);
 }
 .bo-exclusiva .bo-portada .bo-img {
   object-position: 50% 40%;
@@ -1528,12 +1546,10 @@
   /* La escena se corre a la derecha: el nombre queda sobre lo oscuro. */
   .bo-exclusiva .bo-portada .bo-foto {
     inset: 0 0 0 24%;
-  }
-  .bo-exclusiva .bo-portada .bo-foto::after {
-    inset: 0;
-    background:
-      linear-gradient(to right, var(--f), color-mix(in srgb, var(--f) 55%, transparent) 26%, transparent 52%),
-      linear-gradient(to top, var(--f), color-mix(in srgb, var(--f) 45%, transparent) 26%, transparent 52%);
+    mask-image:
+      linear-gradient(to right, transparent 1%, rgb(0 0 0 / 0.55) 26%, #000 46%),
+      linear-gradient(to top, transparent 1%, rgb(0 0 0 / 0.7) 20%, #000 40%);
+    mask-composite: intersect;
   }
   .bo-exclusiva .bo-texto {
     justify-items: start;
@@ -1541,7 +1557,8 @@
     text-align: left;
   }
   .bo-exclusiva .bo-nombre {
-    font-size: min(12.5cqw, calc(138cqw / var(--largo)), calc(var(--alto) * 0.5 / var(--palabras)));
+    max-width: 54cqw;
+    font-size: min(12.5cqw, calc(112cqw / var(--largo)), calc(var(--alto) * 0.5 / var(--palabras)));
   }
   .bo-exclusiva .bo-linea {
     font-size: 1.375rem;

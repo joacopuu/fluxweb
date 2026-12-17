@@ -481,7 +481,7 @@ export const Boceto = memo(function Boceto({ datos, edicion, recorte, entra, qui
     </section>
   );
   const bloque = (
-    <section className={`bo-bloque bo-${objetivo.bloque.tipo}`} data-parte="bloque">
+    <section className={cn("bo-bloque", objetivo.bloque.tipo === "mapa" && "bo-mapa")} data-parte="bloque">
       <BloqueObjetivo bloque={objetivo.bloque} boton={objetivo.boton} />
     </section>
   );

@@ -1,6 +1,6 @@
 /**
  * Hoja de bocetos: node scripts/bocetos.mjs <nombre> "<hash>|<hash>|..." [ancho] [alto] [FULL]
- * Necesita `next dev -p 3200` (usa /laboratorio).
+ * Usa la página pública del enlace (/boceto).
  */
 import { chromium } from "@playwright/test";
 import sharp from "sharp";
@@ -12,13 +12,13 @@ const page = await browser.newPage({ viewport: { width: +w, height: +h }, device
 page.on("pageerror", (e) => console.log("pageerror", e.message.slice(0, 200)));
 const cells = [];
 for (const hash of list.split("|")) {
-  await page.goto(`${base}/laboratorio#${hash}`);
+  await page.goto(`${base}/boceto#${hash}`);
   await page.reload({ waitUntil: "networkidle" });
   await page.evaluate(() => document.fonts.ready);
   await page.waitForTimeout(250);
   if (full) {
-    const total = await page.evaluate(() => { const s = document.querySelector("[data-lenis-prevent]"); s.style.position = "static"; s.style.setProperty("--bo-alto", innerHeight + "px"); document.querySelectorAll("header:not(.bo-portada), footer:not(.bo-cierre), .grain, nextjs-portal, .skip").forEach((e) => e.remove()); document.querySelectorAll("img").forEach((i) => (i.loading = "eager")); return s.scrollHeight; });
-    await page.waitForTimeout(700);
+    const total = await page.evaluate(() => { const s = document.querySelector(".ver-boceto"); s.style.setProperty("--bo-alto", innerHeight + "px"); document.querySelectorAll("header:not(.bo-portada), footer:not(.bo-cierre), .grain, nextjs-portal, .skip, .ver-barra").forEach((e) => e.remove()); document.querySelectorAll("img").forEach((i) => (i.loading = "eager")); return s.scrollHeight; });
+    await page.waitForLoadState("networkidle"); await page.waitForTimeout(700);
     cells.push(await page.screenshot({ clip: { x: 0, y: 0, width: +w, height: Math.min(total, 9000) }, fullPage: true }));
   } else cells.push(await page.screenshot());
   const over = await page.evaluate(() => { const b = document.querySelector(".bo"); const W = b.clientWidth; return [...b.querySelectorAll("h2,h3,p,button,.bo-nombre,li")].filter((e) => { const r = e.getBoundingClientRect(); return r.width && !e.closest(".bo-cinta,[aria-hidden],.bo-piezas ul") && (r.right > W + 1 || r.left < -1); }).map((e) => e.className || e.tagName).slice(0, 3); });

@@ -73,7 +73,7 @@ export function AccionesFinal({
         </a>
         <button type="button" className="btn btn-ghost !min-h-14 !px-4" onClick={compartir}>
           <Share2 className="h-[1.125rem] w-[1.125rem]" strokeWidth={1.5} aria-hidden="true" />
-          {copiado === "ok" ? "Copiado" : "Compartir"}
+          <span className="max-[359px]:sr-only">{copiado === "ok" ? "Copiado" : "Compartir"}</span>
         </button>
       </div>
       <p aria-live="polite" className="sr-only">

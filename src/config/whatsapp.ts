@@ -15,7 +15,7 @@ export const waMessages = {
   mirande: "Hola FluxWeb, vi el caso de Mirande y quiero algo parecido para",
   beclean: "Hola FluxWeb, vi el caso de BeClean. Tengo un producto que cuesta explicar:",
   fluxweb: "Hola FluxWeb, vi cómo hicieron su propio sitio y quiero uno con ese nivel de detalle para",
-  servicios: "Hola FluxWeb, no sé bien qué tipo de sitio necesito. Lo que quiero lograr es",
+  servicios: "Hola FluxWeb, no sé bien qué tipo de web necesito. Lo que quiero lograr es",
   publico: "Hola FluxWeb, quiero saber si lo que hacen sirve para mi caso:",
   proceso: "Hola FluxWeb, quiero contarles mi proyecto para que me pasen un presupuesto cerrado:",
   estudio: "Hola FluxWeb, quiero hablar con alguno de los tres sobre un proyecto:",
