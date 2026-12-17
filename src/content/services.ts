@@ -1,148 +1,100 @@
-import type { Shot } from "./cases";
+import type { Respuestas } from "@/lib/boceto/estado";
 
 /**
- * Los servicios, de lo más pedido a lo más específico (el orden importa).
- * Para agregar uno: sumar un objeto.
+ * Los servicios, dichos como los pide la gente: por lo que tiene que pasar, no
+ * por el nombre técnico. `tipo` es cómo se llama eso en la jerga, para quien
+ * lo busca así (y para los buscadores).
  */
 export type Service = {
   id: string;
+  /** Completa «Quiero…». */
   name: string;
+  tipo: string;
   what: string;
-  who: string;
-  example: string;
-  /** `true` si el ejemplo es un trabajo nuestro en línea. */
-  real?: { label: string; href: string; shot: Shot };
-  /** El bloque «¿Qué te está comiendo el día?» vive dentro de este servicio. */
+  /** Si hay un trabajo nuestro en línea que lo muestre. */
+  real?: { label: string; href: string };
+  /** Lo que la encuesta ya sabe si la abre desde acá. */
+  datos: Respuestas;
+  /** La frase que invita a la encuesta. */
+  invita: string;
+  /** Suma la lista de tareas para automatizar. */
   automation?: boolean;
 };
 
 export const services: Service[] = [
   {
     id: "landing",
-    name: "Landing pages",
-    what: "Una página que cuenta una sola cosa muy bien: un lanzamiento, un producto, un evento, una campaña.",
-    who: "Para quien lanza algo y necesita que se entienda rápido. Si recién arrancás, capaz que con esto te alcanza.",
-    example: "BeClean: la tableta en 3D, el problema en tres capítulos y la evidencia de laboratorio.",
-    real: {
-      label: "Ver el caso BeClean",
-      href: "/trabajos/beclean",
-      shot: {
-        src: "/work/beclean/pasos.webp",
-        alt: "Sección del sitio de BeClean que explica el uso en tres pasos: preparación, dilución y uso.",
-        width: 2400,
-        height: 1500,
-      },
-    },
+    name: "que se entienda lo que vendo",
+    tipo: "Landing page",
+    what: "Una sola página que cuenta tu producto, contesta las dudas y termina en un botón. Si recién arrancás, capaz que con esto te alcanza.",
+    real: { label: "Así explicamos BeClean", href: "/trabajos/beclean" },
+    datos: { objetivo: "consultar" },
+    invita: "Fijate cómo se contaría lo tuyo.",
   },
   {
     id: "catalogo",
-    name: "Sitios con base de datos propia",
-    what: "Catálogos que actualizás vos, con filtros, fichas y consultas.",
-    who: "Inmobiliarias y negocios con un catálogo que cambia seguido.",
-    example:
-      "Mirande Aybar: más de 30 propiedades, filtros por tipo y precio, ficha con galería y consulta por WhatsApp con el mensaje armado.",
-    real: {
-      label: "Ver el caso Mirande",
-      href: "/trabajos/mirande-aybar",
-      shot: {
-        src: "/work/mirande/tarjetas.webp",
-        alt: "Tarjetas de propiedades del catálogo de Mirande Aybar, con fotos de lotes y casas, localidad y precio.",
-        width: 2400,
-        height: 1500,
-      },
-    },
-  },
-  {
-    id: "institucional",
-    name: "Sitios institucionales y de marca",
-    what: "La web seria de una empresa, un profesional o un estudio.",
-    who: "Estudios, consultorios, pymes y ONG.",
-    example: "Lo típico: te recomiendan, te googlean, y en una pantalla entienden quién sos y cómo escribirte.",
+    name: "que vean todo lo que tengo",
+    tipo: "Sitio con catálogo propio",
+    what: "Un catálogo que cargás vos, con filtros, una ficha para cada cosa y el WhatsApp ya escrito. Sirve para propiedades, autos, productos o lo que cambie seguido.",
+    real: { label: "Así trabaja Mirande Aybar", href: "/trabajos/mirande-aybar" },
+    datos: { objetivo: "trabajo" },
+    invita: "Mirá tu catálogo antes de cargar nada.",
   },
   {
     id: "tienda",
-    name: "Tiendas y catálogos de producto",
-    what: "Para vender o mostrar productos con su identidad, sin la cara de plantilla.",
-    who: "Marcas de ropa, cerámica, deco, alimentos.",
-    example: "Lo típico: una marca que vende por Instagram y quiere un catálogo que se parezca a ella.",
+    name: "que me compren",
+    tipo: "Tienda online",
+    what: "Tu tienda con tu cara, no la de una plantilla. El pago resuelto, el stock a mano y los pedidos en un solo lugar.",
+    datos: { objetivo: "comprar" },
+    invita: "Ponele tu nombre a la vidriera.",
+  },
+  {
+    id: "institucional",
+    name: "que me tomen en serio",
+    tipo: "Sitio institucional",
+    what: "La página que encuentra el que te googlea después de una recomendación. Quién sos, qué resolvés y cómo escribirte, en una pantalla.",
+    datos: { objetivo: "trabajo" },
+    invita: "Mirá tu nombre bien puesto.",
   },
   {
     id: "portfolio",
-    name: "Portfolios",
-    what: "Sitios donde el trabajo es el protagonista.",
-    who: "Creativos, fotógrafos, arquitectos y artistas.",
-    example: "Este sitio es uno: el nuestro.",
-  },
-  {
-    id: "marca",
-    name: "Marca y contenido",
-    what: "Logo, paleta, tono y textos, cuando todavía no existen.",
-    who: "Emprendimientos que arrancan de cero.",
-    example: "Lo típico: tenés el producto y el nombre, y falta todo lo demás.",
+    name: "que se luzca mi trabajo",
+    tipo: "Portfolio",
+    what: "Pocas palabras y el trabajo a pantalla completa. Para fotógrafos, arquitectos, artistas y estudios.",
+    datos: { rubro: "estudio", objetivo: "trabajo" },
+    invita: "Probá cómo se ve tu obra en grande.",
   },
   {
     id: "automatizaciones",
-    name: "Turnos, reservas y automatizaciones",
-    what: "Reservas online, formularios que llenan planillas, respuestas automáticas e integraciones con IA.",
-    who: "Negocios que hoy gestionan todo por WhatsApp. No lo dejes: hacé que el pedido te llegue ordenado.",
-    example: "Elegí abajo lo que más te suene.",
+    name: "dejar de contestar lo mismo",
+    tipo: "Turnos y automatizaciones",
+    what: "Turnos que se reservan solos, presupuestos que se arman solos y mensajes que llegan ordenados. No dejás WhatsApp: lo usás para lo importante. También lo sumamos a una web que ya tengas.",
+    datos: { objetivo: "turno" },
+    invita: "Mirá tu agenda funcionando.",
     automation: true,
   },
   {
+    id: "marca",
+    name: "empezar de cero, con marca y todo",
+    tipo: "Marca y contenido",
+    what: "El logo, los colores, los textos y el tono, cuando todavía no existe nada. Se cotiza aparte, para que veas cada cosa.",
+    datos: {},
+    invita: "Sin nombre también se puede empezar.",
+  },
+  {
     id: "mantenimiento",
-    name: "Mantenimiento",
-    what: "Cambios, copias de seguridad y monitoreo, mes a mes.",
-    who: "Cualquier sitio después del lanzamiento.",
-    example: "Los cambios del mes los hacemos nosotros, y vos no tocás nada.",
+    name: "que alguien la cuide",
+    tipo: "Mantenimiento",
+    what: "Cambios, copias de seguridad y control, mes a mes. Los hacemos nosotros y vos no tocás nada.",
+    datos: { canal: "web" },
+    invita: "¿Ya tenés una? Mirá cómo quedaría renovada.",
   },
 ];
 
-/** «¿Qué te está comiendo el día?»: un dolor y el flujo que armaríamos. */
+/** Lo que más se repite, y qué armaríamos para no hacerlo más a mano. */
 export const automations = [
-  {
-    id: "consultas",
-    pain: "Respondo las mismas preguntas todo el día",
-    title: "Respuestas y derivación automática",
-    flow: [
-      "Alguien consulta desde el sitio o Instagram",
-      "El sistema responde al instante y clasifica el pedido",
-      "Te llega solo lo que necesita una respuesta humana",
-    ],
-    result: "Menos mensajes repetidos y ninguna consulta perdida a la madrugada.",
-  },
-  {
-    id: "presupuestos",
-    pain: "Armo cada presupuesto a mano",
-    title: "Presupuestos que se generan solos",
-    flow: [
-      "El cliente completa un formulario con su pedido",
-      "Se calcula el precio con tus reglas y tu lista actualizada",
-      "Sale el PDF a su correo y queda registrado",
-    ],
-    result: "Del presupuesto armado a mano a una revisión rápida.",
-  },
-  {
-    id: "turnos",
-    pain: "Coordino turnos por WhatsApp",
-    title: "Agenda que se completa sola",
-    flow: [
-      "La persona elige día y horario disponible",
-      "Se bloquea en tu calendario y se cobra la seña",
-      "Recibe el recordatorio antes de la cita",
-    ],
-    result: "Menos ausencias y una agenda que siempre dice la verdad.",
-  },
-  {
-    id: "reportes",
-    pain: "No sé qué está funcionando",
-    title: "Reporte semanal en tu correo",
-    flow: [
-      "Se juntan visitas, consultas y ventas del sitio",
-      "Se comparan con la semana anterior",
-      "Llega un resumen corto todos los lunes",
-    ],
-    result: "Decisiones con datos, sin abrir cinco paneles distintos.",
-  },
+  { pain: "Respondo las mismas preguntas todo el día", fix: "El sitio contesta al instante y a vos te llega solo lo que necesita una persona." },
+  { pain: "Armo cada presupuesto a mano", fix: "Se calcula con tus reglas y tu lista de precios, y sale en PDF." },
+  { pain: "Coordino turnos por WhatsApp", fix: "Eligen un horario libre, se bloquea en tu agenda y les llega el recordatorio." },
+  { pain: "No sé qué está funcionando", fix: "Un resumen corto en tu correo, todos los lunes." },
 ] as const;
-
-export const flowLabels = ["Entra", "Sucede", "Sale"] as const;

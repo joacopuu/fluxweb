@@ -7,10 +7,11 @@ import { CordobaClock } from "@/components/ui/cordoba-clock";
 import { MaskReveal } from "@/components/ui/mask-reveal";
 import { Magnetic } from "@/components/ui/magnetic";
 import { WaLink } from "@/components/ui/wa-link";
+import { BotonArmar } from "@/components/encuesta/entrada";
 
-function Column({ title, children, wide }: { title: string; children: React.ReactNode; wide?: boolean }) {
+function Column({ title, children, className }: { title: string; children: React.ReactNode; className?: string }) {
   return (
-    <div className={wide ? "max-sm:col-span-2" : undefined}>
+    <div className={className}>
       <h3 className="t-small mb-4 font-medium text-muted">{title}</h3>
       <ul className="flex flex-col gap-2.5 text-[0.9375rem]">{children}</ul>
     </div>
@@ -21,25 +22,23 @@ const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
 
 export function Footer() {
   return (
-    <footer data-zone-skin="oliva" data-zone-wa="contacto" data-fab-hide className="cv pb-8 pt-[var(--section)]">
+    <footer data-zone-skin="oliva" data-zone-wa="contacto" data-fab-hide className="cv pb-8 pt-[clamp(4.25rem,7.5vw,7.5rem)]">
       <div className="wrap">
         <MaskReveal as="p" className="t-mega !text-[clamp(2.6rem,10.4vw,9.5rem)]">
-          Tenés la idea. Falta <em>escribirnos</em>.
+          Tenés la idea. Falta <em>verla</em>.
         </MaskReveal>
         <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
           <Magnetic>
-            <WaLink context="contacto" className="btn btn-primary !min-h-14 !px-7 !text-base">
-              <WhatsAppGlyph className="h-5 w-5" />
-              Abrir WhatsApp
-            </WaLink>
+            <BotonArmar desde="pie" className="btn btn-primary !min-h-14 !px-7 !text-base" />
           </Magnetic>
-          <Link href="/#contacto" className="link link-on text-[0.9375rem]">
-            o contanos el proyecto en cuatro preguntas
-          </Link>
+          <WaLink context="contacto" className="link link-on inline-flex min-h-11 items-center gap-2">
+            <WhatsAppGlyph className="h-[1.125rem] w-[1.125rem]" />
+            O escribinos por WhatsApp
+          </WaLink>
         </div>
 
-        <div className="mt-[clamp(4rem,10vw,8rem)] grid grid-cols-2 gap-x-6 gap-y-12 border-t border-line pt-10 lg:grid-cols-4">
-          <Column title="Sitio">
+        <div className="mt-[clamp(3rem,7vw,6rem)] grid grid-cols-2 gap-x-6 gap-y-12 border-t border-line pt-10 lg:grid-cols-4">
+          <Column title="Sitio" className="max-sm:order-1">
             {navLinks.map((item) => (
               <li key={item.href}>
                 <Link href={item.href} className="link">
@@ -53,7 +52,7 @@ export function Footer() {
               </Link>
             </li>
           </Column>
-          <Column title="Trabajos en línea">
+          <Column title="Trabajos en línea" className="max-sm:order-3">
             {cases.map((item) =>
               item.live ? (
                 <li key={item.slug}>
@@ -64,7 +63,7 @@ export function Footer() {
               ) : null,
             )}
           </Column>
-          <Column title="Estudio" wide>
+          <Column title="Estudio" className="max-sm:order-2">
             <li>
               <a href={site.instagram.url} className="link" {...ext}>
                 Instagram {site.instagram.handle}
@@ -78,7 +77,7 @@ export function Footer() {
               </li>
             ))}
           </Column>
-          <Column title="Contacto" wide>
+          <Column title="Contacto" className="max-sm:order-4 max-sm:[&_a]:text-[0.875rem]">
             <li>
               <a href={`mailto:${site.email}`} className="link [overflow-wrap:anywhere]">
                 {site.email}

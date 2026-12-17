@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Mark } from "@/components/brand/mark";
 import { WaLink } from "@/components/ui/wa-link";
+import { BotonArmar } from "@/components/encuesta/entrada";
 
 export const metadata: Metadata = {
   title: "Esta página no existe",
@@ -22,10 +23,11 @@ export default function NotFound() {
           Esta página no <em>existe</em>.
         </h1>
         <p className="t-lead mt-8 max-w-[38ch] text-muted">
-          Nadie mira la página de error. Nosotros sí. Ya que estás acá, desde el inicio llegás a todo.
+          La tuya sí podría existir. Ya que estás acá, mirá cómo quedaría.
         </p>
         <div className="mt-10 flex flex-wrap items-center gap-x-7 gap-y-4">
-          <Link href="/" className="btn btn-primary">
+          <BotonArmar desde="404" />
+          <Link href="/" className="link link-on">
             Volver al inicio
           </Link>
           <Link href="/#trabajos" className="link link-on">

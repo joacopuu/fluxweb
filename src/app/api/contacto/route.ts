@@ -1,34 +1,35 @@
 import { site } from "@/config/site";
-import { briefSchema, isEmail } from "@/lib/contact";
+import { consultaSchema, isEmail } from "@/lib/contact";
 
 export const dynamic = "force-dynamic";
 
 /**
  * Ningún control de acá descarta un mensaje en silencio: o se envía, o se le
- * avisa a la persona y se le ofrece WhatsApp.
+ * avisa a la persona y se le ofrecen otras salidas con el texto ya escrito.
  *
  * Límite por IP en memoria del proceso: 20 envíos cada 10 minutos. Es generoso
  * a propósito, porque en los celulares mucha gente comparte la misma IP.
  */
-const LIMIT = { max: 20, windowMs: 10 * 60 * 1000 };
-const attempts = new Map<string, { count: number; resetAt: number }>();
+const LIMITE = { max: 20, ventana: 10 * 60 * 1000 };
+const intentos = new Map<string, { cuenta: number; vence: number }>();
 
-function limited(key: string) {
-  const now = Date.now();
-  const entry = attempts.get(key);
-  if (!entry || now > entry.resetAt) {
-    attempts.set(key, { count: 1, resetAt: now + LIMIT.windowMs });
+function excedido(clave: string) {
+  const ahora = Date.now();
+  const previo = intentos.get(clave);
+  if (!previo || ahora > previo.vence) {
+    if (intentos.size > 5000) intentos.clear();
+    intentos.set(clave, { cuenta: 1, vence: ahora + LIMITE.ventana });
     return false;
   }
-  entry.count += 1;
-  return entry.count > LIMIT.max;
+  previo.cuenta += 1;
+  return previo.cuenta > LIMITE.max;
 }
 
 const json = (body: unknown, status = 200) =>
   Response.json(body, { status, headers: { "Cache-Control": "no-store" } });
 
-const escape = (text: string) =>
-  text.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c] ?? c);
+const escapar = (t: string) =>
+  t.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c] ?? c);
 
 /** El formulario pregunta si el envío por email está conectado. */
 export async function GET() {
@@ -36,58 +37,51 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
-  let payload: unknown;
+  let cuerpo: unknown;
   try {
-    payload = await request.json();
+    cuerpo = await request.json();
   } catch {
-    return json({ ok: false, code: "invalid" }, 400);
+    return json({ ok: false, codigo: "invalido" }, 400);
   }
-  const parsed = briefSchema.safeParse(payload);
-  if (!parsed.success) return json({ ok: false, code: "invalid" }, 400);
-  const brief = parsed.data;
+  const leido = consultaSchema.safeParse(cuerpo);
+  if (!leido.success) return json({ ok: false, codigo: "invalido" }, 400);
+  const c = leido.data;
 
   // El campo trampa completo es una sospecha, no una prueba: un autocompletador
   // también lo puede llenar. Se marca en el asunto y lo decide una persona.
-  const suspicious = brief.website !== "";
+  const dudoso = c.web !== "";
 
   const ip =
-    request.headers.get("cf-connecting-ip") ??
-    request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ??
-    "desconocida";
-  if (limited(ip)) return json({ ok: false, code: "rate_limited" }, 429);
+    request.headers.get("cf-connecting-ip") ?? request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "desconocida";
+  if (excedido(ip)) return json({ ok: false, codigo: "limite" }, 429);
 
-  const key = process.env.RESEND_API_KEY;
-  if (!key) return json({ ok: false, code: "not_connected" }, 503);
+  const clave = process.env.RESEND_API_KEY;
+  if (!clave) return json({ ok: false, codigo: "sin_conectar" }, 503);
 
-  const rows: [string, string][] = [
-    ["Nombre", brief.name],
-    ["Contacto", brief.contact],
-    ["Necesita", brief.needs.join(", ")],
-    ["Etapa", brief.stage],
-    ["Problema", brief.problem],
+  const filas: [string, string][] = [
+    ["Nombre", c.nombre],
+    ["Contacto", c.contacto],
+    ["Mensaje", c.mensaje],
   ];
-  const text = rows.map(([k, v]) => `${k}: ${v}`).join("\n\n");
-  const html = `<table cellpadding="8" style="font-family:system-ui,sans-serif;font-size:15px;border-collapse:collapse">${rows
-    .map(
-      ([k, v]) =>
-        `<tr><td style="color:#67683d;vertical-align:top;white-space:nowrap"><strong>${k}</strong></td><td style="white-space:pre-wrap">${escape(v)}</td></tr>`,
-    )
-    .join("")}</table>`;
-
   // Resend por fetch: sin SDK, anda igual en el runtime de Workers.
-  const response = await fetch("https://api.resend.com/emails", {
+  const r = await fetch("https://api.resend.com/emails", {
     method: "POST",
-    headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+    headers: { Authorization: `Bearer ${clave}`, "Content-Type": "application/json" },
     body: JSON.stringify({
       from: process.env.CONTACT_FROM_EMAIL || "FluxWeb <onboarding@resend.dev>",
       to: [process.env.CONTACT_TO_EMAIL || site.email],
-      subject: `${suspicious ? "[¿Spam?] " : ""}Consulta web de ${brief.name}`,
-      text,
-      html,
-      ...(isEmail(brief.contact) ? { reply_to: brief.contact.trim() } : {}),
+      subject: `${dudoso ? "[¿Spam?] " : ""}Consulta web de ${c.nombre.replace(/[\r\n]+/g, " ")}`,
+      text: filas.map(([k, v]) => `${k}: ${v}`).join("\n\n"),
+      html: `<table cellpadding="8" style="font-family:system-ui,sans-serif;font-size:15px;border-collapse:collapse">${filas
+        .map(
+          ([k, v]) =>
+            `<tr><td style="color:#67683d;vertical-align:top"><strong>${k}</strong></td><td style="white-space:pre-wrap">${escapar(v)}</td></tr>`,
+        )
+        .join("")}</table>`,
+      ...(isEmail(c.contacto) ? { reply_to: c.contacto.trim() } : {}),
     }),
   }).catch(() => null);
 
-  if (!response?.ok) return json({ ok: false, code: "send_failed" }, 502);
+  if (!r?.ok) return json({ ok: false, codigo: "no_salio" }, 502);
   return json({ ok: true });
 }

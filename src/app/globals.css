@@ -159,6 +159,7 @@ html {
     --accent var(--dur-skin) var(--ease-skin),
     --line var(--dur-skin) var(--ease-skin);
   -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
   scroll-padding-top: 5rem;
   /* La base crece un poco en monitores grandes, para que el texto chico no
      quede diminuto a 1920 px o más. Respeta el tamaño que elija el usuario. */
@@ -186,6 +187,11 @@ body {
   border-radius: 4px;
 }
 
+button,
+a {
+  touch-action: manipulation;
+}
+
 /* Lenis */
 html.lenis,
 html.lenis body {
@@ -209,7 +215,7 @@ html.lenis body {
   width: 100%;
   max-width: 110rem;
   margin-inline: auto;
-  padding-inline: var(--gutter);
+  padding-inline: max(var(--gutter), env(safe-area-inset-left)) max(var(--gutter), env(safe-area-inset-right));
 }
 
 .section {
@@ -315,6 +321,194 @@ html.lenis body {
   max-width: 62ch;
 }
 
+/* ── Portada ──────────────────────────────────────────────────── */
+
+.portada-texto {
+  padding: clamp(0.5rem, 2.2svh, 1.5rem) var(--gutter) 1.1rem;
+}
+.portada-titulo {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 9.4vw, 3.25rem);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+}
+.portada-titulo em {
+  color: var(--accent);
+  padding-inline-end: 0.05em;
+}
+.portada-bajada {
+  margin-top: 0.55rem;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+.portada-frase {
+  margin-top: 0.7rem;
+  font-size: clamp(1.3125rem, 6vw, 1.75rem);
+}
+/* La web que asoma. En el celular se ve la parte de arriba; el resto aparece
+   al tocarla. */
+.portada-vista {
+  --bo-alto: 34rem;
+  position: relative;
+  flex: 1 0 9rem;
+  min-height: 9rem;
+  margin-inline: var(--gutter);
+  overflow: hidden;
+  border-radius: 14px 14px 0 0;
+  background: var(--bg-raise);
+}
+.portada-capa {
+  position: absolute;
+  inset: 0;
+}
+@media (min-width: 1024px) {
+  .portada-texto {
+    align-self: center;
+    padding: 1rem 0 clamp(2rem, 6svh, 5rem) var(--gutter);
+  }
+  .portada-titulo {
+    max-width: 11ch;
+    font-size: clamp(3rem, min(5.6vw, 11.5svh), 7rem);
+    line-height: 0.96;
+  }
+  .portada-bajada {
+    max-width: 40ch;
+    margin-top: clamp(0.9rem, 2.4svh, 1.6rem);
+    font-size: 1.0625rem;
+  }
+  .portada-frase {
+    max-width: 25ch;
+    margin-top: clamp(0.8rem, 2.4svh, 1.6rem);
+    font-size: clamp(1.3rem, min(1.95vw, 3.7svh), 2.15rem);
+  }
+  .portada-vista {
+    --bo-alto: calc(100svh - var(--nav-h) - 0.5rem);
+    min-height: 0;
+    margin: 0.5rem 0 0;
+    border-radius: 18px 0 0 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .portada-capa[data-entra] {
+    animation: portada-descubre 900ms var(--ease-in-out) both;
+  }
+}
+@keyframes portada-descubre {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+/* ── Tira de afiches ──────────────────────────────────────────── */
+
+.tira {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  padding-inline: var(--gutter);
+  scroll-padding-inline: var(--gutter);
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+.tira::-webkit-scrollbar {
+  display: none;
+}
+.afiche {
+  position: relative;
+  display: flex;
+  flex: 0 0 min(80vw, 23rem);
+  flex-direction: column;
+  scroll-snap-align: start;
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--bg);
+  color: var(--ink);
+}
+.afiche > img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.12;
+  object-fit: cover;
+}
+.afiche > img[data-recortada] {
+  object-fit: contain;
+  scale: 1.16;
+  translate: 0 4%;
+}
+.afiche-texto {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding: 1.25rem 1.4rem 1.5rem;
+}
+.afiche-texto .btn {
+  margin-top: auto;
+}
+.afiche-texto h3 {
+  margin-bottom: 1.1rem;
+}
+
+/* ── Etapas ───────────────────────────────────────────────────── */
+
+.etapas {
+  display: grid;
+  gap: 2rem;
+}
+.etapas li {
+  position: relative;
+  max-width: 36rem;
+  padding-left: 1.9rem;
+}
+.etapas li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.4rem;
+  width: 0.75rem;
+  height: 0.75rem;
+  border: 1.5px solid var(--accent);
+  border-radius: 50%;
+  background: var(--bg);
+}
+.etapas li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: calc(0.375rem - 0.75px);
+  top: 1.5rem;
+  bottom: -2rem;
+  width: 1.5px;
+  background: var(--line-strong);
+}
+@media (min-width: 1024px) {
+  .etapas {
+    grid-template-columns: repeat(4, 1fr);
+    gap: clamp(1.5rem, 3vw, 3rem);
+  }
+  .etapas li {
+    padding: 2.1rem 0 0;
+  }
+  .etapas li::before {
+    top: 0;
+  }
+  .etapas li:not(:last-child)::after {
+    left: 1.15rem;
+    right: calc(clamp(1.5rem, 3vw, 3rem) * -1 + 0.4rem);
+    top: calc(0.375rem - 0.75px);
+    bottom: auto;
+    width: auto;
+    height: 1.5px;
+  }
+}
+
 /* ── Enlaces y botones ────────────────────────────────────────── */
 
 /* Subrayado que se dibuja de izquierda a derecha. */
@@ -369,6 +563,8 @@ html.lenis body {
   line-height: 1.2;
   white-space: nowrap;
   cursor: pointer;
+  -webkit-user-select: none;
+  user-select: none;
   transition:
     transform var(--dur-press) var(--ease-out),
     background-color var(--dur-ui) ease,

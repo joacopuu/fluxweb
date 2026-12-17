@@ -126,6 +126,10 @@
   min-width: 0;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
+  /* El interlineado es más chico que la letra: sin este aire, el campo le
+     corta las tildes. */
+  padding-block: 0.22em;
+  margin-block: -0.22em;
 }
 .bo-editable > span {
   visibility: hidden;
@@ -137,9 +141,9 @@
 .bo-editable > textarea {
   display: block;
   width: 100%;
-  height: 100%;
-  margin: 0;
-  padding: 0;
+  height: auto;
+  padding-inline: 0;
+  margin-inline: 0;
   border: 0;
   border-radius: 0;
   outline: none;

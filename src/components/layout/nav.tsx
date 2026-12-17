@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { navLinks, site } from "@/config/site";
 import { Mark, WhatsAppGlyph } from "@/components/brand/mark";
 import { WaLink } from "@/components/ui/wa-link";
+import { BotonArmar } from "@/components/encuesta/entrada";
 import { cn } from "@/lib/utils";
 
 /**
@@ -76,7 +77,7 @@ export function Nav() {
           </Link>
 
           <nav aria-label="Secciones del sitio" className="hidden lg:block">
-            <ul className="flex items-center gap-8 text-[0.9375rem]">
+            <ul className="flex items-center gap-[clamp(1rem,2vw,2rem)] text-[0.9375rem]">
               {navLinks.map((item) => (
                 <li key={item.href}>
                   <Link href={item.href} className="link text-ink">
@@ -90,12 +91,13 @@ export function Nav() {
           <div className="flex items-center gap-2">
             <WaLink
               context="auto"
-              className="btn btn-primary !min-h-11 !px-4 max-lg:!w-11 max-lg:!px-0"
+              className="btn btn-ghost !min-h-11 !px-4 max-lg:!w-11 max-lg:!px-0"
               aria-label="Escribinos por WhatsApp"
             >
               <WhatsAppGlyph className="h-[1.125rem] w-[1.125rem]" />
               <span className="max-lg:hidden">WhatsApp</span>
             </WaLink>
+            <BotonArmar desde="nav" className="btn btn-primary !min-h-11 !px-4 max-lg:!hidden" />
             <button
               ref={toggleRef}
               type="button"
@@ -127,7 +129,7 @@ export function Nav() {
                   href={item.href}
                   onClick={close}
                   className={cn(
-                    "block py-1 font-display text-[clamp(2.75rem,13vw,4.5rem)] font-medium leading-[1.05] tracking-[-0.03em]",
+                    "block py-1 font-display text-[clamp(2.1rem,10vw,4rem)] font-medium leading-[1.05] tracking-[-0.03em]",
                     "transition-transform duration-[700ms] ease-expo motion-reduce:transition-none",
                     open ? "translate-y-0" : "translate-y-full",
                   )}
@@ -139,6 +141,9 @@ export function Nav() {
             ))}
           </ul>
         </nav>
+        <div className="wrap pb-7" onClick={close}>
+          <BotonArmar desde="menu" className="btn btn-primary w-full" />
+        </div>
         <div className="wrap flex flex-col gap-3 border-t border-line py-6 text-[0.9375rem] text-muted">
           <a href={`mailto:${site.email}`} className="text-ink">
             {site.email}

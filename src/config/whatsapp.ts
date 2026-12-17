@@ -38,32 +38,3 @@ export function waLink(message: string, which: "main" | "alt" = "main") {
 export function waLinkFor(context: WaContext) {
   return waLink(waMessages[context]);
 }
-
-export function waAutomation(pain: string) {
-  return waLink(`Hola FluxWeb, me está comiendo el día esto: "${pain}". ¿Cómo lo resolverían?`);
-}
-
-export type BriefAnswers = {
-  needs: string[];
-  stage: string;
-  problem: string;
-  name: string;
-  contact: string;
-};
-
-/** Resumen del formulario, para seguir la charla por WhatsApp. */
-export function briefMessage(a: BriefAnswers) {
-  // El enlace de WhatsApp tiene un largo práctico: el problema va resumido.
-  const problem = a.problem.trim();
-  const short = problem.length > 700 ? `${problem.slice(0, 700).trimEnd()}…` : problem;
-  return [
-    `Hola FluxWeb, soy ${a.name}. Completé el formulario del sitio:`,
-    "",
-    `Necesito: ${a.needs.join(", ")}.`,
-    `Etapa: ${a.stage}.`,
-    "",
-    `El problema que quiero resolver: ${short}`,
-    "",
-    `Mi contacto: ${a.contact}`,
-  ].join("\n");
-}

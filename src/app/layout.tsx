@@ -7,6 +7,7 @@ import { WhatsAppFab } from "@/components/layout/whatsapp-fab";
 import { Cursor } from "@/components/layout/cursor";
 import { ZoneWatcher } from "@/components/layout/zone-watcher";
 import { SmoothScroll } from "@/components/layout/smooth-scroll";
+import { EncuestaRaiz } from "@/components/encuesta/raiz";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -36,6 +37,9 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   themeColor: "#14150e",
   colorScheme: "dark light",
+  viewportFit: "cover",
+  // Con el teclado abierto, la encuesta se acomoda a lo que queda visible.
+  interactiveWidget: "resizes-content",
 };
 
 const jsonLd = {
@@ -92,6 +96,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {children}
         <Footer />
         <WhatsAppFab />
+        <EncuestaRaiz />
         <Cursor />
         <ZoneWatcher />
         <SmoothScroll />

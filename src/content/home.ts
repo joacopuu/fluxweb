@@ -1,94 +1,70 @@
-/** Texto de la home que no pertenece a una lista. Ver COPY.md. */
+/** Texto de la home que no pertenece a una lista propia. Ver COPY.md. */
 
 export const stages = [
   {
-    name: "Entender",
-    body: "Nos contás qué vendés, a quién y qué te está frenando hoy.",
-    get: "Un presupuesto cerrado, con todo lo que incluye por escrito.",
+    name: "Nos contás",
+    body: "Qué vendés, a quién y qué te está frenando. Si ya armaste tu boceto, arrancamos por ahí.",
+    get: "Un precio cerrado, con todo lo que incluye por escrito.",
   },
   {
-    name: "Diseñar",
-    body: "Te mostramos cómo se va a ver y cómo se va a usar, pantalla por pantalla, en escritorio y en celular.",
-    get: "El diseño completo para aprobar. Lo que aprobás es lo que se publica.",
+    name: "La diseñamos",
+    body: "Pantalla por pantalla, en celular y en escritorio, antes de programar.",
+    get: "El diseño completo. Lo que aprobás es lo que se publica.",
   },
   {
-    name: "Construir",
-    body: "Programamos desde cero, con código propio. Vas viendo avances reales, no capturas.",
-    get: "Un enlace de prueba que queda siempre abierto.",
+    name: "La construimos",
+    body: "Desde cero, con código propio y sin plantillas.",
+    get: "Un enlace para verla avanzar cuando quieras.",
   },
   {
-    name: "Lanzar y sostener",
-    body: "Publicamos, medimos las visitas y seguimos al lado tuyo.",
-    get: "El sitio en línea y el dominio a tu nombre.",
+    name: "La publicamos",
+    body: "Con el dominio a tu nombre, y seguimos al lado.",
+    get: "Tu web en línea, y a quién escribirle.",
   },
 ] as const;
 
 export const facts = [
   {
-    fact: "El precio se cierra antes de empezar.",
-    note: "Si algo cambia en el camino, lo hablamos antes de tocarlo.",
+    fact: "El precio no se mueve.",
+    note: "Se cierra antes de empezar. Si algo cambia en el camino, lo hablamos antes de tocarlo.",
   },
   {
-    fact: "El dominio queda a tu nombre.",
-    note: "Siempre. Si mañana seguís con otro equipo, te lo llevás.",
+    fact: "El dominio es tuyo.",
+    note: "Queda a tu nombre desde el primer día. Si mañana seguís con otro equipo, te llevás todo.",
   },
   {
-    fact: "Hablás con quien hace el trabajo.",
-    note: "Sin intermediarios ni tickets.",
-  },
-  {
-    fact: "Todo en remoto.",
-    note: "Desde Córdoba, para cualquier lugar.",
+    fact: "Hablás con quien la hace.",
+    note: "Sin intermediarios ni números de ticket.",
   },
 ] as const;
 
 export const faq = [
   {
-    q: "¿Cuánto cuesta un sitio?",
-    a: "Depende del alcance: no es lo mismo una landing de una página que una tienda con pagos y panel. Después de la primera charla te pasamos un presupuesto cerrado, con todo lo que incluye. Ese número no se mueve a mitad de camino.",
+    q: "¿Cuánto cuesta?",
+    a: "Depende de lo que tenga que hacer: una página sola no cuesta lo mismo que una tienda. Nos contás, te pasamos un precio cerrado con todo lo que incluye, y ese número no se mueve a mitad de camino. Si armaste el boceto, te lo podemos decir mucho mejor.",
   },
   {
-    q: "¿Qué necesito tener antes de empezar?",
-    a: "Con que tengas claro qué vendés y a quién, alcanza. Si ya tenés logo, fotos y textos, los usamos. Si no, los hacemos nosotros y lo cotizamos aparte, para que veas cada cosa.",
+    q: "¿Me sirve si recién arranco?",
+    a: "Sí, y capaz que no necesitás una web entera. Una sola página que explique bien lo que hacés puede ser el primer paso, y crece cuando crece tu negocio. Si creemos que todavía no es momento, te lo decimos.",
   },
   {
-    q: "¿A nombre de quién queda el dominio?",
-    a: "Al tuyo, siempre. La publicación la resolvemos en infraestructura moderna, con costo bajo o nulo según el proyecto, y te explicamos qué se paga y a quién.",
+    q: "¿Quedo atado a ustedes?",
+    a: "No. El dominio está a tu nombre y usamos herramientas conocidas y documentadas, así que cualquier persona que programe puede seguirla. También podés cambiar vos los textos y las fotos donde tiene sentido.",
   },
   {
-    q: "¿Puedo cambiar cosas después del lanzamiento?",
-    a: "Sí. Dejamos el contenido editable donde tiene sentido. Y si preferís no tocar nada, el plan de mantenimiento incluye los cambios del mes. No quedás atado a nosotros para modificar un texto.",
+    q: "¿La web va a quedar igual que el boceto?",
+    a: "Mejor. El boceto sirve para ponernos de acuerdo en el tono y en lo que tiene que lograr. El diseño final se hace a medida, con tus fotos, tus textos y tu marca, y lo aprobás antes de que programemos.",
   },
   {
-    q: "¿Hacen automatizaciones sin rehacer mi web?",
-    a: "Sí. Muchas veces el sitio está bien y lo que falta es conectar el formulario con la planilla, el correo o WhatsApp. Podemos trabajar solo sobre eso, sin tocar el diseño.",
+    q: "¿Qué necesito tener listo?",
+    a: "Con saber qué vendés y a quién, alcanza. Si tenés logo, fotos y textos, los usamos. Si no, los hacemos y lo cotizamos aparte, para que veas cada cosa.",
   },
   {
-    q: "¿Y si recién arranco?",
-    a: "Capaz que no necesitás una web entera. Una landing de una página que explique bien lo que hacés puede ser el primer paso, y se amplía cuando el proyecto crece. Si creemos que todavía no es momento, te lo decimos en la primera charla.",
+    q: "Ya tengo una web. ¿La pueden mejorar?",
+    a: "Sí. A veces hay que hacerla de nuevo y a veces alcanza con conectar el formulario con tu WhatsApp, tu planilla o tu agenda. Miramos qué funciona y te decimos cuál es tu caso.",
   },
   {
-    q: "¿Hay proyectos que no toman?",
-    a: "Si buscás una web en Wix por dos pesos, o en realidad necesitás un community manager que publique todos los días, hoy no somos la mejor opción. Preferimos decírtelo antes de empezar.",
+    q: "¿Hay trabajos que no toman?",
+    a: "Si buscás a alguien que publique en tus redes todos los días, o la web más barata posible, no somos la mejor opción. Preferimos decírtelo antes de empezar.",
   },
 ] as const;
-
-export const form = {
-  needs: [
-    "Landing page",
-    "Sitio con catálogo o base de datos",
-    "Sitio institucional",
-    "Tienda online",
-    "Portfolio",
-    "Marca y contenido",
-    "Turnos o automatizaciones",
-    "Mantenimiento",
-  ],
-  unsure: "No sé, ayudame a decidir",
-  stages: ["Tengo la idea", "Tengo la marca armada", "Ya tengo web y quiero mejorarla"],
-  after: [
-    "Leemos tu mensaje y respondemos con preguntas concretas.",
-    "Charlamos por videollamada o por donde te quede cómodo.",
-    "Te pasamos un presupuesto cerrado, con todo lo que incluye.",
-  ],
-} as const;

@@ -1,4 +1,5 @@
 import type { WaContext } from "@/config/whatsapp";
+import type { Respuestas } from "@/lib/boceto/estado";
 
 /**
  * Los casos de estudio. Para agregar uno: sumar un objeto a `cases`, sus
@@ -42,7 +43,9 @@ export type CaseStudy = {
   summary: string;
   /** Para la home: tres cosas que se pueden ver. */
   highlights: string[];
-  /** Puerta al contacto, con texto propio. */
+  /** Lo que la encuesta ya sabe de quien la abre desde este caso. */
+  datos?: Respuestas;
+  /** Invitación a la encuesta, con texto propio. */
   cta: string;
   /** Pieza que se mueve: clip del sitio. */
   clip?: { src: string; poster: string; alt: string; width: number; height: number };
@@ -79,7 +82,8 @@ export const cases: CaseStudy[] = [
       "Cada ficha arma el WhatsApp con el nombre y el precio de la propiedad.",
       "El logo se parte en dos para abrir el valle. Es el video de acá al lado.",
     ],
-    cta: "¿Tenés un catálogo así en la cabeza?",
+    datos: { rubro: "inmobiliaria" },
+    cta: "¿Te imaginás tu catálogo así?",
     clip: {
       src: "/work/mirande/logo.mp4",
       poster: "/work/mirande/logo-poster.webp",
@@ -204,7 +208,8 @@ export const cases: CaseStudy[] = [
       "El problema está contado en tres capítulos que se apilan al scrollear.",
       "La evidencia está en pantalla: el ensayo bajo norma EN 13697, con su tabla.",
     ],
-    cta: "¿Un producto que nadie entiende en 30 segundos?",
+    datos: { rubro: "producto" },
+    cta: "¿Cuesta explicar lo que vendés?",
     clip: {
       src: "/work/beclean/tableta.mp4",
       poster: "/work/beclean/tableta-poster.webp",

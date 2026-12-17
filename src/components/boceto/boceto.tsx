@@ -34,6 +34,8 @@ type Props = {
   entra?: boolean;
   /** Decorativo: no se puede tocar ni lo leen los lectores de pantalla. */
   quieto?: boolean;
+  /** La imagen de la portada es lo primero que se ve: se pide ya. */
+  prioridad?: boolean;
   className?: string;
 };
 
@@ -45,12 +47,14 @@ function Escena({
   alt = "",
   sizes = "(min-width: 900px) 50vw, 100vw",
   className,
+  prioridad,
 }: {
   datos: Datos;
   pieza: "alta" | "ancha" | "1" | "2" | "3";
   alt?: string;
   sizes?: string;
   className?: string;
+  prioridad?: boolean;
 }) {
   const base = `/boceto/${datos.escena}/${datos.caracter}-${pieza}`;
   const [chica, grande, alto] = pieza === "alta" ? [640, 1120, 1400] : pieza === "ancha" ? [960, 1760, 1100] : [400, 720, 720];
@@ -64,7 +68,8 @@ function Escena({
       width={grande}
       height={alto}
       alt={alt}
-      loading="lazy"
+      loading={prioridad ? "eager" : "lazy"}
+      fetchPriority={prioridad ? "high" : undefined}
       decoding="async"
       draggable={false}
       className={cn("bo-img", className)}
@@ -152,7 +157,7 @@ function Boton({ children, onClick, secundario }: { children: ReactNode; onClick
 
 /* ── portadas: una por carácter ──────────────────────────────── */
 
-function Portada({ datos, edicion, ir }: { datos: Datos; edicion?: Edicion; ir: () => void }) {
+function Portada({ datos, edicion, ir, prioridad }: { datos: Datos; edicion?: Edicion; ir: () => void; prioridad?: boolean }) {
   const { rubro, objetivo, caracter, recortada } = datos;
   const nombre = <Nombre datos={datos} edicion={edicion} />;
   const boton = <Boton onClick={ir}>{objetivo.boton}</Boton>;
@@ -178,7 +183,7 @@ function Portada({ datos, edicion, ir }: { datos: Datos; edicion?: Edicion; ir: 
         {nombre}
         <div className="bo-arco">
           <div className="bo-foto">
-            <Escena datos={datos} pieza="alta" />
+            <Escena datos={datos} pieza="alta" prioridad={prioridad} />
           </div>
           <div className="bo-redondo" aria-hidden="true">
             <Escena datos={datos} pieza="1" sizes="30vw" />
@@ -446,7 +451,7 @@ function PiezaCanal({ datos, canal }: { datos: Datos; canal: CanalId }) {
 
 /* ── la página ───────────────────────────────────────────────── */
 
-export const Boceto = memo(function Boceto({ datos, edicion, recorte, entra, quieto, className }: Props) {
+export const Boceto = memo(function Boceto({ datos, edicion, recorte, entra, quieto, prioridad, className }: Props) {
   const ref = useRef<HTMLDivElement>(null);
   const id = useId();
   const { rubro, objetivo, caracter, paleta, canal } = datos;
@@ -513,7 +518,7 @@ export const Boceto = memo(function Boceto({ datos, edicion, recorte, entra, qui
             ))}
           </ul>
         </div>
-        <Portada datos={datos} edicion={edicion} ir={ir} />
+        <Portada datos={datos} edicion={edicion} ir={ir} prioridad={prioridad} />
         {recorte === "portada" ? null : (
           <>
             {primero ? bloque : piezas}

@@ -12,7 +12,7 @@ for (const size of sizes.length ? sizes : ["375x812", "1280x800"]) {
   const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: mobile ? 2 : 1, isMobile: mobile, hasTouch: mobile, reducedMotion: process.env.RM ? "reduce" : "no-preference" });
   const page = await context.newPage();
   page.on("console", (m) => ["error", "warning"].includes(m.type()) && console.log(size, m.type(), m.text().slice(0, 200)));
-  page.on("pageerror", (e) => console.log(size, "pageerror", e.message));
+  page.on("pageerror", (e) => console.log(size, "pageerror", e.message.slice(0, 160)));
   await page.goto(base + route, { waitUntil: "networkidle" });
   if (process.env.EVAL) await page.evaluate(process.env.EVAL);
   if (process.env.Y) await page.mouse.wheel(0, Number(process.env.Y));

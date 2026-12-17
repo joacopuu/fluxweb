@@ -1,0 +1,392 @@
+/* ───────────────────────────────────────────────────────────────
+   El taller. La web de la persona ocupa todo; la pregunta vive al pie
+   (celular) o en la columna izquierda (escritorio).
+   ─────────────────────────────────────────────────────────────── */
+
+.taller {
+  --dock: 18rem;
+  --bo-alto: calc(100svh - 16.5rem);
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 80;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--ink);
+}
+.taller-escenario {
+  position: absolute;
+  inset: 0;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  padding-bottom: var(--dock);
+}
+.taller-escenario::-webkit-scrollbar {
+  display: none;
+}
+.taller-escenario[data-deslizable] {
+  touch-action: pan-y;
+  cursor: grab;
+}
+.taller-escenario[data-arrastrando] {
+  cursor: grabbing;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.taller-riel {
+  position: relative;
+  will-change: transform;
+}
+.taller-hoja {
+  position: relative;
+  width: 100%;
+}
+
+.taller-muelle {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  flex-direction: column;
+  max-height: 100%;
+  background: var(--bg);
+  padding: 0.35rem max(1.25rem, env(safe-area-inset-right)) max(1.1rem, env(safe-area-inset-bottom)) max(1.25rem, env(safe-area-inset-left));
+  box-shadow: 0 -18px 40px -22px rgba(0, 0, 0, 0.5);
+}
+.taller[data-paso="final"] .taller-muelle {
+  max-height: 78svh;
+}
+.taller-cabeza {
+  display: flex;
+  align-items: center;
+  margin-inline: -0.6rem;
+}
+.taller-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.75rem;
+  min-width: 2.75rem;
+  padding-inline: 0.6rem;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  cursor: pointer;
+  transition: color 160ms ease;
+}
+.taller-control:active {
+  color: var(--ink);
+}
+.taller-cuerpo {
+  display: flex;
+  min-height: 0;
+  flex-direction: column;
+}
+.taller-cuerpo > div:last-child {
+  display: flex;
+  min-height: 0;
+  flex-direction: column;
+}
+.taller-frase {
+  margin-bottom: 0.35rem;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.taller-pregunta {
+  outline: none;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.taller-pista-texto {
+  color: var(--muted);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+.taller-pregunta + .taller-pista-texto {
+  margin-top: 0.35rem;
+}
+.taller-enlace {
+  min-height: 2.75rem;
+  color: var(--ink);
+  font-size: 0.9375rem;
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 5px;
+  cursor: pointer;
+}
+.taller-campo {
+  width: 100%;
+  min-height: 3rem;
+  border: 0;
+  border-bottom: 1.5px solid var(--line-strong);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: max(1.0625rem, 16px);
+  line-height: 1.4;
+  padding: 0.6rem 0;
+  transition: border-color 160ms ease;
+}
+.taller-campo::placeholder {
+  color: var(--muted);
+}
+.taller-campo:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 1.5px 0 var(--accent);
+}
+.taller-campo[aria-invalid] {
+  border-color: var(--danger);
+}
+
+/* Respuestas: renglones enteros, no pastillas. */
+.taller-lista {
+  margin-bottom: -0.35rem;
+}
+.taller-lista li + li {
+  border-top: 1px solid var(--line);
+}
+.taller-lista button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+  min-height: 2.9rem;
+  padding-block: 0.55rem;
+  text-align: left;
+  font-size: 1.0625rem;
+  line-height: 1.25;
+  cursor: pointer;
+  transition: transform 160ms var(--ease-out), color 160ms ease;
+}
+.taller-lista button:active,
+.taller-lista button[aria-pressed="true"] {
+  color: var(--accent);
+}
+.taller-lista button:active {
+  transform: translateX(6px);
+}
+.taller-flecha {
+  width: 1.125rem;
+  height: 1.125rem;
+  flex: none;
+  color: var(--accent);
+}
+
+/* Los cuatro caracteres */
+.taller-caracteres {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.0625rem, 5vw, 1.375rem);
+  letter-spacing: -0.01em;
+}
+.taller-caracteres label {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 200ms ease;
+}
+.taller-caracteres label[data-activo] {
+  color: var(--accent);
+  font-style: italic;
+}
+.taller-caracteres label:has(:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.taller-final {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-bottom: 1rem;
+}
+.acciones {
+  flex: none;
+  padding-top: 0.75rem;
+}
+
+/* ── La frase ─────────────────────────────────────────────────── */
+.frase {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.62;
+  text-wrap: pretty;
+}
+.frase-palabra {
+  display: inline;
+  padding: 0.34em 0.06em;
+  margin: -0.34em -0.06em;
+  color: inherit;
+  text-align: left;
+  letter-spacing: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 0.06em;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+  -webkit-user-select: none;
+  user-select: none;
+  touch-action: manipulation;
+  transition: color 180ms ease, text-decoration-thickness 180ms ease;
+}
+.frase-palabra[data-activo],
+.frase-palabra:active {
+  color: var(--accent);
+}
+@media (hover: hover) and (pointer: fine) {
+  .frase-palabra:hover {
+    color: var(--accent);
+  }
+  .taller-control:hover {
+    color: var(--ink);
+  }
+  .taller-lista button:hover {
+    color: var(--accent);
+  }
+  .taller-caracteres label:hover {
+    color: var(--ink);
+  }
+}
+.frase-chica {
+  font-size: 1.0625rem;
+  line-height: 2;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.frase-chica .frase-palabra {
+  color: var(--ink);
+  text-decoration-thickness: 1.5px;
+}
+
+@media (min-width: 1024px) {
+  .taller {
+    --bo-alto: 100svh;
+    --lado: clamp(24rem, 31vw, 34rem);
+  }
+  .taller-escenario {
+    left: var(--lado);
+    padding-bottom: 0;
+  }
+  .taller-muelle,
+  .taller[data-paso="final"] .taller-muelle {
+    inset: 0 auto 0 0;
+    width: var(--lado);
+    max-height: none;
+    padding: 1.5rem clamp(1.75rem, 2.6vw, 3rem) clamp(1.75rem, 2.6vw, 3rem);
+    box-shadow: none;
+    overflow-y: auto;
+  }
+  .taller-cuerpo {
+    margin-block: auto 0;
+    min-height: auto;
+    padding-top: 2rem;
+  }
+  .taller-final {
+    overflow: visible;
+  }
+  .taller-frase {
+    margin-bottom: 1rem;
+    font-size: 1.0625rem;
+  }
+  .taller-pregunta {
+    font-size: clamp(2rem, 3vw, 3.25rem);
+    line-height: 1.04;
+    letter-spacing: -0.03em;
+  }
+  .taller-lista button {
+    min-height: 3.6rem;
+    font-size: 1.1875rem;
+  }
+  .taller-caracteres {
+    flex-direction: column;
+    gap: 0;
+    font-size: clamp(1.75rem, 2.5vw, 2.5rem);
+  }
+  .taller-caracteres label {
+    min-height: 3.25rem;
+  }
+}
+/* Pantallas bajas, un teléfono acostado o el teclado abierto: primero la web. */
+@media (max-width: 1023px) {
+  .taller[data-escribiendo] .taller-pista-texto {
+    display: none;
+  }
+}
+@media (max-height: 720px) and (max-width: 1023px) {
+  .taller-frase {
+    display: none;
+  }
+  .taller-pregunta {
+    font-size: 1.375rem;
+  }
+  .taller-lista button {
+    min-height: 2.75rem;
+    padding-block: 0.4rem;
+  }
+}
+/* Acostado: la pregunta al costado, como en escritorio. */
+@media (max-height: 480px) and (min-width: 560px) and (max-width: 1023px) {
+  .taller-escenario {
+    left: 20rem;
+    padding-bottom: 0;
+  }
+  .taller .taller-muelle {
+    inset: 0 auto 0 0;
+    width: 20rem;
+    max-height: none;
+    overflow-y: auto;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .taller-cuerpo {
+    animation: taller-entra 300ms var(--ease-out) both;
+  }
+}
+@keyframes taller-entra {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+/* ── La página del enlace ─────────────────────────────────────── */
+.ver-boceto {
+  position: relative;
+  z-index: 70;
+  background: var(--bg);
+}
+.ver-barra {
+  position: sticky;
+  bottom: 0;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: 0 max(1.25rem, env(safe-area-inset-right)) max(0.35rem, env(safe-area-inset-bottom)) max(1.25rem, env(safe-area-inset-left));
+  background: var(--bg);
+  color: var(--ink);
+}
+.ver-barra > div:last-child {
+  flex: 1 1 auto;
+}
+@media (min-width: 1024px) {
+  .ver-barra > div:last-child {
+    flex: none;
+  }
+}

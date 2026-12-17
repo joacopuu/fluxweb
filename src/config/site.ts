@@ -7,7 +7,7 @@ export const site = {
   name: "FluxWeb",
   tagline: "Diseñamos proyectos que fluyen.",
   description:
-    "Estudio de diseño y desarrollo web de Córdoba. Diseñamos y programamos desde cero landings, catálogos con base de datos propia, tiendas y portfolios.",
+    "Estudio de diseño y desarrollo web de Córdoba. Armá el boceto de tu web acá mismo, con el nombre de tu negocio, y mirá cómo quedaría antes de encargarla.",
   /**
    * URL pública. Se lee en el build (queda escrita en la canónica, Open Graph
    * y el sitemap). Con dominio propio: definir NEXT_PUBLIC_SITE_URL y volver a
@@ -36,9 +36,9 @@ export const site = {
 
 export const navLinks = [
   { label: "Trabajos", href: "/#trabajos" },
-  { label: "Servicios", href: "/#servicios" },
-  { label: "Proceso", href: "/#proceso" },
-  { label: "Estudio", href: "/#estudio" },
+  { label: "Qué hacemos", href: "/#servicios" },
+  { label: "Cómo trabajamos", href: "/#proceso" },
+  { label: "Quiénes somos", href: "/#estudio" },
   { label: "Contacto", href: "/#contacto" },
 ] as const;
 
@@ -46,8 +46,6 @@ export type TeamMember = {
   name: string;
   role: string;
   focus: string;
-  /** Borrador: cada integrante lo confirma o lo cambia (ver PENDIENTES.md). */
-  favorite: string;
   instagram: { handle: string; url: string };
 };
 
@@ -56,7 +54,6 @@ export const team: TeamMember[] = [
     name: "Francisco Aybar",
     role: "Desarrollo fullstack",
     focus: "Arquitectura, interfaz y performance de cada proyecto.",
-    favorite: "El logo de Mirande que se parte en dos para abrir el valle.",
     instagram: {
       handle: "@franciscoaybarr",
       url: "https://www.instagram.com/franciscoaybarr/",
@@ -66,7 +63,6 @@ export const team: TeamMember[] = [
     name: "Joaquín Puga",
     role: "Desarrollo fullstack",
     focus: "Integraciones, mantenimiento y atención después del lanzamiento.",
-    favorite: "El botón de cada ficha que arma el WhatsApp con el nombre y el precio.",
     instagram: {
       handle: "@joacopugaa",
       url: "https://www.instagram.com/joacopugaa/",
@@ -76,25 +72,9 @@ export const team: TeamMember[] = [
     name: "Joaquín Castellano",
     role: "Marketing",
     focus: "Posicionamiento, contenido y campañas para que el sitio traiga gente.",
-    favorite: "La barra de BeClean que dice «95 % agua». Se entiende sin leer nada más.",
     instagram: {
       handle: "@joacocastellanoo",
       url: "https://www.instagram.com/joacocastellanoo/",
     },
   },
 ];
-
-/** Con qué construimos. El orden es el del perfil de marca. */
-export const stack = [
-  { name: "Next.js", role: "estructura del sitio" },
-  { name: "React", role: "interfaz" },
-  { name: "TypeScript", role: "tipos y errores" },
-  { name: "Tailwind", role: "estilos" },
-  { name: "Motion", role: "animación" },
-  { name: "GSAP", role: "scroll" },
-  { name: "Three.js", role: "3D" },
-  { name: "Cloudflare", role: "publicación" },
-  { name: "Vercel", role: "publicación" },
-  { name: "Resend", role: "correo" },
-  { name: "Figma", role: "diseño" },
-] as const;

@@ -8,6 +8,7 @@ import { cases, getCase, type CaseDetail, type Shot } from "@/content/cases";
 import { site } from "@/config/site";
 import { BrowserFrame, PhoneFrame } from "@/components/ui/frames";
 import { Unveil } from "@/components/ui/scroll-fx";
+import { BotonArmar } from "@/components/encuesta/entrada";
 import { WaLink } from "@/components/ui/wa-link";
 import { WhatsAppGlyph } from "@/components/brand/mark";
 import { cn } from "@/lib/utils";
@@ -245,9 +246,10 @@ export default async function CasePage({ params }: PageProps<"/trabajos/[slug]">
           {item.cta}
         </p>
         <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
-          <WaLink context={item.wa} className="btn btn-primary !min-h-14 !px-7 !text-base">
-            <WhatsAppGlyph className="h-5 w-5" />
-            Contanos el tuyo
+          <BotonArmar desde={`caso_${item.slug}`} datos={item.datos} className="btn btn-primary !min-h-14 !px-7 !text-base" />
+          <WaLink context={item.wa} className="link link-on inline-flex min-h-11 items-center gap-2">
+            <WhatsAppGlyph className="h-[1.125rem] w-[1.125rem]" />
+            O contanos el tuyo por WhatsApp
           </WaLink>
           {next.slug !== item.slug ? (
             <Link href={`/trabajos/${next.slug}`} className="link link-on inline-flex items-center gap-2">

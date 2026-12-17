@@ -6,7 +6,7 @@ import { setSkin } from "@/lib/zones";
 
 const FALLBACK = "Georgia, 'Times New Roman', serif";
 /** Recorrido del portal, en alturas de pantalla. */
-const SCROLL_LENGTH = 2.6;
+const SCROLL_LENGTH = 1.5;
 
 /**
  * El portal tipográfico: «Diseñamos proyectos que FLUYEN». Al bajar, la cámara
@@ -30,7 +30,7 @@ export function Portal({ children }: { children: ReactNode }) {
     // si alguien salta a "Servicios" desde arriba, el destino no se mueve. Sin
     // JavaScript o con movimiento reducido el portal es corto y no se reserva.
     if (ref.current && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      ref.current.style.minHeight = `${(SCROLL_LENGTH + 1) * 100}svh`;
+      ref.current.style.minHeight = `${(SCROLL_LENGTH + 0.52) * 100}svh`;
     }
     const mount = () => {
       if (window.scrollY < 4) return;
@@ -67,10 +67,10 @@ export function Portal({ children }: { children: ReactNode }) {
     const middle = window.innerHeight / 2;
     // Solo manda mientras el centro de la pantalla está dentro del portal.
     if (rect.top > middle || rect.bottom < middle) return;
-    setSkin(progress >= 0.72 ? "crema" : "tinta");
+    setSkin(progress >= 0.54 ? "crema" : "tinta");
     // Ya adentro, el campo deja de ser crema fija y sigue a la piel: así no
     // queda un borde duro cuando el caso siguiente cambia el color.
-    el.dataset.inside = String(progress >= 0.9);
+    el.dataset.inside = String(progress >= 0.66);
   };
 
   return (
@@ -83,10 +83,10 @@ export function Portal({ children }: { children: ReactNode }) {
     >
       {!near ? (
         // Versión quieta: lo que se ve sin JavaScript y antes de montar el portal.
-        <section className="wrap py-[var(--section)]">
-          <p className="t-sub">Diseñamos proyectos que</p>
-          <p className="t-mega">FLUYEN</p>
-          <div className="mt-[var(--section)]">{children}</div>
+        <section className="pt-[clamp(4.25rem,7.5vw,7.5rem)]">
+          <p className="t-sub wrap">Diseñamos proyectos que</p>
+          <p className="t-mega wrap">FLUYEN</p>
+          <div className="mt-16">{children}</div>
         </section>
       ) : (
         <GlyphPortal
@@ -99,7 +99,7 @@ export function Portal({ children }: { children: ReactNode }) {
           enterLabel="Ir directo a los trabajos"
           hint="Seguí bajando. Se entra por la letra."
           onProgress={onProgress}
-          className="!font-sans"
+          className="!font-sans max-lg:[&_[data-gp-hint]]:hidden"
           style={{
             "--gp-paper": "var(--bg)",
             "--gp-ink": "var(--ink)",
