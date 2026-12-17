@@ -37,7 +37,7 @@ export function WorkIntro() {
 /** Las pantallas de esos sitios, en una fila curva que se puede arrastrar. */
 export function WorkReel() {
   return (
-    <div data-zone-skin="crema" data-zone-wa="trabajos" className="pb-[clamp(1.5rem,4vw,4rem)] pt-[clamp(0.5rem,2vw,2rem)]">
+    <div data-zone-skin="crema" data-zone-wa="trabajos" className="pb-[clamp(0.5rem,2vw,2rem)] pt-[clamp(0.5rem,2vw,2rem)]">
       <TiltedGridHero
         images={tiles}
         speed={7}
@@ -58,7 +58,7 @@ function Chapter({ item, flip }: { item: CaseStudy; flip: boolean }) {
     <section
       data-zone-skin={item.skin}
       data-zone-wa={item.wa}
-      className="cv py-[clamp(4rem,9vw,8rem)]"
+      className="cv py-[clamp(3.25rem,6vw,6rem)]"
       aria-labelledby={`caso-${item.slug}`}
     >
       <div className="wrap grid-12 items-center gap-y-10">
@@ -134,7 +134,7 @@ function Chapter({ item, flip }: { item: CaseStudy; flip: boolean }) {
       </div>
 
       {item.datos ? (
-        <div className="wrap mt-[clamp(3rem,7vw,6rem)]">
+        <div className="wrap mt-[clamp(2.5rem,5.5vw,5rem)]">
           <Invitacion desde={`trabajo_${item.slug}`} datos={item.datos} claseFrase="t-client-sub">
             {item.cta}
           </Invitacion>

@@ -65,3 +65,41 @@ for (const rubro of [...rubrosConEscena, "otra"] as const) {
     }
   });
 }
+
+test("ninguna palabra del nombre se parte al medio", async ({ page }) => {
+  test.setTimeout(120_000);
+  const casos = [
+    ...Object.values(rubros).flatMap((r) => [
+      [r.id, ""],
+      [r.id, r.ejemploNombre],
+    ]),
+    ["otra", "Los Amigos del Ajedrez"],
+    ["marca", "Wimbledon Mammoth"],
+    ["comercio", "Ferretería Illimani"],
+  ];
+  for (const width of [320, 390, 768, 1010, 1440]) {
+    await page.setViewportSize({ width, height: 730 });
+    for (const [r, n] of casos)
+      for (const c of caracteres) {
+        await page.goto("about:blank");
+        await page.goto(`/boceto#r=${r}&n=${encodeURIComponent(n)}&c=${c}`);
+        await page.locator(".ver-boceto .bo").waitFor();
+        await page.evaluate(() => document.fonts.ready);
+        const partidas = await page.evaluate(() =>
+          [...document.querySelectorAll(".bo-nombre, .bo-cierre-nombre")].flatMap((el) => {
+            const nodo = [...el.childNodes].find((x) => x.nodeType === 3)!;
+            const texto = nodo.textContent!;
+            return [...texto.matchAll(/\S+/g)]
+              .filter((m) => {
+                const rango = document.createRange();
+                rango.setStart(nodo, m.index);
+                rango.setEnd(nodo, m.index + m[0].length);
+                return new Set([...rango.getClientRects()].map((q) => Math.round(q.top))).size > 1;
+              })
+              .map((m) => `${el.className}: ${m[0]}`);
+          }),
+        );
+        expect.soft(partidas, `${width}px ${r} ${c} «${n}»`).toEqual([]);
+      }
+  }
+});

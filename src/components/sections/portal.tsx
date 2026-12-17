@@ -67,10 +67,10 @@ export function Portal({ children }: { children: ReactNode }) {
     const middle = window.innerHeight / 2;
     // Solo manda mientras el centro de la pantalla está dentro del portal.
     if (rect.top > middle || rect.bottom < middle) return;
-    setSkin(progress >= 0.54 ? "crema" : "tinta");
+    setSkin(progress >= 0.46 ? "crema" : "tinta");
     // Ya adentro, el campo deja de ser crema fija y sigue a la piel: así no
     // queda un borde duro cuando el caso siguiente cambia el color.
-    el.dataset.inside = String(progress >= 0.66);
+    el.dataset.inside = String(progress >= 0.6);
   };
 
   return (

@@ -840,7 +840,7 @@
   }
   .bo-calida .bo-nombre {
     grid-area: 2 / 1;
-    font-size: min(8cqw, calc(84cqw / var(--largo)), calc(var(--alto) * 0.46 / var(--palabras)));
+    font-size: min(8cqw, calc(76cqw / var(--largo)), calc(var(--alto) * 0.46 / var(--palabras)));
   }
   .bo-calida .bo-pie {
     grid-area: 3 / 1;

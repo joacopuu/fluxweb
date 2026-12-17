@@ -81,7 +81,7 @@ function Escena({
 function ancho(palabra: string) {
   let total = 0;
   for (const c of palabra)
-    total += /[mwMW@%&]/.test(c) ? 1.42 : /[ijlftrI.,'’:;!|]/.test(c) ? 0.62 : /[\p{Lu}0-9]/u.test(c) ? 1.14 : 1;
+    total += /[mwMW@%&]/.test(c) ? 1.42 : /[ijlftrI.,'’:;!|]/.test(c) ? 0.68 : /[\p{Lu}0-9]/u.test(c) ? 1.14 : 1;
   return total;
 }
 
