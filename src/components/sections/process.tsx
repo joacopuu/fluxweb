@@ -134,8 +134,8 @@ export function Process() {
       aria-labelledby="proceso-titulo"
     >
       <div className="wrap">
-        <h2 id="proceso-titulo" className="t-display max-w-[14ch]">
-          Cuatro etapas, cada una con <em>fecha</em>.
+        <h2 id="proceso-titulo" className="t-display max-w-[18ch]">
+          Cuatro etapas, y en todas sabés dónde estás <em>parado</em>.
         </h2>
 
         <ol ref={listRef} className="relative mt-[clamp(3rem,7vw,6rem)]">
@@ -166,7 +166,7 @@ export function Process() {
               >
                 <h3 className="t-title">{stage.name}</h3>
                 <p className="t-small mt-2 text-muted">
-                  Etapa {i + 1} de {stages.length}. <span className="text-accent">{stage.time}.</span>
+                  Etapa {i + 1} de {stages.length}
                 </p>
                 <p className="t-lead mt-4 max-w-[36ch]">{stage.body}</p>
                 <p className="t-body mt-5 max-w-[40ch] border-t border-line pt-4 text-muted">
@@ -187,7 +187,7 @@ export function Process() {
         </dl>
 
         <WaLink context="proceso" className="group mt-[clamp(3rem,6vw,5rem)] inline-flex items-center gap-3">
-          <span className="t-sub link">Empezá por la etapa uno: media hora de charla.</span>
+          <span className="t-sub link">Empezá por la etapa uno: contarnos tu idea.</span>
           <ArrowUpRight
             className="h-7 w-7 shrink-0 text-accent transition-transform duration-300 ease-ui group-hover:-translate-y-1 group-hover:translate-x-1"
             strokeWidth={1.5}

@@ -91,14 +91,12 @@ export function Hero() {
       <TiltedGridHero
         images={tiles}
         speed={7}
-        tileHeight={78}
         aspectRatio={1120 / 736}
         gap={5}
-        axis={50}
         curve={74}
-        fade={10}
+        fade={9}
         cursorLabel="Arrastrá"
-        className="fade-in mt-[clamp(1.25rem,4svh,3rem)] min-h-[15rem] w-full flex-1 basis-[clamp(15rem,40svh,30rem)]"
+        className="fade-in mt-[clamp(1.25rem,4svh,3rem)] min-h-[18rem] w-full flex-1 basis-[clamp(18rem,46svh,34rem)]"
         style={{ "--d": "500ms" } as React.CSSProperties}
       />
 

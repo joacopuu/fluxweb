@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
@@ -15,7 +15,6 @@ type Answers = {
   needs: string[];
   stage: string;
   problem: string;
-  when: string;
   name: string;
   contact: string;
 };
@@ -26,13 +25,12 @@ type Status =
   | { kind: "sent"; via: "email" | "whatsapp" }
   | { kind: "error"; message: string };
 
-const TOTAL = 5;
-const empty: Answers = { needs: [], stage: "", problem: "", when: "", name: "", contact: "" };
+const TOTAL = 4;
+const empty: Answers = { needs: [], stage: "", problem: "", name: "", contact: "" };
 const questions = [
   "¿Qué necesitás?",
   "¿En qué etapa estás?",
   "¿Qué problema querés resolver?",
-  "¿Para cuándo?",
   "¿Cómo te contactamos?",
 ];
 
@@ -41,8 +39,7 @@ function validate(step: number, a: Answers): string | null {
   if (step === 0 && a.needs.length === 0) return "Elegí al menos una. Si no sabés, hay una opción para eso.";
   if (step === 1 && !a.stage) return "Elegí la que más se parezca.";
   if (step === 2 && a.problem.trim().length < 5) return "Escribí aunque sea una línea. No hace falta que esté prolija.";
-  if (step === 3 && !a.when) return "Elegí una, aunque sea aproximada.";
-  if (step === 4) {
+  if (step === 3) {
     if (a.name.trim().length < 2) return "Decinos cómo te llamás.";
     if (!a.contact.trim()) return "Dejanos un email o un WhatsApp para poder responderte.";
     if (!isContact(a.contact)) return "Eso no parece un email ni un teléfono. Revisalo.";
@@ -58,7 +55,7 @@ const field =
   "w-full rounded-[var(--radius-s)] border border-line-strong bg-transparent px-4 py-3.5 text-base text-ink placeholder:text-muted/70 focus:border-accent focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 
 /**
- * El proyecto en cinco preguntas. Se puede volver atrás sin perder nada, se
+ * El proyecto en cuatro preguntas. Se puede volver atrás sin perder nada, se
  * navega con teclado, y termina en dos salidas: email o WhatsApp con el
  * resumen ya escrito.
  */
@@ -72,16 +69,19 @@ export function ContactForm() {
   const [status, setStatus] = useState<Status>({ kind: "idle" });
   const [emailReady, setEmailReady] = useState<boolean | null>(null);
   const [website, setWebsite] = useState("");
-  const openedAt = useRef(0);
   const moved = useRef(false);
   // Al cambiar de paso, el foco va a la pregunta nueva en cuanto se monta
   // (no al cargar la página, para no robar el foco ni mover el scroll).
-  const focusQuestion = (el: HTMLLegendElement | null) => {
-    if (el && moved.current) el.focus({ preventScroll: true });
-  };
+  // La función es estable a propósito: un `ref` en línea cambia en cada render,
+  // y React lo vuelve a ejecutar con cada tecla. Así se robaba el foco del
+  // campo después de la primera letra.
+  const focusQuestion = useCallback((el: HTMLLegendElement | null) => {
+    if (!el || !moved.current) return;
+    moved.current = false;
+    el.focus({ preventScroll: true });
+  }, []);
 
   useEffect(() => {
-    openedAt.current = Date.now();
     // ¿Está conectado el envío por email? Si no, se ofrece solo WhatsApp.
     fetch("/api/contacto")
       .then((r) => r.json())
@@ -109,21 +109,21 @@ export function ContactForm() {
   };
 
   const viaWhatsApp = () => {
-    const problem = validate(4, answers);
+    const problem = validate(3, answers);
     if (problem) return setError(problem);
     window.open(waLink(briefMessage(answers)), "_blank", "noopener,noreferrer");
     setStatus({ kind: "sent", via: "whatsapp" });
   };
 
   const viaEmail = async () => {
-    const problem = validate(4, answers);
+    const problem = validate(3, answers);
     if (problem) return setError(problem);
     setStatus({ kind: "sending" });
     try {
       const response = await fetch("/api/contacto", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...answers, website, elapsed: Date.now() - openedAt.current }),
+        body: JSON.stringify({ ...answers, website }),
       });
       const data = (await response.json().catch(() => ({}))) as { ok?: boolean; code?: string };
       if (response.ok && data.ok) return setStatus({ kind: "sent", via: "email" });
@@ -157,7 +157,7 @@ export function ContactForm() {
         </p>
         <p className="t-lead mt-5 max-w-[40ch] text-muted">
           {status.via === "email"
-            ? "Te respondemos dentro de las próximas 24 horas hábiles, con preguntas concretas."
+            ? "Te respondemos con preguntas concretas sobre tu proyecto."
             : "Se abrió WhatsApp con el resumen ya escrito. Mandalo y te respondemos por ahí."}
         </p>
         <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
@@ -274,23 +274,6 @@ export function ContactForm() {
             ) : null}
 
             {step === 3 ? (
-              <div className="flex flex-wrap gap-2">
-                {form.whens.map((option) => (
-                  <label key={option} className={cn(pill, answers.when === option ? pillOn : pillOff)}>
-                    <input
-                      type="radio"
-                      name="cuando"
-                      checked={answers.when === option}
-                      onChange={() => set("when", option)}
-                      className="sr-only"
-                    />
-                    {option}
-                  </label>
-                ))}
-              </div>
-            ) : null}
-
-            {step === 4 ? (
               <div className="grid gap-4 md:grid-cols-2">
                 <div>
                   <label htmlFor={`${uid}-nombre`} className="t-small mb-2 block text-muted">

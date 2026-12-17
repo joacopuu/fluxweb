@@ -18,16 +18,11 @@ export const briefSchema = z.object({
   needs: z.array(z.string().trim().min(1).max(60)).min(1).max(10),
   stage: z.string().trim().min(1).max(60),
   problem: z.string().trim().min(5).max(1500),
-  when: z.string().trim().min(1).max(60),
   name: z.string().trim().min(2).max(80),
   contact: z.string().trim().max(120).refine(isContact),
-  /** Campo trampa: las personas no lo ven, los bots lo completan. */
+  /** Campo trampa: las personas no lo ven. Si viene completo, el mensaje se
+   *  marca como posible spam, pero se envía igual. */
   website: z.string().max(200).optional().default(""),
-  /** Milisegundos desde que se abrió el formulario. */
-  elapsed: z.number().int().nonnegative(),
 });
 
 export type Brief = z.infer<typeof briefSchema>;
-
-/** Menos que esto entre abrir y enviar no es una persona. */
-export const MIN_ELAPSED_MS = 4000;

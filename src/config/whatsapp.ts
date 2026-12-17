@@ -17,7 +17,7 @@ export const waMessages = {
   fluxweb: "Hola FluxWeb, vi cómo hicieron su propio sitio y quiero uno con ese nivel de detalle para",
   servicios: "Hola FluxWeb, no sé bien qué tipo de sitio necesito. Lo que quiero lograr es",
   publico: "Hola FluxWeb, quiero saber si lo que hacen sirve para mi caso:",
-  proceso: "Hola FluxWeb, quiero coordinar la charla de media hora para contarles mi proyecto.",
+  proceso: "Hola FluxWeb, quiero contarles mi proyecto para que me pasen un presupuesto cerrado:",
   estudio: "Hola FluxWeb, quiero hablar con alguno de los tres sobre un proyecto:",
   preguntas: "Hola FluxWeb, tengo una pregunta que no está en el sitio:",
   contacto: "Hola FluxWeb, quiero contarles mi proyecto:",
@@ -47,7 +47,6 @@ export type BriefAnswers = {
   needs: string[];
   stage: string;
   problem: string;
-  when: string;
   name: string;
   contact: string;
 };
@@ -62,7 +61,6 @@ export function briefMessage(a: BriefAnswers) {
     "",
     `Necesito: ${a.needs.join(", ")}.`,
     `Etapa: ${a.stage}.`,
-    `Para cuándo: ${a.when}.`,
     "",
     `El problema que quiero resolver: ${short}`,
     "",

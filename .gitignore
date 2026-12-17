@@ -49,3 +49,7 @@ cloudflare-env.d.ts
 # el ejemplo de variables sí se versiona
 !.env.example
 /.claude/
+
+# pruebas
+/.pruebas/
+/playwright-report/

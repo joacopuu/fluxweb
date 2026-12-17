@@ -1,14 +1,16 @@
 import { site } from "@/config/site";
-import { briefSchema, isEmail, MIN_ELAPSED_MS } from "@/lib/contact";
+import { briefSchema, isEmail } from "@/lib/contact";
 
 export const dynamic = "force-dynamic";
 
 /**
- * Límite por IP en memoria del proceso: 5 envíos cada 10 minutos. Es una
- * primera barrera compatible con Workers; ante abuso real conviene sumar el
- * binding de Rate Limiting de Cloudflare.
+ * Ningún control de acá descarta un mensaje en silencio: o se envía, o se le
+ * avisa a la persona y se le ofrece WhatsApp.
+ *
+ * Límite por IP en memoria del proceso: 20 envíos cada 10 minutos. Es generoso
+ * a propósito, porque en los celulares mucha gente comparte la misma IP.
  */
-const LIMIT = { max: 5, windowMs: 10 * 60 * 1000 };
+const LIMIT = { max: 20, windowMs: 10 * 60 * 1000 };
 const attempts = new Map<string, { count: number; resetAt: number }>();
 
 function limited(key: string) {
@@ -44,9 +46,9 @@ export async function POST(request: Request) {
   if (!parsed.success) return json({ ok: false, code: "invalid" }, 400);
   const brief = parsed.data;
 
-  // Bots: completaron el campo trampa o enviaron demasiado rápido. Se les
-  // responde que salió bien, y no se envía nada.
-  if (brief.website !== "" || brief.elapsed < MIN_ELAPSED_MS) return json({ ok: true });
+  // El campo trampa completo es una sospecha, no una prueba: un autocompletador
+  // también lo puede llenar. Se marca en el asunto y lo decide una persona.
+  const suspicious = brief.website !== "";
 
   const ip =
     request.headers.get("cf-connecting-ip") ??
@@ -62,7 +64,6 @@ export async function POST(request: Request) {
     ["Contacto", brief.contact],
     ["Necesita", brief.needs.join(", ")],
     ["Etapa", brief.stage],
-    ["Para cuándo", brief.when],
     ["Problema", brief.problem],
   ];
   const text = rows.map(([k, v]) => `${k}: ${v}`).join("\n\n");
@@ -80,7 +81,7 @@ export async function POST(request: Request) {
     body: JSON.stringify({
       from: process.env.CONTACT_FROM_EMAIL || "FluxWeb <onboarding@resend.dev>",
       to: [process.env.CONTACT_TO_EMAIL || site.email],
-      subject: `Consulta web de ${brief.name}`,
+      subject: `${suspicious ? "[¿Spam?] " : ""}Consulta web de ${brief.name}`,
       text,
       html,
       ...(isEmail(brief.contact) ? { reply_to: brief.contact.trim() } : {}),

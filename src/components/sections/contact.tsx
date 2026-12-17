@@ -73,7 +73,7 @@ export function Contact() {
 
         <div className="grid-12 mt-[clamp(3rem,7vw,6rem)] gap-y-12">
           <div className="col-span-12 lg:col-span-8">
-            <h3 className="t-sub mb-6">O el proyecto entero, en cinco preguntas.</h3>
+            <h3 className="t-sub mb-6">O el proyecto entero, en cuatro preguntas.</h3>
             <div className="rounded-[var(--radius-m)] bg-raise p-[clamp(1.25rem,3.5vw,3rem)]">
               <LazyForm />
               <noscript>

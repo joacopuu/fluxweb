@@ -5,88 +5,69 @@
  * El original sin tocar está en `_referencia/21st/tilted-grid-hero.original.tsx`.
  *
  * Qué le cambiamos para FluxWeb (ver DESIGN.md §5):
- *  - Se puede arrastrar. El original solo corre: acá el arrastre mueve el
- *    tiempo de las animaciones (Web Animations API) y suelta con inercia.
- *  - Arranca rápido y frena hasta su velocidad de crucero.
+ *  - **Un solo reloj.** El original anima cada baldosa por separado. Al cambiar
+ *    la velocidad o pausar, cada animación resolvía su tiempo en un cuadro
+ *    distinto y las baldosas se encimaban. Acá las baldosas están quietas,
+ *    pegadas a un aro, y lo único que gira es el aro: no hay dos relojes que
+ *    puedan separarse.
+ *  - Se puede arrastrar, con inercia, y arranca rápido hasta frenar en su
+ *    velocidad de crucero.
+ *  - El alto de las baldosas sale de la perspectiva: las de los costados, que
+ *    se vienen encima, entran enteras en el cuadro.
  *  - Se pausa cuando sale de pantalla.
- *  - Las baldosas son capturas reales con marco de navegador horneado.
  */
 
 import * as React from "react";
 import { cn } from "@/lib/utils";
 
-/* ── la fila curva ───────────────────────────────────────────────
- * Una fila de imágenes corre de derecha a izquierda por dentro de un
- * cilindro. El centro mira de frente, los extremos se curvan hacia quien
- * mira y se desvanecen.
- *
- * Una caja CSS no se dobla, así que cada baldosa se corta en SLICES tiras
- * verticales, cada una una faceta plana del cilindro con su parte de la
- * imagen. Las tiras quedan quietas dentro de su baldosa, y la baldosa
- * (preserve-3d) es lo que se mueve: un rotateY sobre el eje la lleva por el
- * arco. Una baldosa es una sola animación, así que sus tiras no se separan.
- * Todo corre en el compositor: solo transform.
- * ─────────────────────────────────────────────────────────────── */
-
-// Tiras por baldosa. Menos, y se ven las esquinas arriba y abajo. En pantallas
-// chicas alcanza con menos: cada tira es una capa del compositor.
-function slicesFor(width: number) {
-  return width < 640 ? 10 : 16;
-}
-
 // Distancia de la cámara, en radios del cilindro. Apenas pasando el eje, para
 // que los extremos se vengan encima.
 const CAMERA = 1.6;
 
-// Vueltas de ventaja que se le dan al reloj de las animaciones, para poder
-// arrastrar hacia atrás sin llegar nunca a tiempo negativo.
+// Vueltas de ventaja en el reloj, para poder arrastrar hacia atrás sin llegar
+// nunca a tiempo negativo.
 const HEADROOM_LAPS = 400;
+
+const deg = (rad: number) => (rad * 180) / Math.PI;
 
 /**
  * Radio del cilindro, como parte del ancho, que pone el borde del cuadro a
- * `bend` radianes del arco visto desde la cámara:
- * r·sinθ · CAMERA / (CAMERA − 1 + cosθ) = ancho / 2, despejando r.
+ * `bend` radianes del arco visto desde la cámara.
  */
 function arc(bend: number) {
   return (CAMERA - 1 + Math.cos(bend)) / (2 * CAMERA * Math.sin(bend));
 }
 
-// Una baldosa nunca ocupa más que esta parte del ancho. En un teléfono se
-// siguen viendo las vecinas; en escritorio entran tres o cuatro de frente.
-function maxTileWidth(width: number) {
-  if (width < 640) return 84;
-  if (width < 1100) return 46;
-  return 34;
+/** Cuánto más grande se ve una baldosa en el borde del cuadro que en el centro. */
+function edgeScale(bend: number) {
+  return CAMERA / (CAMERA - 1 + Math.cos(bend));
 }
 
-function measure(
-  width: number,
-  height: number,
-  tile: number,
-  aspect: number,
-  gap: number,
-  bend: number,
-) {
-  const maxW = maxTileWidth(width);
-  const h = Math.min((tile / 100) * height, ((maxW / 100) * width) / aspect);
+/** Ancho máximo de una baldosa, como parte del ancho del cuadro. */
+function maxTileWidth(width: number) {
+  if (width < 640) return 0.62;
+  if (width < 1100) return 0.46;
+  return 0.34;
+}
+
+type Layout = { count: number; height: number; radius: number; slices: number };
+
+function measure(width: number, height: number, aspect: number, gap: number, bend: number): Layout {
   const radius = width * arc(bend);
-  if (!(h > 0) || !(radius > 0)) return { columns: 2, sweep: 0, unit: 0, limit: 0, pitchPx: 1, maxW, slices: slicesFor(width) };
-  const deg = (rad: number) => (rad * 180) / Math.PI;
-  const unit = deg(h / radius);
-  const pitch = (aspect + gap / 100) * unit;
-  const limit = deg(bend) + (aspect * unit) / 2;
-  const columns = Math.min(60, Math.max(2, Math.ceil((2 * limit) / pitch)));
-  const round = (n: number) => +n.toFixed(4);
-  const sweep = round((columns * pitch) / 2);
+  // El alto que deja a las baldosas de los costados enteras dentro del cuadro.
+  const fit = (height * 0.97) / edgeScale(bend);
+  const wish = Math.min(fit, (maxTileWidth(width) * width) / aspect);
+  const pitch = (wish * (aspect + gap / 100)) / radius;
+  // El aro tiene que cerrar: entra una cantidad entera de baldosas, y la altura
+  // se ajusta para que el último hueco mida lo mismo que los demás.
+  let count = Math.max(3, Math.round((2 * Math.PI) / pitch));
+  const heightFor = (n: number) => ((2 * Math.PI) / n) * (radius / (aspect + gap / 100));
+  while (heightFor(count) > fit * 1.015) count++;
   return {
-    columns,
-    sweep,
-    unit: round(unit),
-    limit: round(Math.min(sweep, limit)),
-    // Lo que avanza una baldosa en pantalla, en el centro, por cada paso.
-    pitchPx: h * (aspect + gap / 100),
-    maxW,
-    slices: slicesFor(width),
+    count,
+    height: +heightFor(count).toFixed(2),
+    radius: +radius.toFixed(2),
+    slices: width < 640 ? 10 : 14,
   };
 }
 
@@ -94,83 +75,67 @@ export type TiltedGridImage = {
   src: string;
   /** Variantes por ancho, como en un `<img srcset>`. */
   srcSet?: string;
-  alt?: string;
 };
 
 export type TiltedGridHeroProps = {
-  /** Las imágenes corren en orden. Cada baldosa toma la siguiente al dar la vuelta, fuera de vista. */
+  /** Las imágenes corren en orden. Cada baldosa toma la siguiente al pasar por detrás de la cámara. */
   images: TiltedGridImage[];
   /** Segundos que tarda la fila en avanzar una baldosa. @default 4 */
   speed?: number;
-  /** Alto de la baldosa, en porcentaje del alto del contenedor. @default 26 */
-  tileHeight?: number;
   /** Ancho sobre alto de la baldosa. @default 16 / 9 */
   aspectRatio?: number;
   /** Espacio entre baldosas, en porcentaje del alto de una. @default 6 */
   gap?: number;
-  /** Centro vertical de la fila, en porcentaje del alto. @default 56 */
-  axis?: number;
-  /** Cuánto se curvó la fila al llegar al borde, en grados (5 a 85). @default 80 */
+  /** Cuánto se curvó la fila al llegar al borde, en grados (5 a 85). @default 74 */
   curve?: number;
   /** Ancho del desvanecido en cada extremo, en porcentaje. @default 12 */
   fade?: number;
   /** Texto del cursor mientras se pasa por encima (solo puntero fino). */
   cursorLabel?: string;
-  children?: React.ReactNode;
-  className?: string;
 };
 
 export function TiltedGridHero({
   images,
   speed = 4,
-  tileHeight = 26,
   aspectRatio = 16 / 9,
   gap = 6,
-  axis = 56,
-  curve = 80,
+  curve = 74,
   fade = 12,
   cursorLabel,
-  children,
   className,
   ...props
-}: React.ComponentProps<"div"> & TiltedGridHeroProps) {
+}: Omit<React.ComponentProps<"div">, "children"> & TiltedGridHeroProps) {
   const ref = React.useRef<HTMLDivElement>(null);
   const bandRef = React.useRef<HTMLDivElement>(null);
-  const id = React.useId().replace(/[^a-zA-Z0-9]/g, "");
-  const orbit = `tgh-o-${id}`;
-  const tile = `tgh-t-${id}`;
+  const ringRef = React.useRef<HTMLDivElement>(null);
   const bend = (Math.min(85, Math.max(5, curve)) * Math.PI) / 180;
 
-  // Nulo hasta que el observador midió el contenedor. La fila queda oculta
-  // hasta entonces, así nunca se ve un primer cuadro armado para otro tamaño.
-  const [layout, setLayout] = React.useState<ReturnType<typeof measure> | null>(null);
-
-  // La imagen que muestra cada baldosa. Solo cambia cuando la baldosa da la
-  // vuelta, que es fuera de vista.
-  const [shown, setShown] = React.useState<Record<number, number>>({});
+  // Nulo hasta que el observador midió el contenedor: la fila queda oculta
+  // hasta entonces, y nunca se ve un primer cuadro armado para otro tamaño.
+  const [layout, setLayout] = React.useState<Layout | null>(null);
+  // Qué imagen muestra cada baldosa. Cambia cuando está detrás de la cámara.
+  const [items, setItems] = React.useState<number[]>([]);
+  // Cuántas baldosas avanzó la fila. Sobrevive a un cambio de tamaño.
+  const travelled = React.useRef(0);
 
   React.useEffect(() => {
     const el = ref.current;
     if (!el) return;
     const ro = new ResizeObserver(([entry]) => {
       const { width, height } = entry.contentRect;
-      const next = measure(width, height, tileHeight, aspectRatio, gap, bend);
+      if (!(width > 0) || !(height > 0)) return;
+      const next = measure(width, height, aspectRatio, gap, bend);
       setLayout((prev) =>
-        prev?.columns === next.columns &&
-        prev.sweep === next.sweep &&
-        prev.unit === next.unit &&
-        prev.maxW === next.maxW
-          ? prev
-          : next,
+        prev && prev.count === next.count && prev.height === next.height && prev.radius === next.radius ? prev : next,
       );
     });
     ro.observe(el);
     return () => ro.disconnect();
-  }, [tileHeight, aspectRatio, gap, bend]);
+  }, [aspectRatio, gap, bend]);
 
-  // Se piden todas de entrada: una baldosa toma la suya justo antes de volver
-  // a verse, tarde para empezar a cargarla ahí.
-  const sizes = layout ? `${layout.maxW}vw` : "84vw";
+  const sizes = layout ? `${Math.round(layout.height * aspectRatio)}px` : "60vw";
+  // Se piden todas de entrada: una baldosa cambia la suya justo antes de
+  // volver a verse, tarde para empezar a cargarla ahí.
   React.useEffect(() => {
     if (!layout) return;
     for (const { src, srcSet } of images) {
@@ -183,87 +148,96 @@ export function TiltedGridHero({
     }
   }, [images, layout, sizes]);
 
-  const { columns, sweep, unit, limit, pitchPx, maxW, slices: SLICES } =
-    layout ?? measure(1200, 560, tileHeight, aspectRatio, gap, bend);
-  const duration = columns * speed;
-
-  /* ── arrastre, arranque y pausa (lo que sumamos al original) ──── */
   React.useEffect(() => {
     const band = bandRef.current;
-    if (!band || !layout) return;
+    const ring = ringRef.current;
+    if (!band || !ring || !layout) return;
+    const { count, radius, height } = layout;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    // Se buscan una sola vez por armado: pedirlas en cada cuadro obliga al
-    // navegador a recalcular estilos.
-    const list = band
-      .getAnimations({ subtree: true })
-      .filter((a) => (a as CSSAnimation).animationName?.startsWith(orbit));
-    const tiles = () => list;
 
-    // Ventaja en el reloj, para poder arrastrar hacia atrás.
-    const lapMs = duration * 1000;
-    for (const a of list) a.currentTime = Number(a.currentTime ?? 0) + HEADROOM_LAPS * lapMs;
+    const tileMs = speed * 1000;
+    const lapMs = count * tileMs;
+    const pitchPx = height * (aspectRatio + gap / 100);
 
-    // Oculta las baldosas que están fuera de cuadro (las que dan la vuelta por
-    // detrás de la cámara). El original lo hacía animando `visibility`, lo que
-    // obligaba al hilo principal a trabajar en cada cuadro; acá se revisa unas
-    // pocas veces por segundo leyendo el reloj de cada animación.
-    const hidden = new WeakMap<Element, boolean>();
-    const cull = () => {
-      for (const a of list) {
-        const el = (a.effect as KeyframeEffect | null)?.target as HTMLElement | null;
-        const progress = a.effect?.getComputedTiming().progress;
-        if (!el || progress == null) continue;
-        const out = Math.abs(-sweep + 2 * sweep * progress) > limit + 5;
-        if (hidden.get(el) === out) continue;
-        hidden.set(el, out);
-        el.style.visibility = out ? "hidden" : "visible";
+    // El único reloj de todo el cilindro.
+    const at = (angle: number) => `translateZ(${radius}px) rotateY(${angle}deg) translateZ(${-radius}px)`;
+    const clock = ring.animate([{ transform: at(0) }, { transform: at(360) }], {
+      id: "cilindro",
+      duration: lapMs,
+      iterations: Infinity,
+    });
+    clock.pause();
+    const now = () => Number(clock.currentTime ?? 0);
+    clock.currentTime = HEADROOM_LAPS * lapMs + travelled.current * tileMs;
+
+    const tiles = Array.from(ring.children) as HTMLElement[];
+    const hidden: boolean[] = [];
+    // Todo se calcula leyendo el mismo reloj: qué baldosa quedó detrás de la
+    // cámara (se oculta) y cuál dio la vuelta (toma la imagen que sigue).
+    const limit = deg(bend) + deg((height * aspectRatio) / radius / 2) + 14;
+    const sync = () => {
+      const turned = now() / tileMs - HEADROOM_LAPS * count;
+      travelled.current = turned;
+      const next: number[] = [];
+      for (let t = 0; t < count; t++) {
+        const slot = turned + t;
+        const lap = Math.floor((slot + count / 2) / count);
+        next.push(lap * count - t);
+        const out = Math.abs((slot - lap * count) * (360 / count)) > limit;
+        if (hidden[t] !== out) {
+          hidden[t] = out;
+          if (tiles[t]) tiles[t].style.visibility = out ? "hidden" : "visible";
+        }
       }
+      setItems((prev) => (prev.length === next.length && prev.every((n, i) => n === next[i]) ? prev : next));
     };
-    cull();
-    if (reduce) return;
-    const culler = window.setInterval(cull, 180);
+    sync();
 
-    const msPerPx = (speed * 1000) / Math.max(1, pitchPx);
-    let raf = 0;
+    let onScreen = true;
     let dragging = false;
+    let raf = 0;
+    let intro = 0;
     let lastX = 0;
     let velocity = 0; // ms de reloj por cuadro
-    let rate = 1;
+    const msPerPx = tileMs / Math.max(1, pitchPx);
 
-    const setRate = (value: number) => {
-      rate = value;
-      for (const a of tiles()) a.playbackRate = value;
+    const run = () => {
+      if (onScreen && !dragging && !reduce) clock.play();
+      else clock.pause();
     };
     const shift = (ms: number) => {
-      for (const a of tiles()) a.currentTime = Math.max(lapMs, Number(a.currentTime ?? 0) + ms);
-      cull();
+      clock.currentTime = Math.max(lapMs, now() + ms);
+      sync();
     };
 
-    // Arranque: llega rápido y frena hasta la velocidad de crucero. En pasos
-    // de 110 ms y no por cuadro: cada cambio de velocidad reinicia las
-    // animaciones en el compositor.
-    const started = performance.now();
-    let introTimer = window.setInterval(() => {
-      const t = Math.min(1, (performance.now() - started) / 1800);
-      const eased = 1 - Math.pow(1 - t, 3);
-      if (!dragging) setRate(6 - 5 * eased);
-      cull();
-      if (t >= 1 || dragging) window.clearInterval(introTimer);
-    }, 110);
-    setRate(6);
+    const keeper = window.setInterval(sync, 160);
+
+    if (!reduce && travelled.current === 0) {
+      // Arranque: llega rápido y frena hasta la velocidad de crucero.
+      const started = performance.now();
+      clock.playbackRate = 5;
+      intro = window.setInterval(() => {
+        const t = Math.min(1, (performance.now() - started) / 1700);
+        clock.playbackRate = 5 - 4 * (1 - Math.pow(1 - t, 3));
+        sync();
+        if (t >= 1) window.clearInterval(intro);
+      }, 90);
+    }
+    run();
 
     const coast = () => {
       velocity *= 0.94;
-      if (Math.abs(velocity) > 0.6) {
+      if (Math.abs(velocity) > 0.6 && !reduce) {
         shift(velocity);
         raf = requestAnimationFrame(coast);
         return;
       }
-      // Vuelve de a poco a su velocidad.
+      run();
+      if (reduce) return;
       const from = performance.now();
-      const resume = (now: number) => {
-        const t = Math.min(1, (now - from) / 700);
-        setRate(t);
+      const resume = (time: number) => {
+        const t = Math.min(1, Math.max(0, (time - from) / 700));
+        clock.playbackRate = Math.max(0.02, t);
         if (t < 1 && !dragging) raf = requestAnimationFrame(resume);
       };
       raf = requestAnimationFrame(resume);
@@ -275,17 +249,15 @@ export function TiltedGridHero({
       lastX = e.clientX;
       velocity = 0;
       cancelAnimationFrame(raf);
-      window.clearInterval(introTimer);
-      introTimer = 0;
-      setRate(0);
+      window.clearInterval(intro);
+      clock.pause();
       band.setPointerCapture(e.pointerId);
       band.dataset.dragging = "true";
     };
     const move = (e: PointerEvent) => {
       if (!dragging) return;
-      const dx = e.clientX - lastX;
+      const ms = -(e.clientX - lastX) * msPerPx;
       lastX = e.clientX;
-      const ms = -dx * msPerPx;
       velocity = velocity * 0.6 + ms * 0.4;
       shift(ms);
     };
@@ -303,62 +275,37 @@ export function TiltedGridHero({
 
     // Fuera de pantalla no gasta batería.
     const visibility = new IntersectionObserver(([entry]) => {
-      for (const a of tiles()) {
-        if (entry.isIntersecting) a.play();
-        else a.pause();
-      }
-      if (entry.isIntersecting) setRate(rate);
+      onScreen = entry.isIntersecting;
+      run();
     });
     visibility.observe(band);
 
     return () => {
+      sync();
       cancelAnimationFrame(raf);
-      window.clearInterval(introTimer);
-      window.clearInterval(culler);
+      window.clearInterval(intro);
+      window.clearInterval(keeper);
       visibility.disconnect();
+      clock.cancel();
       band.removeEventListener("pointerdown", down);
       band.removeEventListener("pointermove", move);
       band.removeEventListener("pointerup", up);
       band.removeEventListener("pointercancel", up);
     };
-  }, [layout, orbit, duration, speed, pitchPx, sweep, limit]);
+  }, [layout, speed, aspectRatio, gap, bend]);
 
-  // Toda medida es un múltiplo del alto de la baldosa.
-  const u = (n: number) =>
-    `calc(${+n.toFixed(4)} * min(${tileHeight}cqh, ${+(maxW / aspectRatio).toFixed(4)}cqw))`;
-
-  const r = 100 * arc(bend);
-  const radius = `${+r.toFixed(3)}cqw`;
+  const { count, height, radius, slices } = layout ?? { count: 0, height: 0, radius: 0, slices: 0 };
+  const px = (n: number) => `${+n.toFixed(3)}px`;
   // Hasta el eje, girar, y volver: una caja queda sobre el cilindro en el
   // ángulo que le da rotateY.
-  const turn = (deg: number) =>
-    `translateZ(${radius}) rotateY(${+deg.toFixed(4)}deg) translateZ(-${radius})`;
-
-  // Cambio nuestro: el original además animaba `visibility` para ocultar las
-  // baldosas fuera de cuadro. Esa propiedad no corre en el compositor y
-  // obligaba al hilo principal a producir un cuadro por vsync. Acá los
-  // keyframes solo llevan transform (la animación queda entera en el
-  // compositor) y el ocultado lo hace `cull`, más arriba.
-  const css =
-    `@keyframes ${orbit}{from{transform:${turn(-sweep)}}to{transform:${turn(sweep)}}}` +
-    // Con movimiento reducido se pausa en vez de quitarse: cada baldosa ya
-    // está ubicada por su retraso negativo, así que queda una imagen fija.
-    // `!important`: el `animation` en línea de cada baldosa pisaba esta regla y
-    // con movimiento reducido la fila seguía corriendo.
-    `@media(prefers-reduced-motion:reduce){.${tile}{animation-play-state:paused!important}}`;
-
-  const share = aspectRatio / SLICES;
+  const turn = (angle: number) =>
+    `translateZ(${px(radius)}) rotateY(${+angle.toFixed(4)}deg) translateZ(${px(-radius)})`;
+  const width = height * aspectRatio;
+  const share = slices ? width / slices : 0;
   const mask = `linear-gradient(90deg,transparent,#000 ${fade}%,#000 ${100 - fade}%,transparent)`;
 
   return (
-    <div
-      ref={ref}
-      className={cn("relative overflow-hidden", className)}
-      {...props}
-      style={{ containerType: "size", ...props.style }}
-    >
-      <style>{css}</style>
-
+    <div ref={ref} data-cilindro className={cn("relative overflow-hidden", className)} {...props}>
       <div
         ref={bandRef}
         aria-hidden
@@ -366,91 +313,76 @@ export function TiltedGridHero({
         className="absolute inset-0 cursor-grab touch-pan-y select-none transition-opacity duration-700 data-[dragging=true]:cursor-grabbing"
         style={{
           opacity: layout ? 1 : 0,
-          // Un punto de fuga compartido sobre la línea central de la fila.
-          perspective: `${+(r * CAMERA).toFixed(3)}cqw`,
-          perspectiveOrigin: `50% ${axis}%`,
+          perspective: px(radius * CAMERA),
+          perspectiveOrigin: "50% 50%",
           maskImage: mask,
           WebkitMaskImage: mask,
         }}
       >
-        {Array.from({ length: columns }, (_, t) => {
-          // La baldosa `columns - 1` arranca más cerca de la salida.
-          const first = columns - 1 - t;
-          const img = images[(shown[t] ?? first) % Math.max(images.length, 1)];
-          return (
-            <div
-              key={t}
-              className={cn(tile, "pointer-events-none absolute")}
-              style={{
-                left: `calc(50% - ${u(aspectRatio / 2)})`,
-                top: `calc(${axis}% - ${u(0.5)})`,
-                width: u(aspectRatio),
-                height: u(1),
-                transformStyle: "preserve-3d",
-                animation: `${orbit} ${duration}s linear ${-t * speed}s infinite`,
-              }}
-              onAnimationIteration={(e) => {
-                if (e.animationName !== orbit) return;
-                // elapsedTime cuenta vueltas enteras, incluso las salteadas.
-                const lap = Math.round(e.elapsedTime / duration);
-                setShown((prev) => {
-                  const next = lap * columns + first;
-                  return prev[t] === next ? prev : { ...prev, [t]: next };
-                });
-              }}
-            >
-              {Array.from({ length: SLICES }, (_, k) => (
-                <div
-                  key={k}
-                  className={cn(
-                    "absolute top-0 overflow-hidden bg-raise",
-                    k === 0 && "rounded-l-[10px]",
-                    k === SLICES - 1 && "rounded-r-[10px]",
-                  )}
-                  style={{
-                    left: u((aspectRatio - share) / 2),
-                    // Un píxel más ancha que su parte, para que no se abra una
-                    // línea entre facetas. La última no tiene vecina que tapar.
-                    width: k === SLICES - 1 ? u(share) : `calc(${u(share)} + 1px)`,
-                    height: u(1),
-                    transform: turn((aspectRatio / 2 - (k + 0.5) * share) * unit),
-                    // Reemplaza a la animación de `visibility` del original:
-                    // una tira que ya dio la vuelta queda de espaldas y no se
-                    // pinta. Sin esto, WebKit proyecta espejadas en el centro
-                    // las baldosas que pasaron por detrás de la cámara.
-                    backfaceVisibility: "hidden",
-                    WebkitBackfaceVisibility: "hidden",
-                  }}
-                >
-                  {img ? (
-                    /* next/image no aplica: la misma imagen se pinta en 16 tiras
-                       desplazadas. Van pre-optimizadas en WebP. */
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
-                      src={img.src}
-                      srcSet={img.srcSet}
-                      sizes={img.srcSet ? sizes : undefined}
-                      alt=""
-                      draggable={false}
-                      decoding="async"
-                      className="absolute top-0 max-w-none object-cover"
-                      style={{
-                        left: u(-k * share),
-                        width: u(aspectRatio),
-                        height: u(1),
-                      }}
-                    />
-                  ) : null}
-                </div>
-              ))}
-            </div>
-          );
-        })}
+        <div
+          ref={ringRef}
+          className="pointer-events-none absolute left-1/2 top-1/2"
+          style={{
+            width: px(width),
+            height: px(height),
+            marginLeft: px(-width / 2),
+            marginTop: px(-height / 2),
+            transformStyle: "preserve-3d",
+          }}
+        >
+          {Array.from({ length: count }, (_, t) => {
+            const total = Math.max(images.length, 1);
+            const img = images[(((items[t] ?? -t) % total) + total) % total];
+            return (
+              <div
+                key={t}
+                data-baldosa={t}
+                className="absolute inset-0"
+                style={{ transformStyle: "preserve-3d", transform: turn((t * 360) / count) }}
+              >
+                {/* Una caja CSS no se dobla: cada baldosa se corta en tiras
+                    verticales, cada una una faceta plana del cilindro. */}
+                {Array.from({ length: slices }, (_, k) => (
+                  <div
+                    key={k}
+                    className={cn(
+                      "absolute top-0 overflow-hidden bg-raise",
+                      k === 0 && "rounded-l-[10px]",
+                      k === slices - 1 && "rounded-r-[10px]",
+                    )}
+                    style={{
+                      left: px((width - share) / 2),
+                      // Un píxel más ancha que su parte, para que no se abra
+                      // una línea entre facetas.
+                      width: px(k === slices - 1 ? share : share + 1),
+                      height: px(height),
+                      transform: turn(deg((width / 2 - (k + 0.5) * share) / radius)),
+                      backfaceVisibility: "hidden",
+                      WebkitBackfaceVisibility: "hidden",
+                    }}
+                  >
+                    {img ? (
+                      /* next/image no aplica: la misma imagen se pinta en tiras
+                         desplazadas. Van pre-optimizadas en WebP. */
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        src={img.src}
+                        srcSet={img.srcSet}
+                        sizes={img.srcSet ? sizes : undefined}
+                        alt=""
+                        draggable={false}
+                        decoding="async"
+                        className="absolute top-0 max-w-none object-cover"
+                        style={{ left: px(-k * share), width: px(width), height: px(height) }}
+                      />
+                    ) : null}
+                  </div>
+                ))}
+              </div>
+            );
+          })}
+        </div>
       </div>
-
-      {children}
     </div>
   );
 }
-
-export default TiltedGridHero;

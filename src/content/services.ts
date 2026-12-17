@@ -2,8 +2,7 @@ import type { Shot } from "./cases";
 
 /**
  * Los servicios, de lo más pedido a lo más específico (el orden importa).
- * Para agregar uno: sumar un objeto. `plazo` es orientativo y solo se promete
- * lo que figura en el perfil de marca.
+ * Para agregar uno: sumar un objeto.
  */
 export type Service = {
   id: string;
@@ -13,7 +12,6 @@ export type Service = {
   example: string;
   /** `true` si el ejemplo es un trabajo nuestro en línea. */
   real?: { label: string; href: string; shot: Shot };
-  plazo: string;
   /** El bloque «¿Qué te está comiendo el día?» vive dentro de este servicio. */
   automation?: boolean;
 };
@@ -35,7 +33,6 @@ export const services: Service[] = [
         height: 1500,
       },
     },
-    plazo: "2 a 3 semanas",
   },
   {
     id: "catalogo",
@@ -54,7 +51,6 @@ export const services: Service[] = [
         height: 1500,
       },
     },
-    plazo: "4 a 8 semanas",
   },
   {
     id: "institucional",
@@ -62,7 +58,6 @@ export const services: Service[] = [
     what: "La web seria de una empresa, un profesional o un estudio.",
     who: "Estudios, consultorios, pymes y ONG.",
     example: "Lo típico: te recomiendan, te googlean, y en una pantalla entienden quién sos y cómo escribirte.",
-    plazo: "Te lo decimos en la primera charla",
   },
   {
     id: "tienda",
@@ -70,7 +65,6 @@ export const services: Service[] = [
     what: "Para vender o mostrar productos con su identidad, sin la cara de plantilla.",
     who: "Marcas de ropa, cerámica, deco, alimentos.",
     example: "Lo típico: una marca que vende por Instagram y quiere un catálogo que se parezca a ella.",
-    plazo: "4 a 8 semanas",
   },
   {
     id: "portfolio",
@@ -78,7 +72,6 @@ export const services: Service[] = [
     what: "Sitios donde el trabajo es el protagonista.",
     who: "Creativos, fotógrafos, arquitectos y artistas.",
     example: "Este sitio es uno: el nuestro.",
-    plazo: "Te lo decimos en la primera charla",
   },
   {
     id: "marca",
@@ -86,7 +79,6 @@ export const services: Service[] = [
     what: "Logo, paleta, tono y textos, cuando todavía no existen.",
     who: "Emprendimientos que arrancan de cero.",
     example: "Lo típico: tenés el producto y el nombre, y falta todo lo demás.",
-    plazo: "Se cotiza aparte, para que veas cada cosa",
   },
   {
     id: "automatizaciones",
@@ -94,7 +86,6 @@ export const services: Service[] = [
     what: "Reservas online, formularios que llenan planillas, respuestas automáticas e integraciones con IA.",
     who: "Negocios que hoy gestionan todo por WhatsApp. No lo dejes: hacé que el pedido te llegue ordenado.",
     example: "Elegí abajo lo que más te suene.",
-    plazo: "Depende de lo que haya que conectar",
     automation: true,
   },
   {
@@ -103,7 +94,6 @@ export const services: Service[] = [
     what: "Cambios, copias de seguridad y monitoreo, mes a mes.",
     who: "Cualquier sitio después del lanzamiento.",
     example: "Los cambios del mes los hacemos nosotros, y vos no tocás nada.",
-    plazo: "Mes a mes",
   },
 ];
 

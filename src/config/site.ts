@@ -29,8 +29,8 @@ export const site = {
    * `alt` aparece solo en contacto y en el footer.
    */
   whatsapp: {
-    main: { number: "5493517684187", display: "351 768 4187" },
-    alt: { number: "5493516518107", display: "351 651 8107" },
+    main: { number: "5493516518107", display: "351 651 8107" },
+    alt: { number: "5493517684187", display: "351 768 4187" },
   },
 } as const;
 

@@ -3,25 +3,21 @@
 export const stages = [
   {
     name: "Entender",
-    time: "Media hora de charla",
     body: "Nos contás qué vendés, a quién y qué te está frenando hoy.",
-    get: "Un presupuesto cerrado, con etapas y fechas.",
+    get: "Un presupuesto cerrado, con todo lo que incluye por escrito.",
   },
   {
     name: "Diseñar",
-    time: "Antes de programar una línea",
     body: "Te mostramos cómo se va a ver y cómo se va a usar, pantalla por pantalla, en escritorio y en celular.",
     get: "El diseño completo para aprobar. Lo que aprobás es lo que se publica.",
   },
   {
     name: "Construir",
-    time: "El grueso del plazo",
     body: "Programamos desde cero, con código propio. Vas viendo avances reales, no capturas.",
     get: "Un enlace de prueba que queda siempre abierto.",
   },
   {
     name: "Lanzar y sostener",
-    time: "El día del lanzamiento y los meses que siguen",
     body: "Publicamos, medimos las visitas y seguimos al lado tuyo.",
     get: "El sitio en línea y el dominio a tu nombre.",
   },
@@ -44,20 +40,12 @@ export const facts = [
     fact: "Todo en remoto.",
     note: "Desde Córdoba, para cualquier lugar.",
   },
-  {
-    fact: "Una landing, 2 a 3 semanas. Un catálogo o una tienda, 4 a 8.",
-    note: "El plazo real depende sobre todo de qué tan rápido lleguen las fotos, los textos y las aprobaciones.",
-  },
 ] as const;
 
 export const faq = [
   {
     q: "¿Cuánto cuesta un sitio?",
-    a: "Depende del alcance: no es lo mismo una landing de una página que una tienda con pagos y panel. Después de la primera charla te pasamos un presupuesto cerrado, con etapas y fechas. Ese número no se mueve a mitad de camino.",
-  },
-  {
-    q: "¿Cuánto tarda?",
-    a: "Una landing suele estar lista en dos a tres semanas. Un sitio con catálogo o una tienda, entre cuatro y ocho. El plazo real depende sobre todo de qué tan rápido lleguen las fotos, los textos y las aprobaciones de tu lado.",
+    a: "Depende del alcance: no es lo mismo una landing de una página que una tienda con pagos y panel. Después de la primera charla te pasamos un presupuesto cerrado, con todo lo que incluye. Ese número no se mueve a mitad de camino.",
   },
   {
     q: "¿Qué necesito tener antes de empezar?",
@@ -98,10 +86,9 @@ export const form = {
   ],
   unsure: "No sé, ayudame a decidir",
   stages: ["Tengo la idea", "Tengo la marca armada", "Ya tengo web y quiero mejorarla"],
-  whens: ["Lo antes posible", "En uno o dos meses", "Este año, sin apuro", "Todavía estoy averiguando"],
   after: [
     "Leemos tu mensaje y respondemos con preguntas concretas.",
-    "Charlamos media hora, por videollamada o por donde te quede cómodo.",
-    "Te pasamos un presupuesto cerrado, con etapas y fechas.",
+    "Charlamos por videollamada o por donde te quede cómodo.",
+    "Te pasamos un presupuesto cerrado, con todo lo que incluye.",
   ],
 } as const;

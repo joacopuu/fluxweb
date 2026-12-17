@@ -34,7 +34,7 @@ export function Footer() {
             </WaLink>
           </Magnetic>
           <Link href="/#contacto" className="link link-on text-[0.9375rem]">
-            o contanos el proyecto en cinco preguntas
+            o contanos el proyecto en cuatro preguntas
           </Link>
         </div>
 

@@ -101,7 +101,6 @@ function Row({ service, open, onToggle }: { service: Service; open: boolean; onT
             {service.name}
           </span>
           <span className="flex shrink-0 items-center gap-6">
-            <span className="t-small hidden text-muted lg:block">{service.plazo}</span>
             <Plus
               className={cn("h-6 w-6 transition-transform duration-300 ease-ui", open && "rotate-45")}
               strokeWidth={1.25}
@@ -120,7 +119,6 @@ function Row({ service, open, onToggle }: { service: Service; open: boolean; onT
           </div>
           <div className="col-span-12 lg:col-span-4">
             <Field label="Ejemplo">{service.example}</Field>
-            <p className="t-small mt-4 text-muted lg:hidden">Plazo orientativo: {service.plazo}</p>
             {service.real ? (
               <Link href={service.real.href} data-cursor="Ver caso" className="mt-6 block max-w-[30rem]">
                 <BrowserFrame host={service.real.href.replace("/trabajos/", "")}>

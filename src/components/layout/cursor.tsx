@@ -50,21 +50,39 @@ export function Cursor() {
           overwrite: "auto",
         });
       };
+      // Con qué etiqueta corresponde mostrarse sobre un elemento.
+      const read = (under: Element | null) => {
+        const value = under?.closest<HTMLElement>("[data-cursor]")?.dataset.cursor;
+        if (value) show(value);
+        else hide();
+      };
+      let last: { x: number; y: number } | null = null;
       const move = (e: PointerEvent) => {
+        last = { x: e.clientX, y: e.clientY };
         xTo(e.clientX);
         yTo(e.clientY);
-        const target = (e.target as Element | null)?.closest<HTMLElement>(
-          "[data-cursor]",
-        );
-        if (target?.dataset.cursor) show(target.dataset.cursor);
-        else hide();
+        read(e.target as Element | null);
+      };
+      // Al scrollear sin mover el mouse no hay `pointermove`, pero lo que quedó
+      // debajo del puntero ya es otra cosa: se vuelve a mirar, una vez por
+      // cuadro. Antes el círculo quedaba pegado con la etiqueta anterior.
+      let frame = 0;
+      const recheck = () => {
+        if (!last || frame) return;
+        frame = requestAnimationFrame(() => {
+          frame = 0;
+          if (last) read(document.elementFromPoint(last.x, last.y));
+        });
       };
       gsap.set(el, { xPercent: -50, yPercent: -50, scale: 0.6, opacity: 0 });
       window.addEventListener("pointermove", move, { passive: true });
+      window.addEventListener("scroll", recheck, { passive: true });
       document.addEventListener("pointerleave", hide);
       window.addEventListener("blur", hide);
       cleanup = () => {
+        cancelAnimationFrame(frame);
         window.removeEventListener("pointermove", move);
+        window.removeEventListener("scroll", recheck);
         document.removeEventListener("pointerleave", hide);
         window.removeEventListener("blur", hide);
       };
