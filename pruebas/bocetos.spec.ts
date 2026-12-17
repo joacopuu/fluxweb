@@ -48,9 +48,12 @@ for (const rubro of [...rubrosConEscena, "otra"] as const) {
             `/boceto#r=${rubro}${rubro === "otra" ? `&o=${encodeURIComponent("una banda de cumbia electrónica")}` : ""}&n=${encodeURIComponent(n)}&q=${o}&c=${c}&d=${d}`,
           );
           await page.locator(".ver-boceto .bo").waitFor();
+          await page.evaluate(() => document.fonts.ready);
           const afuera = await page.evaluate(() => {
             const W = document.documentElement.clientWidth;
-            const malos = [...document.querySelectorAll<HTMLElement>(".bo h2, .bo h3, .bo p, .bo button, .bo .bo-nombre, .bo summary, .bo strong")].filter((e) => {
+            const malos = [
+              ...document.querySelectorAll<HTMLElement>(".bo h2, .bo h3, .bo p, .bo button, .bo .bo-nombre, .bo summary, .bo strong"),
+            ].filter((e) => {
               if (e.closest(".bo-cinta, [aria-hidden], .sr-only, .bo-exclusiva .bo-piezas ul")) return false;
               const r = e.getBoundingClientRect();
               return r.width > 0 && (r.right > W + 1 || r.left < -1 || e.scrollWidth > e.clientWidth + 2);
@@ -66,18 +69,18 @@ for (const rubro of [...rubrosConEscena, "otra"] as const) {
   });
 }
 
-test("ninguna palabra del nombre se parte al medio", async ({ page }) => {
-  test.setTimeout(120_000);
-  const casos = [
-    ...Object.values(rubros).flatMap((r) => [
-      [r.id, ""],
-      [r.id, r.ejemploNombre],
-    ]),
-    ["otra", "Los Amigos del Ajedrez"],
-    ["marca", "Wimbledon Mammoth"],
-    ["comercio", "Ferretería Illimani"],
-  ];
-  for (const width of [320, 390, 768, 1010, 1440]) {
+for (const width of [320, 390, 768, 1010, 1440])
+  test(`ninguna palabra del nombre se parte al medio, a ${width}`, async ({ page }) => {
+    test.setTimeout(240_000);
+    const casos = [
+      ...Object.values(rubros).flatMap((r) => [
+        [r.id, ""],
+        [r.id, r.ejemploNombre],
+      ]),
+      ["otra", "Los Amigos del Ajedrez"],
+      ["marca", "Wimbledon Mammoth"],
+      ["comercio", "Ferretería Illimani"],
+    ];
     await page.setViewportSize({ width, height: 730 });
     for (const [r, n] of casos)
       for (const c of caracteres) {
@@ -101,5 +104,4 @@ test("ninguna palabra del nombre se parte al medio", async ({ page }) => {
         );
         expect.soft(partidas, `${width}px ${r} ${c} «${n}»`).toEqual([]);
       }
-  }
-});
+  });

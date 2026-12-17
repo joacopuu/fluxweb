@@ -101,7 +101,9 @@ export default function Taller() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  useEffect(() => {
+  // Antes de pintar: si el «atrás» se anotara después, tocarlo apenas se abre
+  // sacaría a la persona del sitio.
+  useLayoutEffect(() => {
     // El resto del sitio queda quieto y fuera del alcance del teclado.
     const otros = Array.from(document.body.children).filter(
       (n): n is HTMLElement => n instanceof HTMLElement && n !== raiz.current && !n.inert && n.tagName !== "SCRIPT",

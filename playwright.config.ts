@@ -10,11 +10,16 @@ const base = process.env.BASE_URL;
 export default defineConfig({
   testDir: "./pruebas",
   outputDir: "./.pruebas/resultados",
-  timeout: 60_000,
+  timeout: base ? 240_000 : 60_000,
   retries: 0,
   workers: 3,
   reporter: [["list"]],
-  use: { baseURL: base ?? "http://localhost:3100", locale: "es-AR" },
+  use: {
+    baseURL: base ?? "http://localhost:3100",
+    locale: "es-AR",
+    // Contra el sitio publicado, las pruebas se marcan como del equipo: no entran en la medición.
+    storageState: base ? { cookies: [], origins: [{ origin: new URL(base).origin, localStorage: [{ name: "fluxweb:equipo", value: "1" }] }] } : undefined,
+  },
   projects: [
     { name: "celular", use: { ...devices["Pixel 7"], channel: "chrome" } },
     { name: "escritorio", use: { ...devices["Desktop Chrome"], channel: "chrome", viewport: { width: 1440, height: 900 } } },

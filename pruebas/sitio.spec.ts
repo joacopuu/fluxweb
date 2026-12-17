@@ -49,7 +49,9 @@ test("el contacto nunca dice que salió algo que no salió", async ({ request })
 });
 
 test("la medición rechaza lo que no conoce", async ({ request }) => {
-  expect((await request.post("/api/evento", { data: { evento: "encuesta_paso", paso: "rubro", valor: "marca" } })).status()).toBe(204);
+  // Un evento válido se guarda: contra el sitio publicado ensuciaría los números.
+  if (!process.env.BASE_URL)
+    expect((await request.post("/api/evento", { data: { evento: "encuesta_paso", paso: "rubro", valor: "marca" } })).status()).toBe(204);
   expect((await request.post("/api/evento", { data: { evento: "cualquiera" } })).status()).toBe(400);
   expect((await request.post("/api/evento", { data: { evento: "encuesta_paso", valor: "x".repeat(200) } })).status()).toBe(400);
 });
