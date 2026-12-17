@@ -1,0 +1,1649 @@
+/* ───────────────────────────────────────────────────────────────
+   Los bocetos. Cuatro caracteres, cuatro maneras de componer.
+   Todo mide contra el contenedor (`cqw`), no contra la ventana: la misma
+   página se ve como celular o como escritorio según dónde esté puesta.
+
+   Colores: --f fondo, --t tinta, --a acento, --s sobre el acento,
+            --u suave, --h hondo.
+   --bo-alto: el alto visible que le da quien la muestra.
+   ─────────────────────────────────────────────────────────────── */
+
+.bo-marco {
+  container: bo / inline-size;
+  width: 100%;
+}
+.bo {
+  --alto: var(--bo-alto, 100svh);
+  --m: 5.4cqw;
+  position: relative;
+  overflow: clip;
+  background: var(--f);
+  color: var(--t);
+  font-size: 1rem;
+  line-height: 1.5;
+  text-align: left;
+  isolation: isolate;
+}
+.bo ::selection {
+  background: var(--a);
+  color: var(--s);
+}
+.bo :focus-visible {
+  outline: 2px solid var(--t);
+  outline-offset: 3px;
+}
+:where(.bo) ul,
+:where(.bo) ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.bo-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.bo .bo-ancho {
+  display: none;
+}
+.bo h2,
+.bo h3,
+.bo p {
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+.bo-nombre {
+  margin: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  text-wrap: wrap;
+}
+.bo-wa {
+  width: 1.15em;
+  height: 1.15em;
+  flex: none;
+}
+
+/* Barra de arriba */
+.bo-barra {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  height: 3.75rem;
+  padding-inline: var(--m);
+  font-size: 0.9375rem;
+}
+.bo-barra ul {
+  display: none;
+  gap: 1.75rem;
+  white-space: nowrap;
+}
+.bo-logo {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
+}
+
+/* Botones */
+.bo-boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.25rem;
+  padding: 0.75rem 1.5rem;
+  background: var(--a);
+  color: var(--s);
+  font: inherit;
+  font-weight: 600;
+  line-height: 1.15;
+  cursor: pointer;
+  transition: transform 140ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.bo-boton > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+}
+.bo-boton:active {
+  transform: scale(0.97);
+}
+
+/* Nombre que se escribe sobre la página */
+.bo-editable {
+  position: relative;
+  display: grid;
+  cursor: text;
+}
+.bo-editable > span,
+.bo-editable > textarea {
+  grid-area: 1 / 1;
+  min-width: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.bo-editable > span {
+  visibility: hidden;
+}
+.bo-editable[data-vacio] > span {
+  visibility: visible;
+  opacity: 0.34;
+}
+.bo-editable > textarea {
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  outline: none;
+  resize: none;
+  overflow: hidden;
+  background: transparent;
+  color: inherit;
+  caret-color: var(--a);
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  text-align: inherit;
+  line-height: inherit;
+}
+.bo .bo-editable > textarea:focus-visible {
+  outline: none;
+}
+
+/* Secciones: lo que comparten todos */
+.bo section,
+.bo footer {
+  padding: clamp(3.5rem, 15cqw, 8rem) var(--m);
+}
+:where(.bo) h2 {
+  font-size: clamp(1.75rem, 7.6cqw, 3.5rem);
+  line-height: 1.04;
+}
+.bo h3 {
+  font-size: 1.1875rem;
+  line-height: 1.2;
+}
+.bo-piezas p,
+.bo-donde p,
+.bo-quien p,
+.bo-ficha p,
+.bo-indice span {
+  color: color-mix(in srgb, var(--t) 78%, var(--f));
+}
+.bo-bloque .bo-boton,
+.bo-canal .bo-boton {
+  margin-top: 1.5rem;
+}
+.bo-escrito {
+  margin: 1.75rem 0 0;
+  font-size: clamp(1.25rem, 5.4cqw, 2rem);
+  line-height: 1.32;
+  text-wrap: pretty;
+}
+.bo-pasos {
+  counter-reset: paso;
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 2rem;
+}
+.bo-pasos li {
+  counter-increment: paso;
+  display: grid;
+  grid-template-columns: 2.5rem 1fr;
+  align-items: baseline;
+  font-size: 1.1875rem;
+  line-height: 1.3;
+}
+.bo-pasos li::before {
+  content: counter(paso);
+  color: var(--a);
+  font-weight: 700;
+}
+.bo-indice {
+  margin-top: 1.75rem;
+}
+.bo-indice li {
+  display: grid;
+  gap: 0.15rem;
+  padding-block: 1rem;
+  border-top: 1px solid color-mix(in srgb, var(--t) 22%, transparent);
+}
+.bo-indice strong {
+  font-size: clamp(1.375rem, 6cqw, 2.25rem);
+  font-weight: inherit;
+  line-height: 1.1;
+}
+/* Agenda */
+.bo-agenda {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 1.75rem;
+}
+.bo-agenda button {
+  font: inherit;
+  cursor: pointer;
+}
+.bo-servicios {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.25rem;
+}
+.bo-servicios button {
+  min-height: 2.75rem;
+  border-bottom: 2px solid transparent;
+  opacity: 0.66;
+}
+.bo-servicios button[aria-pressed="true"] {
+  border-color: var(--a);
+  opacity: 1;
+}
+.bo-dias,
+.bo-horas {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.4rem;
+}
+.bo-horas {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.bo-dias button,
+.bo-horas button {
+  min-height: 3rem;
+  background: color-mix(in srgb, var(--t) 9%, transparent);
+  transition: background-color 160ms ease, color 160ms ease;
+  font-variant-numeric: tabular-nums;
+}
+.bo-dias button[aria-pressed="true"],
+.bo-horas button[aria-pressed="true"] {
+  background: var(--t);
+  color: var(--f);
+}
+.bo .bo-agenda .bo-boton {
+  margin-top: 0.25rem;
+}
+/* Plano */
+.bo-plano {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+}
+.bo-manzana {
+  fill: color-mix(in srgb, var(--t) 11%, transparent);
+}
+.bo-plaza {
+  fill: color-mix(in srgb, var(--a) 45%, transparent);
+}
+.bo-diagonal,
+.bo-avenida {
+  stroke: var(--f);
+  stroke-width: 15;
+  fill: none;
+}
+.bo-marca {
+  fill: var(--a);
+}
+.bo-marca-halo {
+  opacity: 0.24;
+}
+/* Instagram */
+.bo-insta h2 {
+  font-size: clamp(1.375rem, 6.2cqw, 2.5rem) !important;
+  overflow-wrap: anywhere;
+}
+.bo-grilla {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 3px;
+  margin: 1.5rem calc(var(--m) * -1) 0;
+}
+.bo-grilla .bo-img {
+  aspect-ratio: 1;
+  height: auto;
+  background: var(--u);
+}
+/* Preguntas */
+.bo-preguntas details {
+  border-top: 1px solid color-mix(in srgb, var(--t) 22%, transparent);
+}
+.bo-preguntas > div {
+  margin-top: 1.5rem;
+}
+.bo-preguntas summary {
+  min-height: 3.25rem;
+  padding-block: 0.9rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+.bo-preguntas summary::-webkit-details-marker {
+  display: none;
+}
+.bo-preguntas details p {
+  padding-bottom: 1.1rem;
+}
+/* Quién y ficha */
+.bo-quien,
+.bo-ficha {
+  display: grid;
+  gap: 1.75rem;
+}
+.bo-quien .bo-img,
+.bo-ficha .bo-img {
+  height: auto;
+  aspect-ratio: 1;
+  background: var(--u);
+}
+.bo-quien p,
+.bo-ficha p {
+  margin-top: 0.75rem;
+  font-size: 1.125rem;
+}
+.bo .bo-firma {
+  margin-top: 1.25rem;
+  color: var(--t);
+  overflow-wrap: anywhere;
+}
+.bo-ficha small {
+  display: block;
+  margin-top: 0.75rem;
+  font-size: 0.875rem;
+  opacity: 0.75;
+}
+.bo-cierre {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+  gap: 1.5rem;
+  background: var(--h);
+}
+.bo-cierre-nombre {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.bo .bo-cierre-nombre[data-tildes] {
+  line-height: 1.06;
+}
+.bo-nota {
+  font-size: 0.8125rem;
+  opacity: 0.72;
+}
+
+@container bo (min-width: 720px) {
+  .bo {
+    --m: 4cqw;
+  }
+  .bo .bo-ancho {
+    display: block;
+  }
+  .bo .bo-angosto {
+    display: none;
+  }
+  .bo-barra {
+    height: 4.75rem;
+  }
+  .bo-barra ul {
+    display: flex;
+  }
+  .bo-menu {
+    display: none;
+  }
+  .bo section,
+  .bo footer {
+    padding-block: clamp(5rem, 9cqw, 9rem);
+  }
+  .bo h2 {
+    font-size: clamp(2.25rem, 4.2cqw, 4rem);
+  }
+  .bo-pasos {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
+  .bo-pasos li {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+  .bo-indice li {
+    grid-template-columns: 1fr 1fr;
+    align-items: baseline;
+  }
+  .bo-grilla {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .bo-quien,
+  .bo-ficha,
+  .bo-mapa,
+  .bo-preguntas {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 5cqw;
+  }
+  .bo-preguntas {
+    align-items: start;
+  }
+  .bo-agenda {
+    max-width: 40rem;
+  }
+  .bo-escrito {
+    max-width: 24ch;
+    font-size: clamp(1.75rem, 3.2cqw, 3rem);
+  }
+}
+
+/* ═══ Sobria ════════════════════════════════════════════════════
+   Grilla suiza: el nombre arriba y grande, la foto cortada contra el
+   borde, nada redondeado, nada de más. */
+.bo-sobria {
+  font-family: var(--bo-host), sans-serif;
+}
+.bo-sobria .bo-portada {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-height: max(var(--alto), 34rem);
+  padding-top: 4.75rem;
+}
+.bo-sobria .bo-texto {
+  display: grid;
+  justify-items: start;
+  align-content: start;
+  padding-inline: var(--m);
+}
+.bo .bo-portada .bo-nombre[data-tildes] {
+  line-height: 1.04;
+}
+.bo-atrevida .bo-portada .bo-nombre[data-tildes] {
+  line-height: 0.98;
+}
+.bo-exclusiva .bo-portada .bo-nombre[data-tildes] {
+  line-height: 1;
+}
+.bo-sobria .bo-nombre {
+  width: 100%;
+  font-size: min(16cqw, calc(158cqw / var(--largo)), calc(var(--alto) * 0.36 / var(--palabras)));
+  font-weight: 500;
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+}
+.bo-sobria .bo-linea {
+  max-width: 24ch;
+  margin-top: 1.1rem;
+  font-size: 1.1875rem;
+  line-height: 1.3;
+}
+.bo-sobria .bo-portada .bo-boton {
+  margin-top: 1.35rem;
+}
+.bo-sobria .bo-portada .bo-foto {
+  position: relative;
+  min-height: 62cqw;
+  margin: 1.75rem 0 0 21cqw;
+  overflow: hidden;
+  background: var(--u);
+}
+.bo-sobria .bo-foto .bo-img {
+  position: absolute;
+  inset: 0;
+  object-position: 50% 62%;
+}
+.bo-sobria h2 {
+  font-weight: 500;
+  letter-spacing: -0.04em;
+}
+.bo-sobria h3 {
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.bo-sobria .bo-piezas ul {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.75rem 0.75rem;
+  margin-top: 1.75rem;
+}
+.bo-sobria .bo-piezas li:first-child {
+  grid-column: 1 / -1;
+  margin-right: calc(var(--m) * -1);
+}
+.bo-sobria .bo-marco-pieza {
+  aspect-ratio: 1;
+  margin-bottom: 0.75rem;
+  overflow: hidden;
+  background: var(--u);
+}
+.bo-sobria .bo-piezas li:first-child .bo-marco-pieza {
+  aspect-ratio: 5 / 4;
+}
+.bo-sobria .bo-bloque {
+  background: var(--u);
+}
+.bo-sobria .bo-mapa .bo-plano {
+  margin-bottom: 1.75rem;
+}
+.bo-sobria .bo-dicho p {
+  font-size: clamp(1.875rem, 9cqw, 5.5rem);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+}
+.bo-sobria .bo-cierre {
+  color: var(--f);
+}
+.bo-sobria .bo-cierre .bo-boton {
+  background: var(--f);
+  color: var(--h);
+}
+.bo-sobria .bo-cierre-nombre {
+  font-size: min(13cqw, calc(150cqw / var(--largo)));
+  font-weight: 500;
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+}
+@container bo (min-width: 720px) {
+  .bo-sobria .bo-portada {
+    grid-template: 1fr / 45% 55%;
+    padding-top: 0;
+  }
+  .bo-sobria .bo-texto {
+    align-content: end;
+    padding-block: 6rem 4cqw;
+  }
+  .bo-sobria .bo-nombre {
+    font-size: min(8.6cqw, calc(72cqw / var(--largo)), calc(var(--alto) * 0.42 / var(--palabras)));
+  }
+  .bo-sobria .bo-portada .bo-foto {
+    margin: 0;
+    min-height: 0;
+  }
+  .bo-sobria .bo-barra ul {
+    padding: 0;
+    color: var(--t);
+  }
+  .bo-sobria .bo-piezas {
+    display: grid;
+    grid-template-columns: 1fr 3fr;
+  }
+  .bo-sobria .bo-piezas ul {
+    grid-template-columns: 2fr 1.15fr;
+    gap: 2cqw;
+    margin: 0;
+  }
+  .bo-sobria .bo-piezas li:first-child {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    margin: 0;
+  }
+  .bo-sobria .bo-piezas li:first-child .bo-marco-pieza {
+    aspect-ratio: 1 / 1.12;
+  }
+  .bo-sobria .bo-bloque:not(.bo-mapa) {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    column-gap: 4cqw;
+  }
+  .bo-sobria .bo-bloque:not(.bo-mapa) > :not(h2) {
+    grid-column: 2;
+    margin-top: 0;
+    justify-self: start;
+  }
+  .bo-sobria .bo-bloque .bo-indice {
+    width: 100%;
+  }
+  .bo-sobria .bo-bloque .bo-escrito + .bo-boton,
+  .bo-sobria .bo-bloque .bo-pasos + .bo-boton {
+    margin-top: 2rem;
+  }
+  .bo-cierre-nombre {
+    max-width: 90cqw;
+  }
+  .bo-sobria .bo-dicho p {
+    max-width: 16ch;
+    font-size: clamp(3rem, 7cqw, 7rem);
+  }
+}
+
+/* ═══ Cálida ════════════════════════════════════════════════════
+   Todo gira alrededor de un arco con luz de tarde. Centrada, redonda. */
+.bo-calida {
+  font-family: var(--bo-figtree), sans-serif;
+}
+.bo-calida .bo-boton {
+  border-radius: 999px;
+  padding-inline: 1.75rem;
+}
+.bo-calida .bo-logo,
+.bo-calida h2,
+.bo-calida .bo-nombre,
+.bo-calida .bo-cierre-nombre,
+.bo-calida .bo-dicho p {
+  font-family: var(--bo-young), serif;
+  font-weight: 400;
+}
+.bo-calida .bo-portada {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  justify-items: center;
+  min-height: max(var(--alto), 36rem);
+  padding: 4.25rem var(--m) 1.5rem;
+  text-align: center;
+}
+.bo-calida .bo-nombre {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  font-size: min(14.5cqw, calc(150cqw / var(--largo)), calc(var(--alto) * 0.3 / var(--palabras)));
+  line-height: 1;
+  letter-spacing: -0.025em;
+}
+.bo-calida .bo-arco {
+  position: relative;
+  width: min(72cqw, 26rem);
+  min-height: 60cqw;
+  margin-top: 1.15rem;
+}
+.bo-calida .bo-arco .bo-foto {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 50cqw 50cqw 1.25rem 1.25rem;
+  background: var(--u);
+}
+.bo-calida .bo-foto .bo-img {
+  object-position: 50% 58%;
+}
+.bo-calida .bo-redondo {
+  position: absolute;
+  right: -13cqw;
+  bottom: 8%;
+  width: 30cqw;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: 5px solid var(--f);
+  border-radius: 50%;
+}
+.bo-calida .bo-pie {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+  margin-top: 1.1rem;
+}
+.bo-calida .bo-linea {
+  max-width: 24ch;
+  font-size: 1.1875rem;
+  line-height: 1.35;
+}
+.bo-calida h2 {
+  letter-spacing: -0.02em;
+  text-align: center;
+}
+.bo-calida h3 {
+  font-family: var(--bo-young), serif;
+  font-size: 1.375rem;
+  font-weight: 400;
+}
+.bo-calida .bo-piezas ul {
+  display: grid;
+  gap: 2.25rem;
+  margin-top: 2rem;
+}
+.bo-calida .bo-piezas li {
+  display: grid;
+  grid-template-columns: 42cqw 1fr;
+  grid-template-rows: 1fr auto auto 1fr;
+  column-gap: 1.25rem;
+}
+.bo-calida .bo-marco-pieza {
+  grid-row: 1 / -1;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--u);
+}
+.bo-calida .bo-piezas h3 {
+  grid-row: 2;
+}
+.bo-calida .bo-piezas li p {
+  grid-row: 3;
+}
+.bo-calida .bo-piezas li:nth-child(2) {
+  grid-template-columns: 1fr 42cqw;
+  text-align: right;
+}
+.bo-calida .bo-piezas li:nth-child(2) .bo-marco-pieza {
+  grid-column: 2;
+  border-radius: 50cqw 50cqw 1.25rem 1.25rem;
+}
+.bo-calida .bo-piezas li:nth-child(2) :is(h3, p) {
+  grid-column: 1;
+}
+.bo-calida .bo-piezas li:nth-child(3) .bo-marco-pieza {
+  border-radius: 2rem;
+}
+.bo-calida .bo-bloque {
+  margin-inline: calc(var(--m) * 0.5);
+  border-radius: 2.25rem;
+  background: var(--u);
+  text-align: center;
+}
+.bo-calida .bo-bloque :is(.bo-servicios) {
+  justify-content: center;
+}
+.bo-calida :is(.bo-dias, .bo-horas) button {
+  border-radius: 999px;
+}
+.bo-calida .bo-pasos li {
+  grid-template-columns: 1fr;
+  justify-items: center;
+}
+.bo-calida .bo-pasos li::before {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-bottom: 0.5rem;
+  border-radius: 50%;
+  background: var(--a);
+  color: var(--s);
+}
+.bo-calida .bo-escrito {
+  font-family: var(--bo-young), serif;
+}
+.bo-calida .bo-plano {
+  border-radius: 1.75rem;
+  background: color-mix(in srgb, var(--f) 55%, var(--u));
+}
+.bo-calida .bo-manzana {
+  rx: 9;
+}
+.bo-calida .bo-donde {
+  margin-top: 1.75rem;
+  text-align: center;
+}
+.bo-calida .bo-dicho p {
+  font-size: clamp(1.75rem, 8.4cqw, 4.5rem);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  text-align: center;
+}
+.bo-calida .bo-insta {
+  text-align: center;
+}
+.bo-calida .bo-grilla {
+  gap: 0.6rem;
+  margin-inline: 0;
+}
+.bo-calida .bo-grilla .bo-img {
+  border-radius: 1.5rem;
+}
+.bo-calida .bo-grilla .bo-img:nth-child(3n + 1) {
+  border-radius: 50%;
+}
+.bo-calida .bo-quien .bo-img {
+  border-radius: 50cqw 50cqw 1.25rem 1.25rem;
+}
+.bo-calida .bo-ficha .bo-img {
+  border-radius: 2rem;
+}
+.bo-calida :is(.bo-quien, .bo-ficha) h2 {
+  text-align: left;
+}
+.bo-calida .bo-firma {
+  font-family: var(--bo-young), serif;
+  font-size: 1.375rem !important;
+}
+.bo-calida .bo-cierre {
+  justify-items: center;
+  margin-top: 2rem;
+  border-radius: 50cqw 50cqw 0 0;
+  padding-top: 34cqw;
+  color: var(--f);
+  text-align: center;
+}
+.bo-calida .bo-cierre-nombre {
+  max-width: 78cqw;
+  font-size: min(11cqw, calc(118cqw / var(--largo)));
+  line-height: 1.04;
+}
+.bo-calida .bo-cierre .bo-boton {
+  background: var(--f);
+  color: var(--h);
+}
+@container bo (min-width: 720px) {
+  .bo-calida .bo-barra {
+    justify-content: space-between;
+  }
+  .bo-calida .bo-portada {
+    grid-template: 1fr auto auto 1fr / 52% 48%;
+    justify-items: start;
+    align-items: center;
+    padding: 5rem var(--m) 0;
+    text-align: left;
+  }
+  .bo-calida .bo-nombre {
+    grid-area: 2 / 1;
+    font-size: min(8cqw, calc(84cqw / var(--largo)), calc(var(--alto) * 0.46 / var(--palabras)));
+  }
+  .bo-calida .bo-pie {
+    grid-area: 3 / 1;
+    justify-items: start;
+    margin-top: 1.75rem;
+    gap: 1.5rem;
+  }
+  .bo-calida .bo-linea {
+    font-size: 1.375rem;
+  }
+  .bo-calida .bo-arco {
+    grid-area: 1 / 2 / -1 / 3;
+    align-self: end;
+    justify-self: center;
+    width: 36cqw;
+    height: min(calc(var(--alto) - 6rem), 52cqw);
+    min-height: 0;
+    margin: 0;
+  }
+  .bo-calida .bo-arco .bo-foto {
+    border-radius: 50cqw 50cqw 0 0;
+  }
+  .bo-calida .bo-redondo {
+    right: auto;
+    left: -8cqw;
+    bottom: 12%;
+    width: 17cqw;
+    border-width: 8px;
+  }
+  .bo-calida .bo-piezas ul {
+    grid-template-columns: 1fr 1.15fr 1fr;
+    align-items: start;
+    gap: 4cqw;
+    margin-top: 3.5rem;
+  }
+  .bo-calida .bo-piezas li,
+  .bo-calida .bo-piezas li:nth-child(2) {
+    display: block;
+    text-align: center;
+  }
+  .bo-calida .bo-piezas li:nth-child(odd) {
+    margin-top: 5cqw;
+  }
+  .bo-calida .bo-piezas li:nth-child(2) .bo-marco-pieza {
+    aspect-ratio: 1 / 1.2;
+  }
+  .bo-calida .bo-marco-pieza {
+    margin-bottom: 1.25rem;
+  }
+  .bo-calida .bo-bloque {
+    border-radius: 4rem;
+  }
+  .bo-calida .bo-bloque > * {
+    margin-inline: auto;
+  }
+  .bo-calida .bo-bloque.bo-mapa > * {
+    margin-inline: 0;
+  }
+  .bo-calida .bo-donde {
+    margin: 0;
+    text-align: left;
+  }
+  .bo-calida .bo-donde h2 {
+    text-align: left;
+  }
+  .bo-calida .bo-indice {
+    max-width: 48rem;
+    text-align: left;
+  }
+  .bo-calida .bo-dicho p {
+    max-width: 20ch;
+    margin-inline: auto;
+    font-size: clamp(2.75rem, 5.4cqw, 5.5rem);
+  }
+  .bo-calida .bo-preguntas h2 {
+    text-align: left;
+  }
+  .bo-calida .bo-cierre {
+    padding-top: 16cqw;
+  }
+}
+
+/* ═══ Atrevida ══════════════════════════════════════════════════
+   Color de frente y una palabra que no entra. El objeto se apoya
+   encima del nombre y una cinta cruza todo. */
+.bo-atrevida {
+  font-family: var(--bo-archivo), sans-serif;
+}
+.bo-atrevida .bo-nombre,
+.bo-atrevida h2,
+.bo-atrevida .bo-piezas h3,
+.bo-atrevida .bo-dicho p,
+.bo-atrevida .bo-cierre-nombre,
+.bo-atrevida .bo-indice strong {
+  font-stretch: 62%;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+.bo-atrevida .bo-barra {
+  display: none;
+}
+.bo-atrevida .bo-portada {
+  position: relative;
+  display: grid;
+  grid-template: auto 1fr auto auto / minmax(0, 1fr);
+  min-height: max(var(--alto), 35rem);
+  padding-top: 1.1rem;
+  overflow: clip;
+}
+.bo-atrevida .bo-nombre {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding-inline: calc(var(--m) * 0.8);
+  font-size: min(42cqw, calc(184cqw / var(--largo)), calc(var(--alto) * 0.52 / var(--palabras)));
+  line-height: 0.83;
+  letter-spacing: -0.025em;
+  text-box: trim-both cap alphabetic;
+  padding-top: 0.12em;
+}
+.bo-atrevida .bo-objeto {
+  position: relative;
+  z-index: 2;
+  min-height: 62cqw;
+  margin-top: -9cqw;
+  pointer-events: none;
+}
+.bo-atrevida .bo-objeto .bo-img {
+  position: absolute;
+  left: 50%;
+  bottom: -14cqw;
+  width: 118cqw;
+  max-width: none;
+  height: auto;
+  translate: -50% 0;
+}
+.bo-atrevida[data-escena="turnos"] .bo-objeto {
+  margin-top: 1cqw;
+}
+.bo-atrevida[data-escena="turnos"] .bo-objeto .bo-img {
+  bottom: -24cqw;
+  width: 112cqw;
+}
+.bo-atrevida .bo-con-fondo .bo-foto {
+  position: absolute;
+  inset: 0;
+}
+.bo-atrevida .bo-con-fondo .bo-img {
+  object-position: 50% 100%;
+}
+.bo-atrevida .bo-cinta {
+  position: relative;
+  z-index: 3;
+  align-self: end;
+  width: 108%;
+  margin: 0 -4% 1.1rem;
+  rotate: -2.2deg;
+  overflow: hidden;
+  background: var(--t);
+  color: var(--f);
+}
+.bo-atrevida .bo-portada .bo-cinta {
+  grid-row: 3;
+}
+.bo-atrevida .bo-portada > .bo-boton {
+  grid-row: 4;
+}
+.bo-atrevida .bo-cinta > div {
+  display: flex;
+  width: max-content;
+}
+.bo-atrevida .bo-cinta span {
+  padding: 0.55rem 1.1rem;
+  font-size: 1.1875rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.bo-atrevida .bo-boton {
+  min-height: 4rem;
+  width: 100%;
+  justify-content: flex-start;
+  font-size: 1.375rem;
+  font-weight: 800;
+}
+.bo-atrevida .bo-portada .bo-boton {
+  z-index: 3;
+  padding-inline: var(--m);
+}
+.bo-atrevida h2 {
+  font-size: clamp(2.5rem, 13cqw, 4.5rem);
+  line-height: 0.88;
+  letter-spacing: -0.015em;
+}
+.bo-atrevida .bo-piezas {
+  padding: 0;
+}
+.bo-atrevida .bo-piezas > h2 {
+  padding: 3.5rem var(--m) 1.5rem;
+}
+.bo-atrevida .bo-piezas li {
+  position: relative;
+  min-height: 52cqw;
+  padding: 1.25rem 46cqw 1.25rem var(--m);
+  overflow: clip;
+  background: var(--u);
+}
+.bo-atrevida .bo-piezas li:nth-child(2) {
+  background: var(--h);
+}
+.bo-atrevida .bo-piezas li:nth-child(3) {
+  background: color-mix(in srgb, var(--u) 55%, #fff);
+  color: var(--bo-sobre-claro, var(--t));
+}
+.bo-atrevida .bo-piezas h3 {
+  font-size: clamp(1.5rem, 7.7cqw, 3.25rem);
+  line-height: 0.94;
+}
+.bo-atrevida .bo-piezas li p {
+  margin-top: 0.6rem;
+  color: inherit;
+  font-weight: 600;
+  line-height: 1.25;
+}
+.bo-atrevida .bo-marco-pieza {
+  position: absolute;
+  right: -6cqw;
+  bottom: -5cqw;
+  width: 60cqw;
+  aspect-ratio: 1;
+}
+/* Cada contrapunto es claro u oscuro según el rubro. */
+.bo-atrevida:is([data-escena="producto"], [data-escena="profesional"], [data-escena="estudio"], [data-escena="turnos"], [data-escena="inmobiliaria"])
+  .bo-piezas
+  li:nth-child(2) {
+  color: #fff;
+}
+.bo-atrevida:is([data-escena="inmobiliaria"]) .bo-piezas li:nth-child(3) {
+  background: var(--a);
+  color: var(--h);
+}
+.bo-atrevida[data-escena="inmobiliaria"] .bo-marco-pieza {
+  right: 0;
+  bottom: 0;
+  width: 44cqw;
+  height: 100%;
+  aspect-ratio: auto;
+}
+.bo-atrevida .bo-bloque {
+  background: var(--t);
+  color: var(--f);
+}
+.bo-atrevida .bo-bloque .bo-boton {
+  background: var(--f);
+  color: var(--t);
+}
+.bo-atrevida .bo-bloque :is(.bo-indice span, .bo-donde p) {
+  color: inherit;
+}
+.bo-atrevida .bo-bloque .bo-indice li {
+  border-color: var(--f);
+}
+.bo-atrevida .bo-indice strong {
+  font-size: clamp(2rem, 11cqw, 4rem);
+  line-height: 0.92;
+}
+.bo-atrevida .bo-bloque :is(.bo-dias, .bo-horas) button {
+  background: color-mix(in srgb, var(--f) 22%, transparent);
+  font-weight: 700;
+}
+.bo-atrevida .bo-bloque :is(.bo-dias, .bo-horas) button[aria-pressed="true"] {
+  background: var(--f);
+  color: var(--t);
+}
+.bo-atrevida .bo-bloque .bo-servicios button[aria-pressed="true"] {
+  border-color: var(--f);
+}
+.bo-atrevida .bo-pasos li {
+  grid-template-columns: 3.5rem 1fr;
+  align-items: center;
+  font-size: 1.375rem;
+  font-weight: 700;
+}
+.bo-atrevida .bo-pasos li::before {
+  color: inherit;
+  font-size: 3.75rem;
+  font-stretch: 62%;
+  font-weight: 900;
+  line-height: 0.8;
+}
+.bo-atrevida .bo-escrito {
+  font-size: clamp(1.625rem, 7.4cqw, 3rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+.bo-atrevida .bo-bloque .bo-manzana {
+  fill: color-mix(in srgb, var(--f) 24%, transparent);
+}
+.bo-atrevida .bo-bloque :is(.bo-diagonal, .bo-avenida) {
+  stroke: var(--t);
+}
+.bo-atrevida .bo-bloque .bo-marca,
+.bo-atrevida .bo-bloque .bo-plaza {
+  fill: var(--f);
+}
+.bo-atrevida .bo-mapa {
+  padding: 0;
+}
+.bo-atrevida .bo-donde {
+  padding: 1.5rem var(--m) 3rem;
+}
+.bo-atrevida .bo-dicho p {
+  font-size: clamp(2.5rem, 14.6cqw, 11rem);
+  line-height: 0.84;
+  letter-spacing: -0.02em;
+}
+.bo-atrevida .bo-canal {
+  background: var(--u);
+}
+.bo-atrevida .bo-ficha,
+.bo-atrevida .bo-quien {
+  gap: 0.5rem;
+}
+.bo-atrevida :is(.bo-ficha, .bo-quien) .bo-img {
+  width: 86cqw;
+  max-width: none;
+  margin-inline: auto;
+  background: none;
+}
+.bo-atrevida .bo-quien p,
+.bo-atrevida .bo-ficha p,
+.bo-atrevida .bo-donde p {
+  color: inherit;
+  font-weight: 600;
+}
+.bo-atrevida .bo-grilla .bo-img:nth-child(odd) {
+  background: var(--h);
+}
+.bo-atrevida .bo-grilla .bo-img:nth-child(even) {
+  background: var(--f);
+}
+.bo-atrevida .bo-cierre {
+  background: var(--t);
+  color: var(--f);
+}
+.bo-atrevida .bo-cierre .bo-boton {
+  background: var(--f);
+  color: var(--t);
+}
+.bo-atrevida .bo-cierre-nombre {
+  font-size: min(26cqw, calc(176cqw / var(--largo)));
+  line-height: 0.86;
+}
+/* La azul lleva tinta blanca: sus partes «oscuras» van en el azul hondo. */
+.bo-atrevida[data-escena="inmobiliaria"] :is(.bo-cinta, .bo-bloque, .bo-cierre) {
+  background: var(--h);
+  color: #fff;
+}
+.bo-atrevida[data-escena="inmobiliaria"] :is(.bo-bloque, .bo-cierre) .bo-boton {
+  background: var(--a);
+  color: var(--s);
+}
+.bo-atrevida[data-escena="inmobiliaria"] .bo-bloque :is(.bo-dias, .bo-horas) button[aria-pressed="true"] {
+  background: var(--a);
+  color: var(--s);
+}
+.bo-atrevida[data-escena="inmobiliaria"] .bo-bloque :is(.bo-diagonal, .bo-avenida) {
+  stroke: var(--h);
+}
+@container bo (min-width: 720px) {
+  .bo-atrevida .bo-portada {
+    grid-template: auto 1fr auto / 1fr 1fr;
+    padding-top: 2cqw;
+  }
+  .bo-atrevida .bo-nombre {
+    grid-column: 1 / -1;
+    font-size: min(25cqw, calc(176cqw / var(--largo)), calc(var(--alto) * 0.78 / var(--palabras)));
+  }
+  .bo-atrevida .bo-objeto {
+    position: absolute;
+    right: 1cqw;
+    bottom: 0;
+    width: 46cqw;
+    height: 100%;
+    min-height: 0;
+    margin: 0;
+  }
+  .bo-atrevida .bo-objeto .bo-img {
+    bottom: -6cqw;
+    width: 54cqw;
+  }
+  .bo-atrevida[data-escena="turnos"] .bo-objeto {
+    margin: 0;
+  }
+  .bo-atrevida[data-escena="turnos"] .bo-objeto .bo-img {
+    left: 58%;
+    bottom: -9cqw;
+    width: 43cqw;
+  }
+  .bo-atrevida .bo-cinta {
+    grid-area: 3 / 1 / auto / -1;
+    margin-bottom: 8.5rem;
+  }
+  .bo-atrevida .bo-con-objeto .bo-cinta {
+    z-index: 1;
+  }
+  .bo-atrevida .bo-cinta span {
+    font-size: 1.5rem;
+  }
+  .bo-atrevida .bo-boton {
+    width: auto;
+    min-height: 4.5rem;
+    padding-inline: 2.25rem;
+    font-size: 1.5rem;
+  }
+  .bo-atrevida .bo-portada .bo-boton {
+    position: absolute;
+    left: var(--m);
+    bottom: 2rem;
+    padding-inline: 2.25rem;
+  }
+  .bo-atrevida h2 {
+    font-size: clamp(3.5rem, 8cqw, 8rem);
+  }
+  .bo-atrevida .bo-piezas ul {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr 1fr;
+  }
+  .bo-atrevida .bo-piezas li,
+  .bo-atrevida[data-escena="inmobiliaria"] .bo-piezas li {
+    min-height: 46cqw;
+    padding: 2rem;
+  }
+  .bo-atrevida .bo-piezas h3 {
+    font-size: clamp(2.25rem, 5.2cqw, 5rem);
+  }
+  .bo-atrevida .bo-marco-pieza {
+    left: 50%;
+    right: auto;
+    bottom: -3cqw;
+    width: 36cqw;
+    translate: -50% 0;
+  }
+  .bo-atrevida[data-escena="inmobiliaria"] .bo-marco-pieza {
+    left: 0;
+    width: 100%;
+    height: 62%;
+    translate: 0 0;
+  }
+  .bo-atrevida .bo-pasos li {
+    grid-template-columns: 1fr;
+    align-content: start;
+  }
+  .bo-atrevida .bo-pasos li::before {
+    font-size: 9rem;
+  }
+  .bo-atrevida .bo-mapa .bo-plano {
+    height: 100%;
+  }
+  .bo-atrevida .bo-donde {
+    padding-block: 5rem;
+  }
+  .bo-atrevida .bo-dicho p {
+    font-size: clamp(5rem, 12.4cqw, 14rem);
+  }
+  .bo-atrevida :is(.bo-ficha, .bo-quien) .bo-img {
+    width: 100%;
+  }
+}
+
+/* ═══ Exclusiva ═════════════════════════════════════════════════
+   De noche. La imagen ocupa todo y el nombre, fino y enorme, se lee
+   como el título de una película. */
+.bo-exclusiva {
+  font-family: var(--bo-jost), sans-serif;
+  font-weight: 300;
+}
+.bo-exclusiva .bo-nombre,
+.bo-exclusiva h2,
+.bo-exclusiva h3,
+.bo-exclusiva .bo-dicho p,
+.bo-exclusiva .bo-escrito,
+.bo-exclusiva .bo-cierre-nombre,
+.bo-exclusiva .bo-indice strong,
+.bo-exclusiva .bo-firma {
+  font-family: var(--bo-cormorant), serif;
+  font-weight: 400;
+}
+.bo-exclusiva .bo-logo {
+  font-family: var(--bo-cormorant), serif;
+  font-size: 1.1875rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+.bo-exclusiva .bo-portada {
+  position: relative;
+  display: grid;
+  align-items: end;
+  min-height: max(var(--alto), 34rem);
+  overflow: clip;
+}
+.bo-exclusiva .bo-portada .bo-foto {
+  position: absolute;
+  inset: 0 0 18%;
+}
+.bo-exclusiva .bo-portada .bo-foto::after {
+  content: "";
+  position: absolute;
+  inset: 34% 0 0;
+  background: linear-gradient(to top, var(--f) 2%, color-mix(in srgb, var(--f) 62%, transparent) 42%, transparent);
+}
+.bo-exclusiva .bo-portada .bo-img {
+  object-position: 50% 40%;
+}
+.bo-exclusiva .bo-texto {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  padding: 0 var(--m) 1.6rem;
+  text-align: center;
+}
+.bo-exclusiva .bo-nombre {
+  width: 100%;
+  font-size: min(19cqw, calc(178cqw / var(--largo)), calc(var(--alto) * 0.34 / var(--palabras)));
+  font-weight: 300;
+  line-height: 0.88;
+  letter-spacing: -0.035em;
+}
+.bo-exclusiva .bo-linea {
+  max-width: 26ch;
+  margin-top: 1rem;
+  font-size: 1.125rem;
+  line-height: 1.4;
+}
+.bo-exclusiva .bo-boton {
+  min-height: 3.25rem;
+  padding-inline: 2rem;
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--a);
+  color: var(--a);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+.bo-exclusiva .bo-portada .bo-boton {
+  margin-top: 1.25rem;
+  background: var(--a);
+  color: var(--s);
+}
+.bo-exclusiva h2 {
+  font-size: clamp(2.25rem, 10.6cqw, 4rem);
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+}
+.bo-exclusiva h3 {
+  font-size: 1.625rem;
+  line-height: 1.05;
+}
+.bo-exclusiva .bo-piezas {
+  padding-inline: 0;
+}
+.bo-exclusiva .bo-piezas > h2 {
+  padding-inline: var(--m);
+}
+.bo-exclusiva .bo-piezas ul {
+  display: flex;
+  gap: 0.9rem;
+  margin-top: 2rem;
+  padding: 0 var(--m);
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: var(--m);
+  scrollbar-width: none;
+}
+.bo-exclusiva .bo-piezas li {
+  flex: 0 0 66cqw;
+  scroll-snap-align: start;
+}
+.bo-exclusiva .bo-marco-pieza {
+  aspect-ratio: 3 / 4;
+  margin-bottom: 0.9rem;
+  overflow: hidden;
+  background: var(--u);
+}
+.bo-exclusiva .bo-bloque {
+  text-align: center;
+}
+.bo-exclusiva .bo-bloque::before {
+  content: "";
+  display: block;
+  width: 1px;
+  height: 4rem;
+  margin: -1rem auto 2rem;
+  background: var(--a);
+}
+.bo-exclusiva .bo-escrito {
+  font-size: clamp(1.625rem, 7.6cqw, 3rem);
+  font-style: italic;
+  line-height: 1.16;
+}
+.bo-exclusiva .bo-servicios {
+  justify-content: center;
+}
+.bo-exclusiva :is(.bo-dias, .bo-horas) {
+  gap: 0;
+  border-block: 1px solid color-mix(in srgb, var(--a) 45%, transparent);
+}
+.bo-exclusiva .bo-horas {
+  margin-top: -1.3rem;
+  border-top: 0;
+}
+.bo-exclusiva :is(.bo-dias, .bo-horas) button {
+  min-height: 3.5rem;
+  background: transparent;
+}
+.bo-exclusiva :is(.bo-dias, .bo-horas) button[aria-pressed="true"] {
+  background: var(--a);
+  color: var(--s);
+}
+.bo-exclusiva .bo-pasos {
+  gap: 2rem;
+}
+.bo-exclusiva .bo-pasos li {
+  grid-template-columns: 1fr;
+  justify-items: center;
+}
+.bo-exclusiva .bo-pasos li::before {
+  font-family: var(--bo-cormorant), serif;
+  font-size: 3rem;
+  font-weight: 300;
+  line-height: 1.15;
+}
+.bo-exclusiva .bo-indice li {
+  justify-items: center;
+  padding-block: 1.35rem;
+  border-color: color-mix(in srgb, var(--a) 40%, transparent);
+}
+.bo-exclusiva .bo-indice strong {
+  font-size: clamp(1.875rem, 8.6cqw, 3rem);
+}
+.bo-exclusiva .bo-mapa .bo-plano {
+  margin-bottom: 2rem;
+  mask-image: radial-gradient(closest-side, #000 45%, transparent);
+}
+.bo-exclusiva .bo-mapa::before {
+  display: none !important;
+}
+.bo-exclusiva .bo-donde p {
+  margin-top: 0.75rem;
+}
+.bo-exclusiva .bo-dicho {
+  background: var(--u);
+}
+.bo-exclusiva .bo-dicho p {
+  font-size: clamp(2.25rem, 11cqw, 6rem);
+  font-style: italic;
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-align: center;
+}
+.bo-exclusiva .bo-insta {
+  text-align: center;
+}
+.bo-exclusiva .bo-firma {
+  font-size: 1.75rem !important;
+  font-style: italic;
+}
+.bo-exclusiva .bo-quien .bo-img {
+  aspect-ratio: 4 / 5;
+}
+.bo-exclusiva .bo-preguntas summary {
+  font-family: var(--bo-cormorant), serif;
+  font-size: 1.5rem;
+  font-weight: 400;
+}
+.bo-exclusiva .bo-cierre {
+  justify-items: center;
+  text-align: center;
+}
+.bo-exclusiva .bo-cierre-nombre {
+  font-size: min(16cqw, calc(165cqw / var(--largo)));
+  font-weight: 300;
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+}
+@container bo (min-width: 720px) {
+  .bo-exclusiva .bo-barra {
+    justify-content: space-between;
+  }
+  /* La escena se corre a la derecha: el nombre queda sobre lo oscuro. */
+  .bo-exclusiva .bo-portada .bo-foto {
+    inset: 0 0 0 24%;
+  }
+  .bo-exclusiva .bo-portada .bo-foto::after {
+    inset: 0;
+    background:
+      linear-gradient(to right, var(--f), color-mix(in srgb, var(--f) 55%, transparent) 26%, transparent 52%),
+      linear-gradient(to top, var(--f), color-mix(in srgb, var(--f) 45%, transparent) 26%, transparent 52%);
+  }
+  .bo-exclusiva .bo-texto {
+    justify-items: start;
+    padding-bottom: 4.5cqw;
+    text-align: left;
+  }
+  .bo-exclusiva .bo-nombre {
+    font-size: min(12.5cqw, calc(138cqw / var(--largo)), calc(var(--alto) * 0.5 / var(--palabras)));
+  }
+  .bo-exclusiva .bo-linea {
+    font-size: 1.375rem;
+  }
+  .bo-exclusiva h2 {
+    font-size: clamp(3rem, 6cqw, 6rem);
+  }
+  .bo-exclusiva .bo-piezas ul {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr 1fr;
+    align-items: end;
+    gap: 3cqw;
+    margin-top: 4rem;
+  }
+  .bo-exclusiva .bo-piezas li:first-child {
+    margin-bottom: 8cqw;
+  }
+  .bo-exclusiva .bo-indice {
+    max-width: 52rem;
+    margin-inline: auto;
+  }
+  .bo-exclusiva .bo-indice li {
+    justify-items: start;
+    text-align: left;
+  }
+  .bo-exclusiva .bo-indice li span {
+    justify-self: end;
+    text-align: right;
+  }
+  .bo-exclusiva .bo-agenda {
+    margin-inline: auto;
+  }
+  .bo-exclusiva .bo-escrito {
+    margin-inline: auto;
+  }
+  .bo-exclusiva .bo-mapa {
+    text-align: left;
+  }
+  .bo-exclusiva .bo-dicho p {
+    max-width: 18ch;
+    margin-inline: auto;
+    font-size: clamp(4rem, 8cqw, 8rem);
+  }
+}
+
+/* ═══ Entradas ══════════════════════════════════════════════════
+   Una por carácter. Se mueve una sola cosa; el resto espera. */
+@media (prefers-reduced-motion: no-preference) {
+  .bo-sobria[data-entra] .bo-portada .bo-foto {
+    animation: bo-cortina 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .bo-calida[data-entra] .bo-arco {
+    animation: bo-sube 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .bo-atrevida[data-entra] .bo-objeto {
+    animation: bo-cae 620ms cubic-bezier(0.22, 1.35, 0.36, 1) both;
+  }
+  .bo-atrevida .bo-cinta > div {
+    animation: bo-cinta 38s linear infinite;
+  }
+  .bo-exclusiva[data-entra] .bo-portada .bo-img {
+    animation: bo-asoma 2600ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+}
+@keyframes bo-cortina {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes bo-sube {
+  from {
+    transform: translateY(14%);
+    clip-path: inset(0 -20% 100% -20%);
+  }
+  to {
+    transform: none;
+    clip-path: inset(0 -20% 0 -20%);
+  }
+}
+@keyframes bo-cae {
+  from {
+    transform: translateY(-16%) rotate(-3deg);
+    opacity: 0;
+  }
+  40% {
+    opacity: 1;
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes bo-cinta {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes bo-asoma {
+  from {
+    transform: scale(1.12);
+    opacity: 0.2;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}

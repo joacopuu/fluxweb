@@ -20,6 +20,7 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  devIndicators: false,
   poweredByHeader: false,
   images: {
     // Solo se sirven imágenes propias. En Workers las optimiza el binding IMAGES.
