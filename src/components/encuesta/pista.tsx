@@ -80,7 +80,11 @@ export function Pista({
   useLayoutEffect(() => {
     const el = caja.current;
     if (!el) return;
+    let ancho = 0;
     const ubicar = () => {
+      // Solo el ancho importa: el alto cambia con la barra del navegador.
+      if (el.clientWidth === ancho) return;
+      ancho = el.clientWidth;
       anima.current?.stop();
       poner(-indiceRef.current * el.clientWidth);
     };
@@ -237,14 +241,15 @@ export function Pista({
     };
     el.addEventListener("pointerdown", bajar);
     el.addEventListener("pointermove", mover);
-    el.addEventListener("pointerup", soltar);
-    el.addEventListener("pointercancel", soltar);
+    // En la ventana: se puede soltar afuera de la web antes de haberla agarrado.
+    window.addEventListener("pointerup", soltar);
+    window.addEventListener("pointercancel", soltar);
     el.addEventListener("click", clic, true);
     return () => {
       el.removeEventListener("pointerdown", bajar);
       el.removeEventListener("pointermove", mover);
-      el.removeEventListener("pointerup", soltar);
-      el.removeEventListener("pointercancel", soltar);
+      window.removeEventListener("pointerup", soltar);
+      window.removeEventListener("pointercancel", soltar);
       el.removeEventListener("click", clic, true);
     };
   }, [deslizable, onCaracter, asentar, poner]);

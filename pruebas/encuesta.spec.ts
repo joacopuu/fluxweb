@@ -132,3 +132,24 @@ test("el botón atrás cierra la encuesta y no el sitio", async ({ page }) => {
   await expect(page.getByRole("dialog", { name: "Armá tu web" })).toBeHidden();
   expect(new URL(page.url()).pathname).toBe("/");
 });
+
+test("cambiar un boceto ajeno actualiza el enlace, y «Armar la mía» no borra la propia", async ({ page }) => {
+  await page.goto("/");
+  await page.locator(".portada-frase [data-rubro=turnos]").click();
+  await page.locator("[data-nombre]").fill("Corte Norte");
+  await page.goto("/boceto#r=marca&n=Siesta&q=comprar&c=calida&d=instagram");
+  await page.getByRole("button", { name: "Armar la mía" }).click();
+  await expect(page.locator("[data-activa] .bo-nombre")).toHaveText("Corte Norte");
+  await page.goto("about:blank");
+  await page.goto("/boceto#r=marca&n=Siesta&q=comprar&c=calida&d=instagram");
+  await page.getByRole("button", { name: "Cambiarle algo" }).click();
+  const incluye = page.getByRole("button", { name: "Qué incluye" });
+  await page.locator(".taller [data-quiero]").waitFor();
+  if (await incluye.isVisible()) await incluye.click();
+  await page.getByRole("button", { name: /^Cambiar: algo cálido/ }).click();
+  await page.locator(".taller-caracteres label", { hasText: "Atrevida" }).click();
+  await page.getByRole("button", { name: "Me quedo con la atrevida" }).click();
+  await page.keyboard.press("Escape");
+  await expect(page.locator(".ver-boceto .bo-atrevida")).toBeVisible();
+  expect(await mensaje(page)).toContain("algo atrevido");
+});

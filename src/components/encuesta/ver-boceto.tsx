@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useSyncExternalStore, type CSSProperties } from "react";
 import { Boceto } from "@/components/boceto/boceto";
-import { armarBoceto, completa, deFragmento } from "@/lib/boceto/estado";
+import { aFragmento, armarBoceto, completa, deFragmento } from "@/lib/boceto/estado";
 import { abrirEncuesta, adoptar, useEncuesta } from "@/lib/boceto/encuesta";
 import { medir } from "@/lib/medir";
 import { AccionesFinal } from "./acciones";
@@ -21,11 +21,10 @@ const suscribir = (f: () => void) => {
 export function VerBoceto() {
   const hash = useSyncExternalStore(
     suscribir,
-    // El taller cambia el fragmento mientras está abierto: no es un boceto.
-    () => (window.location.hash === "#armar" ? "" : window.location.hash),
+    () => window.location.hash,
     () => null,
   );
-  const { abierta } = useEncuesta();
+  const { abierta, desde, respuestas } = useEncuesta();
   const r = useMemo(() => deFragmento(hash ?? ""), [hash]);
   const b = useMemo(() => armarBoceto(r), [r]);
   const hay = Boolean(r.rubro);
@@ -33,6 +32,15 @@ export function VerBoceto() {
   useEffect(() => {
     if (hay) medir("boceto_abierto", { rubro: r.rubro, valor: r.caracter });
   }, [hay, r.rubro, r.caracter]);
+
+  // Si la cambió desde acá, al cerrar el taller el enlace es el de la nueva.
+  useEffect(() => {
+    if (abierta || !desde.startsWith("enlace") || !respuestas.rubro) return;
+    const nuevo = `#${aFragmento(respuestas)}`;
+    if (nuevo === window.location.hash) return;
+    window.history.replaceState(null, "", nuevo);
+    window.dispatchEvent(new HashChangeEvent("hashchange"));
+  }, [abierta, desde, respuestas]);
 
   if (hash === null) return <main id="contenido" className="min-h-svh" />;
   if (!hay)
@@ -78,7 +86,8 @@ export function VerBoceto() {
               type="button"
               className="taller-enlace"
               onClick={(e) => {
-                adoptar({});
+                // Quien ya tenía la suya empezada, la sigue.
+                if (aFragmento(respuestas) === aFragmento(r)) adoptar({});
                 abrirEncuesta({ desde: "enlace_nueva", origen: e.currentTarget });
               }}
             >

@@ -111,7 +111,7 @@ export default function Taller() {
     const antes = html.style.overflow;
     html.style.overflow = "hidden";
     // El botón «atrás» del teléfono cierra el taller, no el sitio.
-    window.history.pushState(null, "", "#armar");
+    window.history.pushState(null, "", window.location.href);
     const atras = () => salir();
     const tecla = (e: KeyboardEvent) => {
       if (e.key === "Escape") window.history.back();
@@ -142,6 +142,8 @@ export default function Taller() {
     const el = raiz.current;
     if (!vv || !el) return;
     const ajustar = () => {
+      // Con zoom de dos dedos también se achica: ahí no hay que tocar nada.
+      if (vv.scale > 1.01) return;
       el.style.height = `${Math.round(vv.height)}px`;
       el.style.transform = vv.offsetTop ? `translateY(${Math.round(vv.offsetTop)}px)` : "";
     };

@@ -59,7 +59,7 @@ export function FormularioEmail({
       return;
     }
     medir("email", { desde });
-    if (!conectado) {
+    if (conectado === false) {
       window.location.href = correo;
       return;
     }
